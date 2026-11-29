@@ -2574,10 +2574,24 @@ button.project-link { background: transparent; border: 0; cursor: pointer; }
 }
 
 /* Accessible controls and unclipped writing panels. */
+.proj-ext-link, .proj-overlay-close, .mobile-menu-close, .mobile-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-socials { flex-wrap: wrap; }
 .nav-toggle, .mobile-menu-close, .like-btn, .card-like-btn, .filter-btn,
-.proj-overlay-close, .nav-monogram, .mobile-socials a {
+.proj-overlay-close, .proj-ext-link, .nav-monogram, .mobile-socials a {
   min-width: 44px;
   min-height: 44px;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .proj-ext-link, .proj-overlay-close, .mobile-menu-close, .mobile-nav-link,
+  .mobile-socials a, .nav-toggle, .case-study-trigger, .project-link,
+  [role="dialog"] a[href], [role="dialog"] button {
+    min-width: 48px;
+    min-height: 48px;
+  }
 }
 .writing-post-body { visibility: hidden; }
 .writing-post.open .writing-post-body { max-height: none; visibility: visible; }
