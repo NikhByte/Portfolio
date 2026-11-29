@@ -164,6 +164,39 @@ with sync_playwright() as p:
     expect(writing_like).to_have_attribute('aria-pressed', 'true')
     expect(writing_like.locator('.like-count')).to_have_text('1')
     assert like_hits.count('post-post-1') == 1
+    for mw, mh in [(768, 1024), (390, 844), (320, 740)]:
+        page.set_viewport_size({'width': mw, 'height': mh})
+        nav_box = page.locator('#nav-toggle').bounding_box()
+        assert nav_box and nav_box['width'] >= 48 and nav_box['height'] >= 48, (mw, 'nav-toggle', nav_box)
+        for trig in page.locator('.case-study-trigger:visible').all():
+            tbox = trig.bounding_box()
+            assert tbox and tbox['width'] >= 48 and tbox['height'] >= 48, (mw, 'case-study-trigger', tbox)
+        page.locator('#nav-toggle').click()
+        expect(page.locator('#mobile-menu')).to_have_attribute('aria-hidden', 'false')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Mobile menu overflow at {mw}'
+        menu_controls = page.locator('#mobile-menu a[href]:visible, #mobile-menu button:visible').all()
+        assert len(menu_controls) >= 10
+        for control in menu_controls:
+            box = control.bounding_box()
+            assert box and box['width'] >= 48 and box['height'] >= 48, (mw, 'mobile-menu', control.inner_text(), box)
+        if mw in (390, 320):
+            page.screenshot(path=str(OUTPUT / f'mobile-menu-{mw}.png'))
+        page.keyboard.press('Escape')
+        expect(page.locator('#mobile-menu')).to_have_attribute('aria-hidden', 'true')
+        page.locator('.case-study-trigger').first.click()
+        expect(page.locator('#proj-overlay')).to_have_attribute('aria-hidden', 'false')
+        assert page.locator('#proj-overlay').evaluate('(el) => el.scrollWidth <= el.clientWidth'), f'Proj overlay overflow at {mw}'
+        ext_links = page.locator('#proj-overlay .proj-ext-link:visible').all()
+        assert len(ext_links) >= 1
+        modal_controls = page.locator('#proj-overlay a[href]:visible, #proj-overlay button:visible').all()
+        assert len(modal_controls) >= 2
+        for control in modal_controls:
+            box = control.bounding_box()
+            assert box and box['width'] >= 48 and box['height'] >= 48, (mw, 'proj-overlay', control.get_attribute('class'), control.inner_text(), box)
+        if mw in (390, 320):
+            page.screenshot(path=str(OUTPUT / f'case-study-{mw}.png'))
+        page.keyboard.press('Escape')
+        expect(page.locator('#proj-overlay')).to_have_attribute('aria-hidden', 'true')
     retina = browser.new_page(viewport={'width':390,'height':844}, device_scale_factor=2)
     retina.on('pageerror', lambda error: errors.append(str(error)))
     retina.route('https://abacus.jasoncameron.dev/**', likes_api)
