@@ -397,6 +397,7 @@ nav.scrolled {
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transition: opacity 280ms var(--ease-spring);
   display: flex;
@@ -406,6 +407,7 @@ nav.scrolled {
 
 .mobile-menu-overlay.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
