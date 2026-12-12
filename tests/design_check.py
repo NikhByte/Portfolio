@@ -32,16 +32,16 @@ with sync_playwright() as playwright:
     expect(page.locator(".artifact-note")).to_contain_text("Illustrative sample")
     assert page.locator(".card-like-btn, .like-btn, .filter-btn").count() == 0
     assert not like_requests
-    expect(page.locator(".project-card")).to_have_count(5)
-    expect(page.locator(".project-card .card-proof")).to_have_count(5)
-    expect(page.locator("#writing .writing-post:visible")).to_have_count(1)
+    expect(page.locator(".project-card")).to_have_count(6)
+    expect(page.locator(".project-card .card-proof")).to_have_count(6)
+    expect(page.locator("#writing .writing-post:visible")).to_have_count(3)
 
     featured_box = page.locator(".featured-project").bounding_box()
     card_widths = page.locator(".project-card").evaluate_all(
         "cards => cards.map(card => card.getBoundingClientRect().width)"
     )
     assert featured_box and featured_box["width"] > max(card_widths)
-    # three cards in the first row and two wider ones in the second: equal within each row
+    # two rows of three cards (five builds and the repositories card): equal within each row
     assert max(card_widths[:3]) - min(card_widths[:3]) < 1
     assert max(card_widths[3:]) - min(card_widths[3:]) < 1
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

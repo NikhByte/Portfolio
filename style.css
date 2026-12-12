@@ -57,14 +57,12 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 .hero { position: relative; overflow: clip; }
 #hero > canvas.hero-field { position: absolute; inset: var(--nav) auto auto 0; width: 100%; height: calc(100% - var(--nav)); z-index: 0; pointer-events: none; }
 .hero > .wrap { position: relative; z-index: 1; }
-.hero__proof { margin: var(--s-5) 0 0; font-size: var(--t-small); color: var(--muted); }
+.hero__proof { margin: var(--s-6) 0 0; max-width: 44ch; font-size: var(--t-body); font-weight: 500; color: var(--ink); }
+.hero__proof strong { font-weight: 500; color: var(--accent); }
 .hero .btn-row { margin-top: var(--s-6); }
 
-/* the art: the CogniOS window on the lit sage ground, one soft light */
-.hero__art { background:
-    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 70%, var(--ground-accent)), transparent 70%),
-    var(--ground-bg); }
+/* the art: the CogniOS window on a flat dark surface panel */
+.hero__art { background: var(--ground-bg); box-shadow: inset 0 0 0 1px var(--line); }
 .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 340px; z-index: 2; }
 .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 56px 96px; }
 .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
@@ -117,6 +115,17 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 .build-panel .ic-tile { --tile-bg: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 10px 24px -16px rgb(0 0 0 / .4); }
 .project-card .card-proof { margin: 0; font: 500 15px/1.3 var(--font-mono); color: var(--ground-ink); }
 .project-card .card-proof strong { font-weight: 500; }
+.repo-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; }
+.repo-card .repo-card__link { margin-top: var(--s-3); align-self: flex-start; }
+.repo-card .build-panel { margin-top: auto; }
+/* desktop: the build panels are slim strips so all six cards sit on one screen */
+@media (min-width: 1024px) {
+  #builds .project-card { --c-pad: 24px; }
+  #builds .section-head, #builds h2#builds-h { max-width: none; }
+  #builds .project-card > .panel { margin-top: var(--s-4); }
+  #builds .build-panel { --p-h: 64px; grid-auto-flow: column; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-4); }
+  #builds .project-card .card-proof { font-size: 13px; text-align: right; }
+}
 button.link { background: none; border: 0; padding: 0; font: inherit; font-weight: 500; cursor: pointer; }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -140,7 +149,14 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 /* ------------------------------------------------------------ about: the statement */
 .statement .about-label { margin: 0 0 var(--s-6); color: var(--muted); font-family: var(--font-text); font-size: var(--t-label); font-weight: 500; letter-spacing: 0; line-height: 1.4; }
 .statement .mo-wh__text { margin: 0; }
-.statement .about-prose { margin: var(--s-8) 0 0; color: var(--ink); font-size: var(--t-lead); line-height: 1.55; max-width: 62ch; }
+.statement > .wrap { display: flex; flex-direction: column; }
+.statement .about-foot { margin-top: auto; padding-top: var(--s-8); align-items: start; }
+.statement .about-prose { margin: 0; color: var(--ink); font-size: var(--t-lead); line-height: 1.55; max-width: 62ch; }
+.about-facts { margin: 0; display: grid; gap: var(--s-4); }
+.about-facts > div { display: grid; gap: var(--s-1); }
+.about-facts dt { color: var(--muted); font-size: var(--t-small); }
+.about-facts dd { margin: 0; font-weight: 500; }
+@media (max-width: 1023px) { .statement .about-foot > * { grid-column: 1 / -1; } }
 
 /* ------------------------------------------------------------ experience */
 .work-list { list-style: none; margin: 0; padding: 0; }
@@ -156,19 +172,20 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 /* ------------------------------------------------------------ tools: one board on the lit ground */
 .tool-grid { align-content: start; }
 .card.tool-board { --c-pad: 32px; display: grid; gap: var(--s-6); align-content: start; border: 0; box-shadow: none; color: var(--ground-ink); border-radius: var(--r-lg);
-  background: radial-gradient(80% 70% at 0% 0%, color-mix(in oklab, var(--ground-surface) 85%, white), transparent 70%), var(--ground-bg); }
+  background: var(--ground-bg); box-shadow: inset 0 0 0 1px var(--line); }
+.tool-board-open { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter, 24px); row-gap: var(--s-7); }
+.tool-board-open .tool-group { padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
 .tool-board--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tool-board--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tool-group { display: grid; align-content: start; gap: var(--s-4); }
-.tool-group .stack-domain-label { color: var(--ground-ink); }
-.tool-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-.tool-list .ic-tile { --tile: 36px; }
+.tool-group .stack-domain-label { color: var(--ink); }
+.tool-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tool-list .ic-tile { --tile: 44px; }
 .tool-list .ic-tile > .ic { --ic-s: 24px; }
-.tool-list li { display: flex; align-items: center; gap: var(--s-3); font-size: 15px; font-weight: 500; }
+.tool-list li { display: flex; align-items: center; gap: var(--s-3); min-height: 60px; font-size: 16px; font-weight: 500; border-bottom: 1px solid var(--line); }
+.tool-list li:last-child { border-bottom: 0; }
 .tool-list .ic-tile { --tile-bg: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
-.tool-list .ic-tile--glyph { --tile-bg: color-mix(in oklab, var(--ground-ink) 8%, transparent); }
-.tool-dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--ground-ink) 45%, transparent); }
-@media (max-width: 1023px) { .grid.tool-grid > .card.tool-board { grid-column: 1 / -1; } }
+@media (max-width: 1023px) { .grid.tool-grid > .card.tool-board { grid-column: 1 / -1; } .tool-board-open { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .card.tool-board { --c-pad: 20px; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ------------------------------------------------------------ education */
@@ -180,7 +197,7 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .course-list li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 639px) { .course-list { grid-template-columns: 1fr; } }
 .edu-record { margin: 0; display: grid; gap: var(--s-5); padding: var(--s-7) var(--s-6); border-radius: var(--r-lg); color: var(--ground-ink);
-  background: radial-gradient(70% 80% at 12% 0%, color-mix(in oklab, var(--ground-surface) 85%, white), transparent 70%), var(--ground-bg); }
+  background: var(--ground-bg); box-shadow: inset 0 0 0 1px var(--line); }
 .edu-record > div:last-child { border-bottom: 0; padding-bottom: 0; }
 .edu-record > div { display: grid; gap: var(--s-1); padding-bottom: var(--s-5); border-bottom: 1px solid color-mix(in oklab, var(--ground-ink) 16%, transparent); }
 .edu-record dt { color: var(--ground-muted); font-size: var(--t-small); }
@@ -192,7 +209,7 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .writing-grid { align-items: start; align-content: start; }
 .writing-intro { margin: 0 0 var(--s-6); max-width: 52ch; }
 .writing-post { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.writing-post:nth-child(n + 2) { display: none; }
+.writing-post + .writing-post { border-top: 0; }
 .writing-post-heading { margin: 0; }
 .writing-post-header { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
 .writing-post-left { display: grid; gap: var(--s-2); }
@@ -208,7 +225,7 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .writing-code-snippet { margin: var(--s-5) 0 0; padding: var(--s-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 6%, var(--bg)); border: 1px solid var(--line); overflow-x: auto; white-space: pre-wrap; word-break: break-word; font: 400 13px/1.7 var(--font-mono); }
 
 .term-frame { margin: 0; padding: var(--s-7) 0 var(--s-7) var(--s-7); border-radius: var(--r-lg); overflow: clip;
-  background: radial-gradient(70% 80% at 12% 0%, color-mix(in oklab, var(--ground-surface) 85%, white), transparent 70%), var(--ground-bg); }
+  background: var(--ground-bg); box-shadow: inset 0 0 0 1px var(--line); }
 .term { border-radius: 12px 0 0 12px; }
 .term__body { margin: 0; padding: var(--s-5) var(--s-6); font: 400 14px/1.7 var(--font-mono); color: #eceef0; white-space: pre; overflow: hidden; }
 .term__body .c { color: #8b9096; }
@@ -474,3 +491,11 @@ main .mo-pc__text .mo-pc__step p { max-width: 56ch; }
 }
 @keyframes story-scan { from { transform: translateY(-40px); } to { transform: translateY(190px); } }
 @keyframes beam-land { 0%, 78% { color: #fff; text-shadow: none; } 84% { color: var(--p-accent); text-shadow: 0 0 12px var(--p-accent); } 100% { color: #fff; text-shadow: none; } }
+
+/* ------------------------------------------------------------ one dark system: panels are a raised flat surface, not the kit's sand mesh */
+html[data-ground] { --ground-bg: #181818; --ground-surface: #222222; --ground-ink: #ffffff; --ground-muted: #a3a3a3; --ground-accent: #dafa9c; }
+.panel:not([data-fx], .panel--device) { background-image: none !important; box-shadow: inset 0 0 0 1px var(--line); }
+footer.closing .closing__cta.close--type { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+footer.closing .closing__cta.close--type > .btn { background: var(--p-action); color: var(--p-action-ink); }
+@media (max-width: 1023px) { #builds { --h: 2; } }
+@media (max-width: 639px) { .tool-board-open { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }

@@ -5,18 +5,33 @@
     "reason": "a résumé list of one lab role and three hackathons; the brief has no photographs or screens for them, and each row already carries the real marks of its tools"
   },
   {
-    "check": "cut-text",
-    "target": "d-thumb--i",
-    "reason": "the collage hero cuts the CogniOS window at the frame's bottom by design (layout-v4 hero collage); the cut rows are part of the window, not page copy"
-  },
-  {
-    "check": "section-gaps",
-    "target": "section#hero / section#projects",
-    "reason": "the kit's collage hero (layout-v4) ends on its window's cut edge with its own bottom space; the gap below it is the hero layout's, not a section rhythm the page sets"
-  },
-  {
     "check": "no-visual",
     "target": "section#builds",
     "reason": "every build card carries a lit panel with the real marks of its tools; on a phone the panels are slimmed to strips so six cards fit two screens, and the same panels show at full size from 640px up"
+  },
+  {
+    "check": "cut-text",
+    "target": "div.d-row:nth-of-type(2) > div > b \"rsync backup\"",
+    "reason": "the collage hero cuts the CogniOS window at the frame's bottom by design (layout-v4 hero collage); the cut row is part of the window, not page copy"
+  },
+  {
+    "check": "no-visual",
+    "target": "section#education",
+    "reason": "an education record: a degree, its coursework and two grades; there is no photograph or screen of a GPA, and the grades sit on their own raised record card"
+  },
+  {
+    "check": "stagger",
+    "target": "article.writing-post:nth-of-type(2) > h3.writing-post-heading",
+    "reason": "the third 'line' is the accordion's chevron button inside the heading's disclosure control, not a headline broken across columns"
+  },
+  {
+    "check": "stagger",
+    "target": "article.writing-post:nth-of-type(3) > h3.writing-post-heading",
+    "reason": "the third 'line' is the accordion's chevron button inside the heading's disclosure control, not a headline broken across columns"
+  },
+  {
+    "check": "card-layout",
+    "target": "div#project-grid",
+    "reason": "one grid of six build cards on one screen: each card carries its own project's real tool marks and its own measured number; the page's other sections use lists, a record card and the pinned story, not this card"
   }
 ]
