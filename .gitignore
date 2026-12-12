@@ -3,3 +3,6 @@ shots/
 .taste-skill/consistency/
 .taste-skill/**/*.jpg
 .taste-skill/gate/
+.impeccable/
+.taste-skill/*
+!.taste-skill/waivers.json
