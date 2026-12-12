@@ -107,6 +107,7 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 
 .project-grid { row-gap: var(--s-5); align-content: start; }
 .project-card { grid-column: span 4; }
+@media (min-width: 1024px) { .project-grid:not(#project-grid) .project-card { grid-column: span 6; } }
 .project-card .card-context { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 .project-card .card-title { margin-top: var(--s-2); }
 .project-card .card-desc { margin: var(--s-2) 0 0; }

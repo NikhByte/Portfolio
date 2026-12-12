@@ -582,33 +582,6 @@
         { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/Credo' },
       ],
     },
-
-    'localai': {
-      name: 'Local AI Environment',
-      sub: 'Offline LLM setup · RTX 3050 laptop GPU · In progress',
-      overview: 'This is my offline LLM setup on a laptop RTX 3050 with 4 GB of VRAM. Ollama serves the models and Open WebUI provides the interface. I use it to compare quantization levels, memory use, speed, and temperature instead of relying on cloud inference.',
-      timeline: [
-        { date: 'Month 1', event: 'I installed Ollama, tried Llama 3 8B and Mistral 7B, and watched VRAM use with nvidia-smi.', milestone: true },
-        { date: 'Month 2', event: 'I added Open WebUI in Docker and kept the model files on persistent SSD storage.' },
-        { date: 'Month 3', event: 'I compared Q4_K_M, Q5, and Q8 using tokens per second and memory use.', milestone: true },
-        { date: 'Month 4', event: 'I fed local inference sessions into CogniOS as examples of compute-bound work.' },
-        { date: 'Ongoing', event: 'I am testing smaller reasoning models and trying a local RAG setup.', milestone: true },
-      ],
-      stack: [
-        { label: 'INFRA', tags: ['Ollama', 'Open WebUI', 'Docker'] },
-        { label: 'GPU', tags: ['CUDA', 'RTX 3050 (4GB)', 'cuDNN'] },
-        { label: 'QUANT', tags: ['GGUF', 'Q4_K_M', 'llama.cpp'] },
-      ],
-      hurdles: [
-        { title: 'Four gigabytes of VRAM is not much', desc: 'Models above roughly 7B at Q4 spill onto the CPU, and speed drops from about 35 to 4 tokens per second. I keep a small table of model size, quantization, context, and memory use.' },
-        { title: 'Long runs heat up the laptop', desc: 'Sustained batches pushed the GPU to its thermal limit. I reduced the context size and changed the fan curve for longer tests.' },
-        { title: 'Switching models leaves memory behind', desc: 'I added a shell alias that unloads the current model before the next one starts.' },
-      ],
-      links: [
-        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/LocalAI-Setup' },
-        { label: '↗ Setup Guide', href: 'https://github.com/NikhByte/LocalAI-Setup' }
-      ],
-    },
   };
 
   var overlay = document.getElementById('proj-overlay');
