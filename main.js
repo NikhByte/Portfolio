@@ -856,4 +856,62 @@
     });
   })();
 
+  /* Shared project motion: one layer for every project story and card.
+     1. rail: a hairline beside the pinned story fills as you scroll through #projects
+     2. reveal: each project block eases in once, the first time it is on screen
+     3. scrub: moving the pointer across a project's window scrubs its animation
+     Nothing runs under reduced motion, and without script everything simply shows. */
+  (function projectMotion() {
+    if (motionPreference.matches || !('IntersectionObserver' in window)) return;
+    var root = document.documentElement;
+
+    // 1. rail
+    var pinned = document.querySelector('#projects[data-moment="pinned-chapters"]');
+    if (pinned) {
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var r = pinned.getBoundingClientRect();
+        var span = Math.max(1, r.height - innerHeight);
+        var p = Math.min(1, Math.max(0, -r.top / span));
+        pinned.style.setProperty('--rail', p.toFixed(3));
+      };
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
+    }
+
+    // 2. reveal once
+    var targets = document.querySelectorAll('#beamshare .beam-copy, #beamshare .beam-visual, #builds .project-card');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        io.unobserve(el);
+        requestAnimationFrame(function () { el.classList.add('is-in'); });
+        setTimeout(function () { el.classList.remove('pm-reveal', 'is-in'); el.style.removeProperty('--pm-i'); }, 1400);
+      });
+    }, { threshold: 0.15 });
+    targets.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.9 && r.bottom > 0) return;   // already on screen: leave it
+      el.style.setProperty('--pm-i', String(i % 3));
+      el.classList.add('pm-reveal');
+      io.observe(el);
+    });
+
+    // 3. scrub
+    document.querySelectorAll('.story-visual, .beam-visual').forEach(function (el) {
+      el.querySelectorAll('.story-bars i').forEach(function (b, i) { b.style.setProperty('--i', String(i)); });
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = el.getBoundingClientRect();
+        var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        el.style.setProperty('--scrub', x.toFixed(3));
+        el.classList.add('is-scrub');
+      });
+      el.addEventListener('pointerleave', function () { el.classList.remove('is-scrub'); el.style.removeProperty('--scrub'); });
+    });
+  })();
+
 })();
