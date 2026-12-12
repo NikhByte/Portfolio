@@ -35,7 +35,7 @@ with sync_playwright() as p:
     expect(page.locator('.hero-artifact')).to_be_visible()
     expect(page.locator('.artifact-result strong')).to_have_text('COMPUTE_BOUND')
     assert page.locator('.card-like-btn, .like-btn, .filter-btn').count() == 0
-    assert page.locator('main > section').evaluate_all('(sections) => sections.slice(0, 3).map(section => section.id)') == ['hero', 'projects', 'about']
+    assert page.locator('main > section').evaluate_all('(sections) => sections.slice(0, 3).map(section => section.id)') == ['hero', 'projects', 'beamshare']
     for width, height in [(1440,900),(1024,768),(768,1024),(390,844),(320,740)]:
         page.set_viewport_size({'width':width,'height':height})
         page.screenshot(path=str(OUTPUT / f'hero-{width}.png'))
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     assert not page.locator('#mobile-menu').evaluate('(el) => el.contains(document.activeElement)')
     expect(page.locator('#hero a[href]').first).to_be_focused()
     assert page.locator('.project-card[role], .project-card[tabindex], .featured-project[tabindex]').count() == 0
-    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 7
+    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 8
     assert page.locator('#stack h3.stack-domain-label').count() == 5
     assert page.locator('#work h3.work-role').count() == 4
     assert page.locator('#education h3.edu-degree').count() == 1
