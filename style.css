@@ -414,3 +414,63 @@ main .mo-pc__text .mo-pc__step p { max-width: 56ch; }
   .is-scrub .beam-line b { animation: none; transform: translateX(calc(-100% + var(--scrub, 0) * 460%)); }
   .is-scrub .beam-bar i { animation: none; transform: scaleX(calc(.04 + .96 * var(--scrub, 0))); transition: transform 120ms linear; }
 }
+
+/* case study redesign: sticky section nav, counting stats, drawing timeline, opening problems */
+.proj-overlay-body { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+.proj-cs-nav { position: sticky; top: calc(var(--hdr, 140px) + var(--s-6)); display: grid; gap: 2px; }
+.proj-cs-prog { height: 2px; margin-bottom: var(--s-3); background: var(--line); }
+.proj-cs-prog b { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.proj-cs-link { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; min-height: 48px; padding: 0 0 0 14px; border-left: 2px solid var(--line); color: var(--muted); font-size: 15px; transition: color 250ms var(--ease), border-color 250ms var(--ease); }
+.proj-cs-link:hover { color: var(--ink); }
+.proj-cs-link.on { color: var(--ink); border-left-color: var(--accent); }
+.proj-cs-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.proj-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-6); }
+.proj-stat { padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); display: grid; gap: var(--s-1); }
+.proj-stat strong { font: 500 clamp(26px, 3vw, 34px)/1.1 var(--font-text); color: var(--accent); font-variant-numeric: tabular-nums; }
+.proj-stat span { color: var(--muted); font-size: 14px; }
+.proj-timeline { position: relative; padding-left: var(--s-6); }
+.proj-timeline::before, .proj-timeline::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.proj-timeline::after { background: var(--accent); transform: scaleY(var(--tl, 0)); transform-origin: top; }
+.proj-timeline-item { position: relative; border-bottom: 0; padding: var(--s-3) 0 var(--s-5); grid-template-columns: minmax(0, 1fr); gap: var(--s-1); opacity: .5; transition: opacity 400ms var(--ease); }
+.proj-timeline-item::before { content: ""; position: absolute; left: calc(-1 * var(--s-6)); top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-strong); transition: background 300ms var(--ease), border-color 300ms var(--ease); }
+.proj-timeline-item.on { opacity: 1; }
+.proj-timeline-item.on::before { background: var(--accent); border-color: var(--accent); }
+.proj-hurdle { padding: 0; overflow: hidden; }
+.proj-hurdle-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 56px; padding: var(--s-3) var(--s-5); }
+.proj-hurdle-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.proj-hurdle-head .proj-hurdle-title { margin: 0; font: 500 var(--t-body)/1.4 var(--font-text); }
+.proj-hurdle-x { color: var(--accent); font-size: 22px; transition: transform 300ms var(--ease); }
+.proj-hurdle.open .proj-hurdle-x { transform: rotate(45deg); }
+.proj-hurdle-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms cubic-bezier(.2, .7, .2, 1); }
+.proj-hurdle.open .proj-hurdle-body { grid-template-rows: 1fr; }
+.proj-hurdle-body > div { min-height: 0; overflow: hidden; padding: 0 var(--s-5); }
+.proj-hurdle.open .proj-hurdle-body > div { padding-bottom: var(--s-5); }
+.proj-vs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-bottom: var(--s-3); }
+.proj-vs span { padding: 10px 12px; border-radius: var(--r-sm, 8px); font: 400 13px/1.5 var(--font-mono); }
+.proj-vs .bad { background: rgb(255 120 90 / .12); color: #ffb9a6; }
+.proj-vs .good { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
+@media (max-width: 1023px) {
+  .proj-overlay-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .proj-cs-nav { display: none; }
+}
+@media (max-width: 639px) { .proj-stats { grid-template-columns: minmax(0, 1fr); } .proj-vs { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .proj-hurdle-body, .proj-timeline-item { transition: none; } }
+
+/* motion ideas A to E (main.js, projectMotion) */
+@media (prefers-reduced-motion: no-preference) {
+  .story-rows { position: relative; }
+  .story-rows.is-scanning::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: linear-gradient(transparent, color-mix(in oklab, var(--p-accent) 22%, transparent) 70%, transparent); pointer-events: none; animation: story-scan 2.4s cubic-bezier(.5, 0, .5, 1) 1; }
+  .story-row.is-hit { transition: background 400ms ease; }
+  [data-moment="pinned-chapters"].is-live .mo-pc__visual .story-class i { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); transition-duration: 1100ms; }
+  .story-visual, .beam-visual { perspective: 900px; position: relative; }
+  .story-win { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 220ms ease-out; }
+  .story-win .story-body { transform: translateZ(22px); }
+  .story-raw { position: absolute; z-index: 3; width: 190px; padding: 8px 10px; border: 1px solid var(--p-accent); border-radius: var(--r-md); background: #0b0c09; color: var(--p-accent); font: 400 12px/1.6 var(--font-mono); opacity: 0; transform: translateY(6px) scale(.97); transition: opacity 160ms ease, transform 220ms ease; pointer-events: none; }
+  .story-raw.show { opacity: 1; transform: none; }
+  .story-raw b { color: #fff; font-weight: 500; }
+  .beam-line b { width: 34%; background: linear-gradient(90deg, transparent, var(--p-accent)); box-shadow: 0 0 10px color-mix(in oklab, var(--p-accent) 70%, transparent); border-radius: 2px; }
+  .beam-recv em { animation: beam-land 3s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .is-scrub .beam-recv em { animation: none; }
+}
+@keyframes story-scan { from { transform: translateY(-40px); } to { transform: translateY(190px); } }
+@keyframes beam-land { 0%, 78% { color: #fff; text-shadow: none; } 84% { color: var(--p-accent); text-shadow: 0 0 12px var(--p-accent); } 100% { color: #fff; text-shadow: none; } }

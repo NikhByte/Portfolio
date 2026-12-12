@@ -401,6 +401,11 @@
         { date: 'Aug 2025', event: 'I added an Isolation Forest and started saving anomaly events in the rolling recorder.' },
         { date: 'Ongoing', event: 'I am building a simulator to compare CFS, EDF, and PPO policies on recorded workloads.', milestone: true },
       ],
+      stats: [
+        { n: 18, label: 'signals per process' },
+        { n: 50000, label: 'generated training samples', approx: true },
+        { n: 1.4, dec: 1, label: 'ms per prediction (my tests)' },
+      ],
       stack: [
         { label: 'CORE', tags: ['Python', 'C', 'psutil', 'SQLite WAL'] },
         { label: 'ML', tags: ['XGBoost', 'Isolation Forest', 'scikit-learn', 'MLflow'] },
@@ -408,9 +413,9 @@
         { label: 'LLM', tags: ['Gemma LLM', 'Ollama'] },
       ],
       hurdles: [
-        { title: 'Working without root', desc: 'Many useful hardware counters need root access. I limited the model to 18 signals available through /proc and psutil, then smoothed the differences between samples to cut down noise.' },
-        { title: 'Keeping inference cheap', desc: 'The detector should not become part of the problem. Trimming features, reusing NumPy arrays, and loading the native XGBoost model brought prediction time to about 1.4 ms in my tests.' },
-        { title: 'Making synthetic data less tidy', desc: 'My first generated traces were too uniform, so the model learned patterns that did not look much like real workloads. I added bursts and uneven timing to make the samples less predictable.' },
+        { title: 'Working without root', before: 'Counters that need root', after: '18 signals from /proc and psutil', desc: 'Many useful hardware counters need root access. I limited the model to 18 signals available through /proc and psutil, then smoothed the differences between samples to cut down noise.' },
+        { title: 'Keeping inference cheap', before: 'Heavy features, slow prediction', after: 'About 1.4 ms per prediction', desc: 'The detector should not become part of the problem. Trimming features, reusing NumPy arrays, and loading the native XGBoost model brought prediction time to about 1.4 ms in my tests.' },
+        { title: 'Making synthetic data less tidy', before: 'Traces too uniform', after: 'Bursts and uneven timing', desc: 'My first generated traces were too uniform, so the model learned patterns that did not look much like real workloads. I added bursts and uneven timing to make the samples less predictable.' },
         { title: 'Keeping crash data readable', desc: 'The recorder writes through a two-file WAL setup, so the last saved state can still be read if the process dies midway through a write.' },
       ],
       links: [
@@ -422,6 +427,11 @@
       name: 'BeamShare',
       sub: 'File transfer from the terminal to any browser · Personal project · In progress',
       overview: 'BeamShare moves a file from a laptop to any browser that has nothing installed. The sender runs a Go CLI, beam, which embeds a web receiver called Gaze and prints a link and a QR code. The file travels over a direct WebRTC channel when the network allows it, over the local network when both devices share one, and through an encrypted relay when neither works. Large files are written to disk by the browser instead of being held in memory.',
+      stats: [
+        { n: 3, label: 'transfer paths: WebRTC, LAN, relay' },
+        { n: 20.9, dec: 1, label: 'MB idle, measured on loopback' },
+        { n: 50, label: 'concurrent downloads in that test' },
+      ],
       timeline: [
         { date: 'Jul 2026', event: 'I started the project: a Go CLI that embeds a web receiver, serves the download and shows a QR code in the terminal.', milestone: true },
         { date: 'Jul 2026', event: 'I added resumable transfers, browser storage through OPFS for large files, a browser sender and a local-network fallback.' },
@@ -603,7 +613,7 @@
   }
 
   function renderTimeline(items) {
-    return '<div class="proj-timeline">' + items.map(function(item) {
+    return '<div class="proj-timeline" data-timeline>' + items.map(function(item) {
       return '<div class="proj-timeline-item' + (item.milestone ? ' milestone' : '') + '">' +
         '<p class="proj-tl-date">' + item.date + '</p>' +
         '<p class="proj-tl-event">' + item.event + '</p>' +
@@ -612,11 +622,23 @@
   }
 
   function renderHurdles(hurdles) {
-    return '<div class="proj-hurdle-list">' + hurdles.map(function(h) {
-      return '<div class="proj-hurdle">' +
-        '<h4 class="proj-hurdle-title">' + h.title + '</h4>' +
-        '<p class="proj-hurdle-desc">' + h.desc + '</p>' +
+    return '<div class="proj-hurdle-list">' + hurdles.map(function(h, i) {
+      var id = 'hurdle-' + i;
+      return '<div class="proj-hurdle' + (i === 0 ? ' open' : '') + '">' +
+        '<button type="button" class="proj-hurdle-head" aria-expanded="' + (i === 0) + '" aria-controls="' + id + '">' +
+          '<span class="proj-hurdle-title">' + h.title + '</span><span class="proj-hurdle-x" aria-hidden="true">+</span></button>' +
+        '<div class="proj-hurdle-body" id="' + id + '"><div>' +
+          (h.before ? '<div class="proj-vs"><span class="bad">Before: ' + h.before + '</span><span class="good">After: ' + h.after + '</span></div>' : '') +
+          '<p class="proj-hurdle-desc">' + h.desc + '</p>' +
+        '</div></div>' +
       '</div>';
+    }).join('') + '</div>';
+  }
+
+  function renderStats(stats) {
+    if (!stats) return '';
+    return '<div class="proj-stats">' + stats.map(function(x) {
+      return '<div class="proj-stat"><strong data-n="' + x.n + '" data-dec="' + (x.dec || 0) + '">' + (x.approx ? '~' : '') + x.n.toLocaleString('en-US') + '</strong><span>' + x.label + '</span></div>';
     }).join('') + '</div>';
   }
 
@@ -626,6 +648,66 @@
     trigger.setAttribute('aria-controls', 'proj-overlay');
     trigger.setAttribute('aria-expanded', 'false');
   });
+
+  var csCleanup = null;
+  function wireCaseStudy() {
+    if (csCleanup) csCleanup();
+    var calm = motionPreference.matches;
+    var header = overlay.querySelector('.proj-overlay-header');
+    overlayBody.style.setProperty('--hdr', (header ? header.offsetHeight : 140) + 'px');
+    var links = overlayBody.querySelectorAll('.proj-cs-link');
+    var tl = overlayBody.querySelector('[data-timeline]');
+    var items = tl ? Array.prototype.slice.call(tl.children) : [];
+    var stats = overlayBody.querySelectorAll('.proj-stat strong');
+    var counted = false;
+    function count() {
+      if (counted) return; counted = true;
+      stats.forEach(function(el) {
+        var t = +el.dataset.n, d = +el.dataset.dec, pre = el.textContent.charAt(0) === '~' ? '~' : '', st = performance.now();
+        (function f(now) {
+          var k = Math.min(1, (now - st) / 1400), v = t * (1 - Math.pow(1 - k, 4));
+          el.textContent = pre + (d ? v.toFixed(d) : Math.round(v).toLocaleString('en-US'));
+          if (k < 1) requestAnimationFrame(f);
+        })(st);
+      });
+    }
+    function spy() {
+      var vis = overlay.clientHeight, cur = 0;
+      links.forEach(function(l, i) {
+        var sec = overlayBody.querySelector('#' + l.dataset.to);
+        if (sec && sec.getBoundingClientRect().top < vis * 0.45) cur = i;
+      });
+      links.forEach(function(l, i) { l.classList.toggle('on', i === cur); });
+      var bar = overlayBody.querySelector('.proj-cs-prog b');
+      var max = overlay.scrollHeight - overlay.clientHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, overlay.scrollTop / max) : 0) + ')';
+      if (tl) {
+        var r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vis * 0.7 - r.top) / r.height));
+        tl.style.setProperty('--tl', p.toFixed(3));
+        items.forEach(function(it, i) { it.classList.toggle('on', p >= i / items.length + 0.03); });
+      }
+      var st = overlayBody.querySelector('.proj-stats');
+      if (st && st.getBoundingClientRect().top < vis * 0.9) count();
+    }
+    if (calm) { items.forEach(function(it) { it.classList.add('on'); }); if (tl) tl.style.setProperty('--tl', '1'); counted = true; }
+    var ticking = false;
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function() { ticking = false; spy(); }); } }
+    overlay.addEventListener('scroll', onScroll, { passive: true });
+    links.forEach(function(l) {
+      l.addEventListener('click', function() {
+        var sec = overlayBody.querySelector('#' + l.dataset.to);
+        if (sec) overlay.scrollTo({ top: sec.offsetTop - (header ? header.offsetHeight : 0) + overlayBody.offsetTop - 8, behavior: calm ? 'auto' : 'smooth' });
+      });
+    });
+    overlayBody.querySelectorAll('.proj-hurdle-head').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var o = b.parentElement.classList.toggle('open');
+        b.setAttribute('aria-expanded', String(o));
+      });
+    });
+    csCleanup = function() { overlay.removeEventListener('scroll', onScroll); csCleanup = null; };
+    spy();
+  }
 
   function openOverlay(projectId) {
     var p = PROJECTS[projectId];
@@ -639,33 +721,24 @@
     if (overlaySub) overlaySub.textContent = p.sub;
 
     if (overlayBody) {
+      var sections = [
+        ['short', 'The short version', '<p class="proj-overview">' + p.overview + '</p>' + renderStats(p.stats)],
+        ['build', 'Build notes', renderTimeline(p.timeline)],
+        ['stack', 'Tools and structure', renderStack(p.stack)],
+        ['problems', 'Problems I worked through', renderHurdles(p.hurdles)],
+        ['links', 'Links', '<div class="proj-link-row">' + p.links.map(function(l) {
+          return '<a href="' + l.href + '" class="proj-ext-link" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
+        }).join('') + '</div>']
+      ];
       overlayBody.innerHTML =
-        '<div>' +
-          '<div class="proj-section">' +
-            '<h3 class="proj-section-label">The short version</h3>' +
-            '<p class="proj-overview">' + p.overview + '</p>' +
-          '</div>' +
-          '<div class="proj-section">' +
-            '<h3 class="proj-section-label">Build notes</h3>' +
-            renderTimeline(p.timeline) +
-          '</div>' +
-          '<div class="proj-section">' +
-            '<h3 class="proj-section-label">Links</h3>' +
-            '<div class="proj-link-row">' + p.links.map(function(l) {
-              return '<a href="' + l.href + '" class="proj-ext-link" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
-            }).join('') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div>' +
-          '<div class="proj-section">' +
-            '<h3 class="proj-section-label">Tools and structure</h3>' +
-            renderStack(p.stack) +
-          '</div>' +
-          '<div class="proj-section">' +
-            '<h3 class="proj-section-label">Problems I worked through</h3>' +
-            renderHurdles(p.hurdles) +
-          '</div>' +
-        '</div>';
+        '<nav class="proj-cs-nav" aria-label="Case study sections"><div class="proj-cs-prog"><b></b></div>' +
+          sections.map(function(x, i) { return '<button type="button" class="proj-cs-link' + (i === 0 ? ' on' : '') + '" data-to="cs-' + x[0] + '">' + x[1] + '</button>'; }).join('') +
+        '</nav>' +
+        '<div class="proj-cs-main">' + sections.map(function(x) {
+          return '<div class="proj-section" id="cs-' + x[0] + '"><h3 class="proj-section-label">' + x[1] + '</h3>' + x[2] + '</div>';
+        }).join('') + '</div>';
+      overlay.scrollTop = 0;
+      wireCaseStudy();
     }
 
     overlay.classList.add('open');
@@ -898,6 +971,69 @@
       el.style.setProperty('--pm-i', String(i % 3));
       el.classList.add('pm-reveal');
       io.observe(el);
+    });
+
+    // A + C: story visuals play when they come into view (the pinned step opening, or the rest layout on screen)
+    function countUp(el, ms) {
+      var m = el.textContent.match(/^([\d.]+)(.*)$/);
+      if (!m) return;
+      var t = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, suf = m[2], st = performance.now();
+      (function f(now) {
+        var k = Math.min(1, (now - st) / ms);
+        el.textContent = (t * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suf;
+        if (k < 1) requestAnimationFrame(f);
+      })(st);
+    }
+    function play(vis) {
+      vis.querySelectorAll('.story-row .num').forEach(function (n, i) { setTimeout(function () { countUp(n, 900); }, i * 180); });
+      vis.querySelectorAll('.story-class em').forEach(function (n) { countUp(n, 1100); });
+      var rows = vis.querySelector('.story-rows');
+      if (rows) { rows.classList.remove('is-scanning'); void rows.offsetWidth; rows.classList.add('is-scanning'); }
+    }
+    var seen = new WeakSet();
+    var playIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && (!v.classList.contains('mo-pc__visual') || v.classList.contains('is-on')) && !v.classList.contains('is-played')) {
+          v.classList.add('is-played'); play(v);
+        }
+        if ((!e.isIntersecting || (v.classList.contains('mo-pc__visual') && !v.classList.contains('is-on'))) && v.classList.contains('is-played')) v.classList.remove('is-played');
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.story-visual').forEach(function (v) {
+      playIO.observe(v);
+      new MutationObserver(function () {
+        if (v.classList.contains('is-on') && !v.classList.contains('is-played')) { v.classList.add('is-played'); play(v); }
+        else if (!v.classList.contains('is-on') && v.classList.contains('mo-pc__visual') && v.classList.contains('is-played')) v.classList.remove('is-played');
+      }).observe(v, { attributes: true, attributeFilter: ['class'] });
+      // C: hover a process to read the raw fields it came from
+      var rowsEl = v.querySelectorAll('.story-row');
+      if (rowsEl.length) {
+        var tip = document.createElement('div');
+        tip.className = 'story-raw'; tip.setAttribute('aria-hidden', 'true');
+        v.append(tip);
+        rowsEl.forEach(function (row) {
+          row.addEventListener('pointerenter', function () {
+            var name = row.querySelector('b').textContent, pid = row.querySelector('small').textContent.replace('pid ', ''), cpu = row.querySelector('.num').textContent;
+            tip.innerHTML = '<b>/proc/' + pid + '/stat</b><br>comm ' + name + '<br>cpu ' + cpu;
+            tip.classList.add('show');
+          });
+          row.addEventListener('pointermove', function (e) {
+            var r = v.getBoundingClientRect();
+            tip.style.left = Math.min(r.width - 190, e.clientX - r.left + 14) + 'px';
+            tip.style.top = (e.clientY - r.top + 14) + 'px';
+          });
+          row.addEventListener('pointerleave', function () { tip.classList.remove('show'); });
+        });
+      }
+      // E: depth: the window leans toward the pointer, its body a layer above
+      v.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = v.getBoundingClientRect();
+        v.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg');
+        v.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
+      });
+      v.addEventListener('pointerleave', function () { v.style.removeProperty('--ry'); v.style.removeProperty('--rx'); });
     });
 
     // 3. scrub
