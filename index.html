@@ -48,6 +48,7 @@
   <link rel="modulepreload" href="assets/moments/moments.js" />
   <link rel="modulepreload" href="assets/moments/lib.js" />
   <link rel="modulepreload" href="assets/moments/word-highlight/moment.js" />
+  <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js" />
 </head>
 <body>
 <!-- type: software (a CSE student's portfolio of software projects; the work shown is his own tools)
@@ -56,7 +57,7 @@
      palette soot-pale-lime (picked by Nikhil from three dealt options)
      grounds: flat below the hero, type host (Host Grotesk + JetBrains Mono)
      effect: the hero's particle field (canvas, pauses with its button and under reduced motion)
-     moments: word-highlight in #about -->
+     moments: pinned-chapters in #projects (CogniOS story), word-highlight in #about -->
 
   <header class="nav nav--centre site-nav">
     <div class="wrap nav__bar" id="main-nav">
@@ -151,40 +152,85 @@
       </div></div>
     </section>
 
-    <!-- PROJECTS: CogniOS, text on the left, its pipeline on the split line -->
-    <section id="projects" class="section" aria-labelledby="projects-h">
-      <div class="wrap">
-        <div class="section-head section-head--row">
+    <!-- PROJECTS: CogniOS as the pinned-chapters moment: four steps follow one process (pid 4812) through the pipeline -->
+    <section id="projects" class="section" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="projects-h">
+      <div class="wrap mo-pc__grid featured-project" data-pid="cognios">
+        <div class="mo-pc__text">
+          <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>DevLUP Labs Summer of Code · in progress</p>
           <h2 id="projects-h">CogniOS, my main project. <span class="muted">Workload detection for Linux.</span></h2>
-        </div>
-        <div class="grid featured-project fill" data-pid="cognios">
-          <div class="featured-copy span-6">
-            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>DevLUP Labs Summer of Code · in progress</p>
-            <h3 class="project-heading">Classifies a process from 18 features</h3>
-            <p class="project-desc">CogniOS reads psutil and <code>/proc</code>, turns each sample into 18 features, and asks an XGBoost model whether a process is compute-bound, memory-bound, I/O-bound or idle. An Isolation Forest flags unusual behaviour.</p>
-            <dl class="spec-rows">
-              <div><dt>Runs as</dt><dd>Userspace process, no root</dd></div>
-              <div><dt>Prediction</dt><dd>Under 2 ms with XGBoost</dd></div>
-              <div><dt>Crash log</dt><dd>WAL-backed ring buffer</dd></div>
-              <div><dt>Training data</dt><dd>About 50,000 labelled samples</dd></div>
-            </dl>
-            <div class="project-links">
-              <button type="button" class="btn btn--secondary case-study-trigger">Read the case study</button>
-              <a href="https://github.com/NikhByte/CogniOS" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="CogniOS on GitHub">GitHub</a>
-            </div>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <h3>Read the process table</h3>
+              <p>CogniOS reads <code>/proc</code> and psutil for every process. It runs in userspace, with no root and no kernel patch.</p>
+              <figure class="mo-pc__visual story-visual" role="img" aria-label="Four sample processes read from /proc and psutil, with process 4812 highlighted">
+                <div class="d-win d-win--dark story-win" aria-hidden="true">
+                  <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>cognios · collect</span><span class="story-note">Illustrative sample</span></div>
+                  <div class="story-body">
+                    <div class="story-tags"><span>/proc</span><span>psutil</span><span>no root</span></div>
+                    <div class="story-rows">
+                      <div class="story-row is-hit"><b>python3 train.py</b><small>pid 4812</small><span class="num">87.4%</span></div>
+                      <div class="story-row"><b>rsync backup</b><small>pid 3307</small><span class="num">6.2%</span></div>
+                      <div class="story-row"><b>ollama serve</b><small>pid 2291</small><span class="num">31.0%</span></div>
+                      <div class="story-row"><b>ffmpeg encode</b><small>pid 5120</small><span class="num">74.9%</span></div>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Turn it into 18 signals</h3>
+              <p>CPU, memory, I/O and context switches become 18 features. I trained on about 50,000 samples I generated.</p>
+              <figure class="mo-pc__visual story-visual" role="img" aria-label="Process 4812 turned into a row of 18 feature values from CPU, memory, I/O and context-switch data">
+                <div class="d-win d-win--dark story-win" aria-hidden="true">
+                  <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>cognios · features</span><span class="story-note">Illustrative sample</span></div>
+                  <div class="story-body">
+                    <div class="story-head"><span class="mono">pid 4812</span><b class="mono">18 signals</b></div>
+                    <div class="story-bars"><i style="--h:38%;--d:-0.00s"></i><i style="--h:72%;--d:-0.23s"></i><i style="--h:55%;--d:-0.46s"></i><i style="--h:90%;--d:-0.69s"></i><i style="--h:30%;--d:-0.92s"></i><i style="--h:64%;--d:-1.15s"></i><i style="--h:48%;--d:-1.38s"></i><i style="--h:80%;--d:-1.61s"></i><i style="--h:26%;--d:-1.84s"></i><i style="--h:58%;--d:-2.07s"></i><i style="--h:70%;--d:-2.30s"></i><i style="--h:34%;--d:-2.53s"></i><i style="--h:86%;--d:-2.76s"></i><i style="--h:44%;--d:-2.99s"></i><i style="--h:62%;--d:-3.22s"></i><i style="--h:52%;--d:-3.45s"></i><i style="--h:76%;--d:-3.68s"></i><i style="--h:40%;--d:-3.91s"></i></div>
+                    <p class="story-legend">CPU · memory · I/O · context switches</p>
+                  </div>
+                </div>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Label the workload</h3>
+              <p>XGBoost labels it compute-bound, memory-bound, I/O-bound or idle, in about 1.4 ms in my tests.</p>
+              <figure class="mo-pc__visual story-visual" role="img" aria-label="XGBoost labelling process 4812 as compute-bound at 0.88 confidence in 1.4 ms">
+                <div class="d-win d-win--dark story-win" aria-hidden="true">
+                  <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>cognios · classify</span><span class="story-note">Illustrative sample</span></div>
+                  <div class="story-body">
+                    <div class="story-head"><span class="mono">XGBoost</span><b class="mono">1.4 ms</b></div>
+                    <div class="story-classes">
+                      <div class="story-class is-top"><span>Compute</span><i style="--w:88%"></i><em>0.88</em></div>
+                      <div class="story-class"><span>Memory</span><i style="--w:7%"></i></div>
+                      <div class="story-class"><span>I/O</span><i style="--w:3%"></i></div>
+                      <div class="story-class"><span>Idle</span><i style="--w:2%"></i></div>
+                    </div>
+                    <div class="story-result"><span>pid 4812</span><strong>COMPUTE_BOUND</strong></div>
+                  </div>
+                </div>
+              </figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Flag anything odd</h3>
+              <p>An Isolation Forest flags unusual behaviour. A two-file WAL log stays readable after a crash.</p>
+              <figure class="mo-pc__visual story-visual" role="img" aria-label="Two crash-log files filling in turn, with one saved state marked as an anomaly">
+                <div class="d-win d-win--dark story-win" aria-hidden="true">
+                  <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>cognios · crash log</span><span class="story-note">Illustrative sample</span></div>
+                  <div class="story-body">
+                    <div class="story-log"><span class="mono">wal-a</span><div class="story-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-flag"></i><i></i><i></i><i></i><i></i><u></u></div></div>
+                    <div class="story-log"><span class="mono">wal-b</span><div class="story-cells story-cells--b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u></div></div>
+                    <div class="story-result"><span class="d-chip d-chip--hot">Anomaly</span><strong>Unusual behaviour flagged</strong></div>
+                  </div>
+                </div>
+              </figure>
+            </li>
+          </ol>
+          <div class="project-links">
+            <button type="button" class="btn btn--secondary case-study-trigger">Read the case study</button>
+            <a href="https://github.com/NikhByte/CogniOS" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="CogniOS on GitHub">GitHub</a>
           </div>
-          <figure class="pipeline span-6 start-7" role="img" aria-label="The CogniOS pipeline: /proc and psutil samples become 18 features, XGBoost labels each process as compute, memory, I/O or idle in about 1.4 ms">
-            <div class="pipe-node pipe-in"><span class="mono">/proc</span><span class="mono">psutil</span></div>
-            <div class="pipe-line" aria-hidden="true"></div>
-            <div class="pipe-node pipe-main"><span class="t-label">Features</span><b>18 per sample</b></div>
-            <div class="pipe-line" aria-hidden="true"></div>
-            <div class="pipe-node pipe-main pipe-model"><span class="t-label">XGBoost</span><b>1.4 ms</b></div>
-            <div class="pipe-fan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="pipe-out">
-              <span class="d-chip d-chip--hot">Compute</span><span class="d-chip d-chip--mem">Memory</span><span class="d-chip d-chip--io">I/O</span><span class="d-chip d-chip--idle">Idle</span>
-            </div>
-          </figure>
         </div>
+        <div class="mo-pc__visuals frame"></div>
       </div>
     </section>
 
