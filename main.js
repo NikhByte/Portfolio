@@ -5,86 +5,7 @@
   var prefersReduced = motionPreference.matches;
   motionPreference.addEventListener('change', function(e) { prefersReduced = e.matches; });
 
-  var LIKE_API = 'https://abacus.jasoncameron.dev';
-  var LIKE_NAMESPACE = 'nikhbyte-portfolio-v1';
-  var LIKE_STORAGE_KEY = 'nikhbyte_shared_likes_v1';
-
-  function getPersonalLikes() {
-    try { return JSON.parse(localStorage.getItem(LIKE_STORAGE_KEY) || '{}'); }
-    catch (e) { return {}; }
-  }
-
-  function rememberLike(key) {
-    var likes = getPersonalLikes();
-    likes[key] = true;
-    try { localStorage.setItem(LIKE_STORAGE_KEY, JSON.stringify(likes)); }
-    catch (e) {}
-  }
-
-  function likeUrl(action, key) {
-    return LIKE_API + '/' + action + '/' + LIKE_NAMESPACE + '/' + encodeURIComponent(key);
-  }
-
-  function readLikeCount(key) {
-    return fetch(likeUrl('get', key), { mode: 'cors', cache: 'no-store' })
-      .then(function(response) {
-        if (response.status === 404) return { value: 0 };
-        if (!response.ok) throw new Error('Could not load likes');
-        return response.json();
-      })
-      .then(function(data) {
-        var value = Number(data.value);
-        return Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
-      });
-  }
-
-  function addLike(key) {
-    return fetch(likeUrl('hit', key), { mode: 'cors', cache: 'no-store' })
-      .then(function(response) {
-        if (!response.ok) throw new Error('Could not save like');
-        return response.json();
-      })
-      .then(function(data) {
-        var value = Number(data.value);
-        if (!Number.isFinite(value) || value < 1) throw new Error('Invalid like count');
-        return Math.floor(value);
-      });
-  }
-
-  function announceLike(message) {
-    var status = document.getElementById('like-status');
-    if (status) status.textContent = message;
-  }
-
-  function setLikedButton(btn, liked, label) {
-    var icon = btn.querySelector('.card-like-icon, .like-icon');
-    btn.classList.toggle('liked', liked);
-    btn.setAttribute('aria-pressed', String(liked));
-    btn.setAttribute('aria-disabled', String(liked));
-    btn.setAttribute('aria-label', liked ? 'You liked ' + label : 'Like ' + label);
-    btn.title = liked ? 'You already liked this' : 'Like this';
-    if (icon) icon.textContent = liked ? '♥' : '♡';
-  }
-
-  // ── 1. SCROLL PROGRESS & FLOATING NAV SCROLL EFFECT ──────────────
-  var nav = document.getElementById('main-nav');
-  var progressBar = document.getElementById('scroll-progress');
-
-  function handleScroll() {
-    var scrollY = window.scrollY || window.pageYOffset;
-    if (nav) {
-      if (scrollY > 40) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-    }
-    if (progressBar) {
-      var total = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (total > 0 ? (scrollY / total) * 100 : 0) + '%';
-    }
-  }
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-
-  // ── 2. ACTIVE NAV SPY (IntersectionObserver) ────────────────────
+  // ── 1. ACTIVE NAV SPY (IntersectionObserver) ────────────────────
   (function() {
     var sections = document.querySelectorAll('section[id]');
     var navLinks = document.querySelectorAll('.nav-links a');
@@ -199,89 +120,42 @@
 
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        e.stopImmediatePropagation();
         closeMobileMenu(true);
       }
     });
   })();
 
-  // ── 4. SCROLL REVEALS ───────────────────────────────────────────
+
+  // ── 4. HERO PARTICLE FIELD ──────────────────────────────────────
+  // The page's one effect: a field of points behind the hero. It sizes itself to the viewport, drifts
+  // for 4 seconds after load, then rests; moving the pointer over the hero wakes it for another 4 seconds.
+  // It never runs while the hero is off screen, the tab is hidden or motion is reduced.
   (function() {
-    var heroSection = document.getElementById('hero');
-    var revealEls = Array.from(document.querySelectorAll('.reveal'));
-    if (!revealEls.length) return;
-
-    var revealObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        el.classList.add('visible');
-        var children = el.querySelectorAll('.reveal-child');
-        children.forEach(function(child, i) {
-          setTimeout(function() { child.classList.add('visible'); }, i * 75);
-        });
-        revealObserver.unobserve(el);
-      });
-    }, { threshold: 0.1 });
-
-    revealEls.forEach(function(el) {
-      if (heroSection && heroSection.contains(el)) {
-        el.classList.add('visible');
-      } else {
-        revealObserver.observe(el);
-      }
-    });
-  })();
-
-  // ── 5. HERO QUOTE TYPEWRITER ────────────────────────────────────
-  (function() {
-    var el = document.getElementById('hero-thought');
-    if (!el) return;
-    var text = '';
-    if (prefersReduced) {
-      el.textContent = text;
-    } else {
-      el.textContent = '';
-      var idx = 0;
-      function typeNext() {
-        if (idx < text.length) {
-          el.textContent += text.charAt(idx);
-          idx++;
-          setTimeout(typeNext, 25 + Math.random() * 35);
-        }
-      }
-      setTimeout(typeNext, 700);
-    }
-  })();
-
-  // ── 6. PARTICLE CANVAS & CURSOR AMBIENT GLOW ────────────────────
-  (function() {
-    var glow = document.querySelector('.ambient-glow');
-    window.addEventListener('mousemove', function(e) {
-      if (glow && !prefersReduced) {
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-      }
-    }, { passive: true });
-
     var canvas = document.getElementById('particle-canvas');
     if (!canvas) return;
+    var hero = document.getElementById('hero');
     var ctx = canvas.getContext('2d');
     var W, H, nodes, animationFrame, resizeFrame;
     var mouse = { x: -9999, y: -9999 };
-    var CONNECT_DIST = 145;
+    var heroVisible = true;
+    var RUN_MS = 4000;
+    var awakeUntil = performance.now() + RUN_MS;
+    var CONNECT_DIST = 150;
     var REPEL_DIST = 90;
     var REPEL_FORCE = 0.35;
     var MAX_SPEED = 0.32;
+    var COLOR = '255,74,31';
 
     function resize() {
       var oldW = W, oldH = H;
+      // The buffer keeps the viewport's size; the canvas box starts under the nav and ends with the hero,
+      // so the drawing is squeezed to that box and never runs past the hero.
       W = window.innerWidth;
       H = window.innerHeight;
       var scale = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * scale);
       canvas.height = Math.round(H * scale);
-      canvas.style.width = W + 'px';
-      canvas.style.height = H + 'px';
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       if (nodes && oldW && oldH) nodes.forEach(function(n) {
         n.x *= W / oldW;
@@ -292,28 +166,53 @@
     function createNode() {
       var angle = Math.random() * Math.PI * 2;
       var speed = (Math.random() * 0.5 + 0.5) * MAX_SPEED * 0.7;
-      return {
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed
-      };
+      return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
     }
 
     function initNodes() {
-      var count = window.innerWidth < 768 ? Math.floor(30 + Math.random() * 8) : Math.floor(70 + Math.random() * 15);
+      var count = window.innerWidth < 768 ? 40 : 96;
       nodes = [];
       for (var i = 0; i < count; i++) nodes.push(createNode());
     }
 
-    function tick() {
-      if (document.hidden || prefersReduced) { animationFrame = null; return; }
-      ctx.clearRect(0, 0, W, H);
+    function drawGrid() {
+      var step = W < 768 ? 22 : 26;
+      ctx.fillStyle = 'rgba(' + COLOR + ',0.16)';
+      for (var gy = step / 2; gy < H; gy += step) {
+        for (var gx = step / 2; gx < W; gx += step) ctx.fillRect(gx - 1, gy - 1, 2, 2);
+      }
+    }
 
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      drawGrid();
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < CONNECT_DIST) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(' + COLOR + ',' + ((1 - d / CONNECT_DIST) * 0.28) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      for (var k = 0; k < nodes.length; k++) {
+        ctx.beginPath();
+        ctx.arc(nodes[k].x, nodes[k].y, 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + COLOR + ',0.6)';
+        ctx.fill();
+      }
+    }
+
+    function step() {
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        var dx = n.x - mouse.x;
-        var dy = n.y - mouse.y;
+        var dx = n.x - mouse.x, dy = n.y - mouse.y;
         var dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < REPEL_DIST && dist > 0) {
           var force = ((REPEL_DIST - dist) / REPEL_DIST) * REPEL_FORCE;
@@ -323,10 +222,8 @@
         n.vx *= 0.985;
         n.vy *= 0.985;
         var spd = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-        if (spd > MAX_SPEED) {
-          n.vx = (n.vx / spd) * MAX_SPEED;
-          n.vy = (n.vy / spd) * MAX_SPEED;
-        }
+        if (spd > MAX_SPEED) { n.vx = (n.vx / spd) * MAX_SPEED; n.vy = (n.vy / spd) * MAX_SPEED; }
+        if (spd < MAX_SPEED * 0.2) { n.vx *= 1.05; n.vy *= 1.05; }
         n.x += n.vx;
         n.y += n.vy;
         if (n.x < 0) n.x += W;
@@ -334,74 +231,60 @@
         if (n.y < 0) n.y += H;
         if (n.y > H) n.y -= H;
       }
+    }
 
-      // Connecting fine vector lines
-      for (var i = 0; i < nodes.length; i++) {
-        for (var j = i + 1; j < nodes.length; j++) {
-          var a = nodes[i], b = nodes[j];
-          var ddx = a.x - b.x, ddy = a.y - b.y;
-          var d = Math.sqrt(ddx * ddx + ddy * ddy);
-          if (d < CONNECT_DIST) {
-            var alpha = (1 - d / CONNECT_DIST) * 0.22;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = 'rgba(245,158,11,' + (alpha * 0.7) + ')';
-            ctx.lineWidth = 0.55;
-            ctx.stroke();
-          }
-        }
-      }
+    function running() { return !document.hidden && !prefersReduced && heroVisible && performance.now() < awakeUntil; }
 
-      // Draw particle points
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 1.35, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(245,158,11,0.42)';
-        ctx.fill();
-      }
-
+    function tick() {
+      if (!running()) { animationFrame = null; return; }
+      step();
+      draw();
       animationFrame = requestAnimationFrame(tick);
     }
 
-    window.addEventListener('mousemove', function(e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    }, { passive: true });
+    function updateAnimation() {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+      if (running()) animationFrame = requestAnimationFrame(tick);
+    }
 
-    window.addEventListener('mouseleave', function() {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
+    if (hero) hero.addEventListener('pointermove', function(e) {
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = (e.clientX - rect.left) * (W / (rect.width || W));
+      mouse.y = (e.clientY - rect.top) * (H / (rect.height || H));
+      var wasRunning = animationFrame != null;
+      awakeUntil = performance.now() + RUN_MS;
+      if (!wasRunning) updateAnimation();
+    }, { passive: true });
+    if (hero) hero.addEventListener('pointerleave', function() { mouse.x = -9999; mouse.y = -9999; });
+
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) {
+        heroVisible = entries[0].isIntersecting;
+        updateAnimation();
+      }).observe(hero);
+    }
 
     var prevWidth = window.innerWidth;
     window.addEventListener('resize', function() {
       if (resizeFrame) return;
       resizeFrame = requestAnimationFrame(function() {
         resizeFrame = null;
-        var currentWidth = window.innerWidth;
         resize();
-        if (currentWidth !== prevWidth) {
-          initNodes();
-          prevWidth = currentWidth;
-        }
+        if (window.innerWidth !== prevWidth) { initNodes(); prevWidth = window.innerWidth; }
+        draw();
       });
     }, { passive: true });
 
     resize();
     initNodes();
-    function updateAnimation() {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-      if (!document.hidden && !prefersReduced) animationFrame = requestAnimationFrame(tick);
-    }
+    draw();
     document.addEventListener('visibilitychange', updateAnimation);
     motionPreference.addEventListener('change', updateAnimation);
     updateAnimation();
   })();
 
-  // ── 7. DYNAMIC FOOTER YEAR ──────────────────────────────────────
+  // ── 5. DYNAMIC FOOTER YEAR ──────────────────────────────────────
   (function() {
     var el = document.getElementById('footer-year-line');
     if (el) {
@@ -410,38 +293,9 @@
     }
   })();
 
-  // ── 8. WRITING POSTS ACCORDION + SHARED LIKES ────────────────────
+
+  // ── 6. WRITING POSTS ACCORDION ──────────────────────────────────
   (function() {
-    document.querySelectorAll('.writing-post .like-btn').forEach(function(btn) {
-      var postId = btn.getAttribute('data-post');
-      var key = 'post-' + postId;
-      var liked = !!getPersonalLikes()[key];
-      var countEl = btn.querySelector('.like-count');
-      var title = btn.closest('.writing-post').querySelector('.writing-title').textContent.trim();
-      setLikedButton(btn, liked, title);
-      readLikeCount(key).then(function(count) {
-        if (countEl) countEl.textContent = String(count);
-      }).catch(function() {});
-
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (getPersonalLikes()[key] || btn.getAttribute('data-like-pending') === 'true') return;
-        btn.setAttribute('data-like-pending', 'true');
-        addLike(key).then(function(count) {
-          rememberLike(key);
-          if (countEl) countEl.textContent = String(count);
-          setLikedButton(btn, true, title);
-          announceLike('Your like was added to ' + title + '.');
-          btn.style.transform = 'scale(1.15)';
-          setTimeout(function() { btn.style.transform = ''; }, 140);
-        }).catch(function() {
-          announceLike('The like could not be saved. Please try again.');
-        }).finally(function() {
-          btn.removeAttribute('data-like-pending');
-        });
-      });
-    });
-
     // Expand / collapse writing posts
     document.querySelectorAll('.writing-post-header').forEach(function(header) {
       function toggle() {
@@ -469,7 +323,7 @@
     });
   })();
 
-  // ── 9. PROJECT CASE STUDY TECHNICAL DOSSIERS ────────────────────
+  // ── 7. PROJECT CASE STUDY DIALOG ────────────────────
   var PROJECTS = {
     'cognios': {
       name: 'CogniOS',
@@ -771,6 +625,7 @@
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+      e.stopImmediatePropagation();
       closeOverlay();
     }
   });
@@ -782,7 +637,7 @@
   }
 
   // Prevent project link clicks from opening the modal
-  document.querySelectorAll('.project-link, .project-links a, .card-like-btn').forEach(function(el) {
+  document.querySelectorAll('.project-links a').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.stopPropagation();
     });
@@ -794,161 +649,8 @@
     });
   });
 
-  // ── 10. PROJECT CARD SHARED LIKES ─────────────────────────────────
-  (function() {
-    document.querySelectorAll('.card-like-btn').forEach(function(btn) {
-      var pid = btn.getAttribute('data-pid');
-      if (!pid) return;
-      var key = 'project-' + pid;
-      var countEl = btn.querySelector('.card-like-count');
-      var projectName = btn.closest('article[data-pid]').querySelector('.project-heading, .card-title').textContent.trim();
-      setLikedButton(btn, !!getPersonalLikes()[key], projectName);
-      readLikeCount(key).then(function(count) {
-        if (countEl) countEl.textContent = String(count);
-      }).catch(function() {});
 
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (getPersonalLikes()[key] || btn.getAttribute('data-like-pending') === 'true') return;
-        btn.setAttribute('data-like-pending', 'true');
-        addLike(key).then(function(count) {
-          rememberLike(key);
-          if (countEl) countEl.textContent = String(count);
-          setLikedButton(btn, true, projectName);
-          announceLike('Your like was added to ' + projectName + '.');
-          btn.style.transform = 'scale(1.22) rotate(-4deg)';
-          setTimeout(function() { btn.style.transform = ''; }, 160);
-        }).catch(function() {
-          announceLike('The like could not be saved. Please try again.');
-        }).finally(function() {
-          btn.removeAttribute('data-like-pending');
-        });
-      });
-    });
-  })();
-
-  // ── 11. PROJECT DISCIPLINE FILTER SYSTEM ─────────────────────────
-  (function() {
-    var filterBtns = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('.project-card');
-    var status = document.getElementById('project-filter-status');
-    if (!filterBtns.length || !cards.length) return;
-
-    filterBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        filterBtns.forEach(function(b) {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-
-        var filter = btn.getAttribute('data-filter');
-        var visibleCount = 0;
-
-        cards.forEach(function(card) {
-          var categories = (card.getAttribute('data-category') || '').split(' ');
-          if (filter === 'all' || categories.indexOf(filter) !== -1) {
-            visibleCount++;
-            card.classList.remove('filter-hidden');
-            card.style.opacity = '0';
-            setTimeout(function() { card.style.opacity = '1'; }, 40);
-          } else {
-            card.classList.add('filter-hidden');
-          }
-        });
-        if (status) {
-          var label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
-          status.textContent = 'Showing ' + visibleCount + ' project' + (visibleCount === 1 ? '' : 's') + ' for ' + label + '.';
-        }
-      });
-    });
-  })();
-
-  // ── 12. 3D TILT & SPOTLIGHT RADIAL GLOW ──────────────────────────
-  (function() {
-    if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    document.querySelectorAll('.project-card, .featured-project, .link-card').forEach(function(card) {
-      var frame, pointerX, pointerY, cachedRect;
-      card.addEventListener('mouseenter', function() {
-        cachedRect = card.getBoundingClientRect();
-      }, { passive: true });
-      card.addEventListener('mousemove', function(e) {
-        pointerX = e.clientX;
-        pointerY = e.clientY;
-        if (prefersReduced || frame) return;
-        frame = requestAnimationFrame(function() {
-          frame = null;
-          if (prefersReduced) return;
-          var rect = cachedRect || card.getBoundingClientRect();
-          var x = (pointerX - rect.left) / rect.width;
-          var y = (pointerY - rect.top) / rect.height;
-          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-          if (card.classList.contains('project-card') || card.classList.contains('featured-project')) {
-            var amount = card.classList.contains('featured-project') ? 1.8 : 3.5;
-            card.style.transform = 'perspective(1200px) rotateY(' + ((x * 2 - 1) * amount) + 'deg) rotateX(' + (-(y * 2 - 1) * amount) + 'deg)';
-          }
-        });
-      }, { passive: true });
-      function reset() { cancelAnimationFrame(frame); frame = null; cachedRect = null; card.style.transform = ''; }
-      card.addEventListener('mouseleave', reset);
-      motionPreference.addEventListener('change', reset);
-    });
-  })();
-
-  // ── 13. NAV TEXT SCRAMBLE MATRIX EFFECT ──────────────────────────
-  (function() {
-    var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#%&*+/=';
-    var scrambleRegistry = new WeakMap();
-
-    function scramble(el) {
-      if (prefersReduced) return;
-      if (!el.dataset.origText) {
-        el.dataset.origText = el.textContent;
-      }
-      var entry = scrambleRegistry.get(el);
-      if (!entry) {
-        entry = {
-          originalText: el.dataset.origText || el.textContent,
-          rafId: null
-        };
-        scrambleRegistry.set(el, entry);
-      }
-
-      if (entry.rafId !== null) {
-        cancelAnimationFrame(entry.rafId);
-        entry.rafId = null;
-      }
-
-      var original = entry.originalText;
-      var steps = original.length * 2;
-      var frame = 0;
-
-      function tick() {
-        if (prefersReduced) { el.textContent = original; return; }
-        el.textContent = original.split('').map(function(ch, i) {
-          if (ch === ' ') return ' ';
-          if (i < frame / 2) return original[i];
-          return CHARS[Math.floor(Math.random() * CHARS.length)];
-        }).join('');
-        frame++;
-        if (frame <= steps) {
-          entry.rafId = requestAnimationFrame(tick);
-        } else {
-          el.textContent = original;
-          entry.rafId = null;
-        }
-      }
-      tick();
-    }
-
-    document.querySelectorAll('.nav-links a').forEach(function(a) {
-      a.addEventListener('mouseenter', function() { scramble(a); });
-    });
-  })();
-
-  // ── 14. OPPORTUNITY CTA SMOOTH SCROLL & FORM FOCUS ───────────────
+  // ── 8. CLOSING CTA CTA SMOOTH SCROLL & FORM FOCUS ───────────────
   (function() {
     var oppBtn = document.getElementById('opportunity-cta');
     var form = document.getElementById('contact-form');
@@ -959,8 +661,8 @@
       e.preventDefault();
       var formCard = form.closest('.contact-form-card');
       if (formCard) {
-        formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        formCard.style.boxShadow = '0 0 0 2px var(--accent), 0 0 32px rgba(245, 158, 11, 0.25)';
+        formCard.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
+        formCard.style.boxShadow = '0 0 0 2px var(--accent)';
         setTimeout(function() {
           formCard.style.boxShadow = '';
         }, 1200);
@@ -971,7 +673,7 @@
     });
   })();
 
-  // ── 15. CONTACT FORM (Formspree AJAX) ────────────────────────────
+  // ── 9. CONTACT FORM (Formspree AJAX) ────────────────────────────
   (function() {
     var form    = document.getElementById('contact-form');
     var btn     = document.getElementById('cf-submit');
@@ -1089,4 +791,3 @@
   })();
 
 })();
-
