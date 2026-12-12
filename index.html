@@ -1,898 +1,590 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="solid" data-motion>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nikhil is a CSE student at IIT Jodhpur building Linux, ML, and developer-tool projects." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nikhil: ML and Linux systems projects by an IIT Jodhpur CSE student</title>
+  <meta name="description" content="Nikhil is a CSE student at IIT Jodhpur building Linux telemetry, ML, and developer-tool projects, and is looking for a software engineering internship." />
   <meta name="keywords" content="Nikhil, IIT Jodhpur, CSE, ML, systems, CogniOS, MLOps, hackathon, portfolio" />
-  <meta property="og:title" content="Nikhil — IIT Jodhpur" />
-  <meta property="og:description" content="Projects in Linux, ML tooling, and developer infrastructure by Nikhil, a CSE student at IIT Jodhpur." />
   <meta property="og:type" content="website" />
-  <title>Nikhil — IIT Jodhpur</title>
+  <meta property="og:title" content="Nikhil: ML and Linux systems projects" />
+  <meta property="og:description" content="CogniOS and six smaller builds in ML, infrastructure and developer tooling, by a CSE student at IIT Jodhpur." />
+  <meta property="og:image" content="share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <!-- <link rel="canonical" href="https://the final domain/"> once the site has one -->
+  <meta name="site-kind" content="software" />
+  <meta name="page-type" content="software" />
 
-  <!-- Google Fonts: Geist (UI/Body), JetBrains Mono (Telemetry/Code), Syne (Display) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/system.css" />
+  <link rel="stylesheet" href="assets/ui/cards.css" />
+  <link rel="stylesheet" href="assets/motion/motion.css" />
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css" />
+  <link rel="stylesheet" href="assets/layout/layout.css" />
+  <link rel="stylesheet" href="assets/layout/demo.css" />
+  <link rel="stylesheet" href="assets/icons/icon.css" />
+  <style>
+  :root {
+    --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+    --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+    --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+    --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+    --font-display: "Host Grotesk", system-ui, sans-serif;
+    --font-text: "Host Grotesk", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --display-weight: 500;
+    --display-tracking: -0.035em;
+    --display-tracking-xl: -0.04em;
+  }
+  </style>
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js" />
+  <link rel="modulepreload" href="assets/moments/lib.js" />
+  <link rel="modulepreload" href="assets/moments/word-highlight/moment.js" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <!-- Performance-safe fixed noise texture overlay -->
-  <div class="noise-overlay" aria-hidden="true"></div>
+<!-- type: software (a CSE student's portfolio of software projects; the work shown is his own tools)
+     deal: hero collage, nav nav-centre (dealt nav-cards; no photographs for its cards), close close-type,
+           footer footer-statement, rhythm space, buttons solid, mark initial, ground sand, radius sharp
+     palette soot-pale-lime (picked by Nikhil from three dealt options)
+     grounds: flat below the hero, type host (Host Grotesk + JetBrains Mono)
+     effect: the hero's particle field (canvas, pauses with its button and under reduced motion)
+     moments: word-highlight in #about -->
 
-  <!-- Scroll progress indicator -->
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Canvas particles & ambient illumination -->
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-  <div class="dot-grid" aria-hidden="true"></div>
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <!-- FLOATING ISLAND NAVIGATION -->
-  <header class="nav-header">
-    <nav id="main-nav" role="navigation" aria-label="Main navigation">
-      <div class="nav-brand-group">
-        <a href="#hero" class="nav-monogram" aria-label="Nikhil - Back to top">N</a>
-        <div class="nav-status-chip" aria-label="Status: Student at IIT Jodhpur">
-          <span class="status-dot-live"></span>
-          <span class="status-chip-text">IIT JODHPUR &middot; CSE</span>
-        </div>
-      </div>
-
-      <ul class="nav-links">
-        <li><a href="#work" id="nav-work" data-text="Work">Work</a></li>
-        <li><a href="#projects" id="nav-projects" data-text="Projects">Projects</a></li>
-        <li><a href="#stack" id="nav-stack" data-text="Stack">Stack</a></li>
-        <li><a href="#education" id="nav-education" data-text="Education">Education</a></li>
-        <li><a href="#writing" id="nav-writing" data-text="Writing">Writing</a></li>
-        <li><a href="#contact" id="nav-contact" data-text="Contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="#contact" class="nav-cta-btn">
-          <span>Get in touch</span>
-          <span class="nav-cta-arrow" aria-hidden="true">&rarr;</span>
-        </a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="toggle-bar"></span>
-          <span class="toggle-bar"></span>
-          <span class="toggle-bar"></span>
+  <header class="nav nav--centre site-nav">
+    <div class="wrap nav__bar" id="main-nav">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="nav__logo" href="#hero" aria-label="Nikhil, back to top"><span class="mark mark--initial" aria-hidden="true">N</span>Nikhil</a>
+      <nav class="nav__links nav-links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="#projects" id="nav-projects">Projects</a></div>
+        <div class="nav__item"><a class="nav__link" href="#work" id="nav-work">Experience</a></div>
+        <div class="nav__item"><a class="nav__link" href="#about" id="nav-about">About</a></div>
+        <div class="nav__item"><a class="nav__link" href="#writing" id="nav-writing">Writing</a></div>
+        <div class="nav__item"><a class="nav__link" href="#contact" id="nav-contact">Contact</a></div>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary nav-cta-btn" href="#contact">Send a message</a>
+        <button class="menu-toggle" id="nav-toggle" type="button" aria-label="Open the navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- MOBILE FULLSCREEN MENU OVERLAY -->
-  <div id="mobile-menu" class="mobile-menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile menu" inert>
+  <!-- the phone and tablet menu: a full-screen sheet (main.js opens it, traps focus and closes it) -->
+  <div id="mobile-menu" class="mobile-menu-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu" inert>
     <div class="mobile-menu-inner">
       <div class="mobile-menu-header">
-        <span class="mobile-menu-tag">Navigation</span>
-        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close navigation menu">
-          <span>Close</span>
+        <span class="nav__logo"><span class="mark mark--initial" aria-hidden="true">N</span>Nikhil</span>
+        <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Close the navigation menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
       <ul class="mobile-menu-links">
-        <li><a href="#work" class="mobile-nav-link" data-index="01"><span class="link-idx">01</span><span class="link-label">Work</span></a></li>
-        <li><a href="#projects" class="mobile-nav-link" data-index="02"><span class="link-idx">02</span><span class="link-label">Projects</span></a></li>
-        <li><a href="#stack" class="mobile-nav-link" data-index="03"><span class="link-idx">03</span><span class="link-label">Stack</span></a></li>
-        <li><a href="#education" class="mobile-nav-link" data-index="04"><span class="link-idx">04</span><span class="link-label">Education</span></a></li>
-        <li><a href="#writing" class="mobile-nav-link" data-index="05"><span class="link-idx">05</span><span class="link-label">Writing</span></a></li>
-        <li><a href="#contact" class="mobile-nav-link" data-index="06"><span class="link-idx">06</span><span class="link-label">Contact</span></a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span class="link-idx">01</span><span class="link-label">Projects</span></a></li>
+        <li><a href="#work" class="mobile-nav-link"><span class="link-idx">02</span><span class="link-label">Experience</span></a></li>
+        <li><a href="#about" class="mobile-nav-link"><span class="link-idx">03</span><span class="link-label">About</span></a></li>
+        <li><a href="#writing" class="mobile-nav-link"><span class="link-idx">04</span><span class="link-label">Writing</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="link-idx">05</span><span class="link-label">Contact</span></a></li>
       </ul>
       <div class="mobile-menu-footer">
         <div class="mobile-socials">
           <a href="https://github.com/NikhByte" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="sep">&middot;</span>
           <a href="https://www.linkedin.com/in/nikhil-b17571385" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span class="sep">&middot;</span>
           <a href="mailto:nikhil010407@gmail.com">Email</a>
         </div>
-        <p class="mobile-telemetry">Nikhil · CSE at IIT Jodhpur, '29</p>
+        <p class="mobile-telemetry">CSE at IIT Jodhpur, class of 2029</p>
       </div>
     </div>
   </div>
 
-  <main id="main-content" tabindex="-1">
-    <!-- HERO SECTION -->
-    <section id="hero" aria-label="Hero">
-      <!-- Discipline tags with mechanical framing -->
-      <!-- Primary CTAs with Button-in-Button Trailing Icon -->
-      <!-- Quote typed in on load -->
-      <!-- Scroll indicator -->
-      <div class="hero-eyebrow"><span class="hero-eyebrow-text">Nikhil · CSE at IIT Jodhpur, '29</span></div>
-      <div class="hero-grid">
-        <div class="hero-content">
-          <h1 class="hero-name">I build ML tools that read Linux workloads.</h1>
-          <p class="hero-tagline">I’m a CSE student at IIT Jodhpur. Most of my projects start with Python, Linux, and a question I want to test.</p>
-          <div class="hero-cta-row">
-          <a href="https://github.com/NikhByte" class="hero-cta hero-cta--filled" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile: NikhByte">
-            <span class="cta-text">GitHub</span>
-            <span class="cta-icon-badge" aria-hidden="true">&#8599;</span>
-          </a>
-          <a href="https://www.linkedin.com/in/nikhil-b17571385" class="hero-cta hero-cta--outline" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-            <span class="cta-text">LinkedIn</span>
-            <span class="cta-icon-badge" aria-hidden="true">&#8599;</span>
-          </a>
+  <main id="top" tabindex="-1">
+    <!-- HERO: collage. The CogniOS process view on the lit ground, the inspect result in the small card -->
+    <section id="hero" class="hero hero--collage" data-enter aria-labelledby="hero-h">
+      <canvas id="particle-canvas" class="layer hero-field" aria-hidden="true"></canvas>
+      <div class="wrap"><div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <h1 id="hero-h">I build ML tools that read Linux workloads</h1>
+          <p class="hero__lead">I’m Nikhil, a CSE student at IIT Jodhpur. My main project, CogniOS, labels what a process is doing from <code>/proc</code> data in under 2 ms.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#contact">Send a message<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#projects">See the projects</a>
+          </div>
+          <p class="hero__proof">Open to internships in systems, developer tools and ML infrastructure.</p>
         </div>
+        <div class="hero__art hero-artifact span-6 start-7" role="img" aria-label="CogniOS process view with sample data: six processes labelled by workload type, and the inspect result for process 4812, compute-bound at 0.88 confidence in 1.4 ms">
+          <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>CogniOS · process monitor</span><span class="artifact-note">Illustrative sample</span></div>
+            <div class="d-win__body">
+              <div class="d-side">
+                <span class="is-on"><i></i>Processes</span><span><i></i>Anomalies</span><span><i></i>Crash log</span><span><i></i>Models</span><span><i></i>Simulator</span>
+                <span class="d-side__label">Model</span><span><i></i>XGBoost, 18 features</span>
+              </div>
+              <div class="d-main">
+                <div class="d-main__head"><h4>Processes</h4><span class="d-btn">Inspect</span></div>
+                <div class="d-tabs"><span class="is-on">All 6</span><span>Compute 2</span><span>I/O 2</span><span>Memory 1</span></div>
+                <div class="d-rows">
+                  <div class="d-row"><span class="d-thumb d-thumb--c">C</span><div><b>python3 train.py</b><small>pid 4812</small></div><span class="num">87.4%</span><span class="d-chip d-chip--hot">Compute</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--i">I</span><div><b>rsync backup</b><small>pid 3307</small></div><span class="num">6.2%</span><span class="d-chip d-chip--io">I/O</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--m">M</span><div><b>ollama serve</b><small>pid 2291</small></div><span class="num">31.0%</span><span class="d-chip d-chip--mem">Memory</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--c">C</span><div><b>ffmpeg encode</b><small>pid 5120</small></div><span class="num">74.9%</span><span class="d-chip d-chip--hot">Compute</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--i">I</span><div><b>postgres writer</b><small>pid 1184</small></div><span class="num">4.8%</span><span class="d-chip d-chip--io">I/O</span></div>
+                  <div class="d-row"><span class="d-thumb">–</span><div><b>node server.js</b><small>pid 990</small></div><span class="num">0.3%</span><span class="d-chip d-chip--idle">Idle</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+            <div class="d-card__row"><h5 class="mono">cognios inspect --pid 4812</h5><span class="d-chip d-chip--hot" data-step data-step-at="4">1.4 ms</span></div>
+            <div class="d-note__line" data-step><span>CPU</span><b>87.4%</b></div>
+            <div class="d-note__line" data-step><span>I/O wait</span><b>3.1%</b></div>
+            <div class="d-note__line artifact-result" data-step><span>Class</span><strong>COMPUTE_BOUND</strong><em>0.88</em></div>
+          </div>
         </div>
-        <aside class="hero-project-note" aria-label="Current project"><p>Right now I’m building <strong>CogniOS</strong>. It reads <code>/proc</code> and uses ML to work out what kind of load a process is running.</p></aside>
-      </div>
-      <div class="hero-scroll" aria-hidden="true"><span class="hero-scroll-arrow">&#8595;</span><span class="hero-scroll-label">Explore my projects</span></div>
+      </div></div>
     </section>
 
-    <!-- MARQUEE TECH STRIP -->
-    <div class="marquee-wrapper" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot"></span>Linux Userspace</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>XGBoost Classification</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Isolation Forest</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>MLflow Pipelines</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Docker Microservices</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Kubernetes</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>FastAPI Async</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Cerebras Fast Inference</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Cloudflare Tunnel</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Three.js / WebGL</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Flutter Sensor Fusion</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Local AI / CUDA</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>LangGraph Multi-Agent</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Prometheus Observability</span>
-        <!-- Duplicate for seamless infinite loop -->
-        <span class="marquee-item"><span class="marquee-dot"></span>Linux Userspace</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>XGBoost Classification</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Isolation Forest</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>MLflow Pipelines</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Docker Microservices</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Kubernetes</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>FastAPI Async</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Cerebras Fast Inference</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Cloudflare Tunnel</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Three.js / WebGL</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Flutter Sensor Fusion</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Local AI / CUDA</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>LangGraph Multi-Agent</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Prometheus Observability</span>
-      </div>
-    </div>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" aria-label="About">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>About me</h2>
-      <div class="about-grid">
-        <!-- Double-bezel hardware stat block -->
-        <div class="stat-shell reveal">
-          <div class="stat-block">
-            <div class="stat-block-header">
-              <span class="stat-sys-id">Student profile</span>
-              <span class="stat-sys-status">QUICK FACTS</span>
-            </div>
-            <div class="stat-row reveal-child">
-              <span class="stat-label">Institution</span>
-              <span class="stat-value">IIT Jodhpur</span>
-            </div>
-            <div class="stat-row reveal-child">
-              <span class="stat-label">Program</span>
-              <span class="stat-value">B.Tech CSE &middot; 2nd Year</span>
-            </div>
-
-            <div class="stat-row reveal-child">
-              <span class="stat-label">CGPA</span>
-              <span class="stat-value highlight-val">8.85 / 10.0</span>
-            </div>
-            <div class="stat-row reveal-child">
-              <span class="stat-label">Class 12</span>
-              <span class="stat-value">96.2% (CBSE)</span>
-            </div>
-            <div class="stat-row reveal-child">
-              <span class="stat-label">Hackathons</span>
-              <span class="stat-value highlight-val">Runner-Up &middot; Top 5</span>
-            </div>
-          </div>
+    <!-- PROJECTS: CogniOS, text on the left, its pipeline on the split line -->
+    <section id="projects" class="section" aria-labelledby="projects-h">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <h2 id="projects-h">CogniOS, my main project. <span class="muted">Workload detection for Linux.</span></h2>
         </div>
-
-        <div class="reveal" style="transition-delay:100ms">
-          <p class="about-prose">
-            I like projects where software has to pay attention to the machine underneath it. That has pulled me toward Linux telemetry, small ML models, and tools that run quietly in the background.
-          </p>
-          <p class="about-prose" style="margin-top: 1.25rem;">
-            CogniOS started with a simple question: can I tell what a process is doing from <code class="code-inline">/proc</code> without changing the kernel? Building it has taught me the less glamorous parts of ML too: collecting decent data, keeping inference cheap, and finding out what breaks after a model leaves a notebook.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK & ACHIEVEMENTS SECTION -->
-    <section id="work" class="alt-bg" aria-label="Work and achievements">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>Work &amp; hackathons</h2>
-      <div class="work-list">
-        <div class="work-entry reveal">
-          <div class="work-meta-col">
-            <h3 class="work-role">DevLUP Labs &middot; Core Builder</h3>
-            <p class="work-date">2025 &ndash; present</p>
-            <span class="work-badge">IIT JODHPUR</span>
-          </div>
-          <div class="work-content-col">
-            <p class="work-desc">I built CogniOS during Summer of Code and SPARK during Winter of Code. Most of the work involved Linux, Docker, data collection, and getting several small pieces to run reliably together.</p>
-            <div class="tag-list">
-              <span class="tag">Python</span><span class="tag">Linux /proc</span><span class="tag">Docker</span><span class="tag">MLOps</span><span class="tag">SQLite</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="work-entry reveal">
-          <div class="work-meta-col">
-            <h3 class="work-role">Insomniac Hackathon &middot; Runner-Up</h3>
-            <p class="work-date">DevLUP Labs &middot; 2025</p>
-            <span class="work-badge award">RUNNER-UP</span>
-          </div>
-          <div class="work-content-col">
-            <p class="work-desc">Our team built FATE in 24 hours. It combines phone sensors, app usage, and location data into a simple attention score. We finished as runners-up.</p>
-            <div class="tag-list">
-              <span class="tag">Flutter</span><span class="tag">FastAPI</span><span class="tag">Gemini CLI</span><span class="tag">Android Native Sensors</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="work-entry reveal">
-          <div class="work-meta-col">
-            <h3 class="work-role">Bootup Hackathon &middot; Top 5 Finalist</h3>
-            <p class="work-date">DevLUP Labs &middot; 2024</p>
-            <span class="work-badge">TOP 5</span>
-          </div>
-          <div class="work-content-col">
-            <p class="work-desc">Our team built Credo, a task manager backed by SQLite. I worked on the interface, keyboard navigation, and keeping writes predictable when several requests arrived together.</p>
-            <div class="tag-list">
-              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQLite</span><span class="tag">Node.js</span><span class="tag">Express</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="work-entry reveal">
-          <div class="work-meta-col">
-            <h3 class="work-role">Cerebras Hackathon &middot; Builder</h3>
-            <p class="work-date">2024</p>
-            <span class="work-badge">Two projects in 24 hours</span>
-          </div>
-          <div class="work-content-col">
-            <p class="work-desc">I built two demos in one 24-hour hackathon: DebateOS, where two Llama agents argue a motion, and AeroWSE, a WebGL drone-swarm simulator controlled with natural-language commands.</p>
-            <div class="tag-list">
-              <span class="tag">Three.js</span><span class="tag">Node.js</span><span class="tag">Cerebras API</span><span class="tag">LangGraph</span><span class="tag">Gemma 4 31B</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" aria-label="Projects">
-      <div class="projects-section-header">
-        <h2 class="section-label"><span class="label-accent">&mdash;</span>Projects</h2>
-        <span class="projects-counter-badge">7 PROJECTS</span>
-      </div>
-
-      <!-- Featured Flagship: CogniOS -->
-      <div class="featured-shell reveal">
-        <article class="featured-project" data-pid="cognios">
-          <!-- Crosshair corner markers -->
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <span class="card-crosshair tr" aria-hidden="true">+</span>
-
-          <div class="featured-status-row">
-            <div class="featured-badge-group">
-              <span class="status-dot-live"></span>
-              <span class="featured-flagship-tag">CogniOS · DevLUP Labs Summer of Code</span>
-            </div>
-            <button class="card-like-btn" data-pid="cognios" aria-label="Like CogniOS" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-
-          <div class="featured-title-group">
-            <h3 class="project-heading">CogniOS</h3>
-            <p class="project-subhead">Linux workload detection &middot; Runs in userspace &middot; Work in progress</p>
-          </div>
-
-          <p class="project-desc">
-            CogniOS reads data from psutil and <code class="code-inline">/proc</code>, turns each sample into 18 features, and asks an XGBoost model whether a process is compute-bound, memory-bound, I/O-bound, or idle. In my tests, inference stays under 2 ms. I also added an Isolation Forest for unusual behavior, a rolling crash log, and a simulator for comparing scheduler ideas.
-          </p>
-
-          <!-- Telemetry Live Readout Bar -->
-          <div class="telemetry-bar" aria-label="CogniOS live architecture specifications">
-            <div class="telemetry-item">
-              <span class="telemetry-k">RUNS AS:</span>
-              <span class="telemetry-v">USERSPACE PROCESS</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-k">PREDICTION:</span>
-              <span class="telemetry-v">&lt;2MS (XGBOOST)</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-k">ANOMALY CHECK:</span>
-              <span class="telemetry-v">ISOLATION FOREST</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-k">CRASH LOG:</span>
-              <span class="telemetry-v">WAL RING-BUFFER</span>
-            </div>
-          </div>
-
-          <div class="tag-list" style="margin-top: 1.25rem;">
-            <span class="tag">Python</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">Isolation Forest</span>
-            <span class="tag">psutil</span>
-            <span class="tag">SQLite WAL</span>
-            <span class="tag">Gemma LLM</span>
-            <span class="tag">Linux /proc</span>
-            <span class="tag">MLflow</span>
-          </div>
-
-          <div class="project-footer-row">
+        <div class="grid featured-project fill" data-pid="cognios">
+          <div class="featured-copy span-6">
+            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>DevLUP Labs Summer of Code · in progress</p>
+            <h3 class="project-heading">Classifies a process from 18 features</h3>
+            <p class="project-desc">CogniOS reads psutil and <code>/proc</code>, turns each sample into 18 features, and asks an XGBoost model whether a process is compute-bound, memory-bound, I/O-bound or idle. An Isolation Forest flags unusual behaviour.</p>
+            <dl class="spec-rows">
+              <div><dt>Runs as</dt><dd>Userspace process, no root</dd></div>
+              <div><dt>Prediction</dt><dd>Under 2 ms with XGBoost</dd></div>
+              <div><dt>Crash log</dt><dd>WAL-backed ring buffer</dd></div>
+              <div><dt>Training data</dt><dd>About 50,000 labelled samples</dd></div>
+            </dl>
             <div class="project-links">
-              <a href="https://github.com/NikhByte/CogniOS" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="CogniOS on GitHub">&#8599; GitHub Repo</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
+              <button type="button" class="btn btn--secondary case-study-trigger">Read the case study</button>
+              <a href="https://github.com/NikhByte/CogniOS" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="CogniOS on GitHub">GitHub</a>
             </div>
           </div>
-        </article>
-      </div>
-
-      <!-- FILTER & SORT CONTROLS -->
-      <div class="project-controls-bar reveal">
-        <div class="project-filters" role="group" aria-label="Filter projects by discipline">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (6)</button>
-          <button class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; OS</button>
-          <button class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; MLOps</button>
-          <button class="filter-btn" data-filter="hackathons" aria-pressed="false">Hackathons</button>
-        </div>
-        <p class="sr-only" id="project-filter-status" aria-live="polite" aria-atomic="true">Showing 6 projects.</p>
-        <div class="project-sort-status" aria-live="polite">
-          <span class="sort-pulse-dot"></span>
-          <span class="sort-text">No sign-in needed to like a project</span>
+          <figure class="pipeline span-6 start-7" role="img" aria-label="The CogniOS pipeline: /proc and psutil samples become 18 features, XGBoost labels each process as compute, memory, I/O or idle in about 1.4 ms">
+            <div class="pipe-node pipe-in"><span class="mono">/proc</span><span class="mono">psutil</span></div>
+            <div class="pipe-line" aria-hidden="true"></div>
+            <div class="pipe-node pipe-main"><span class="t-label">Features</span><b>18 per sample</b></div>
+            <div class="pipe-line" aria-hidden="true"></div>
+            <div class="pipe-node pipe-main pipe-model"><span class="t-label">XGBoost</span><b>1.4 ms</b></div>
+            <div class="pipe-fan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="pipe-out">
+              <span class="d-chip d-chip--hot">Compute</span><span class="d-chip d-chip--mem">Memory</span><span class="d-chip d-chip--io">I/O</span><span class="d-chip d-chip--idle">Idle</span>
+            </div>
+          </figure>
         </div>
       </div>
+    </section>
 
-      <!-- PROJECT GRID (6 CARDS) -->
-      <div class="project-grid" id="project-grid">
+    <!-- ABOUT: the dealt statement moment (word-highlight) -->
+    <section id="about" class="section statement" data-moment="word-highlight" aria-labelledby="about-h">
+      <div class="wrap">
+        <h2 id="about-h" class="t-label about-label">About me</h2>
+        <p class="mo-wh__text">I like projects where software has to pay attention to <strong>the machine underneath it</strong>. That pulled me toward Linux telemetry, small ML models and tools that run in the background.</p>
+        <p class="about-prose measure">I started CogniOS to find out whether I could tell what a process is doing from <code>/proc</code> without changing the kernel. Building it taught me the less glamorous parts of ML: collecting decent data, keeping inference cheap, and finding what breaks once a model leaves a notebook.</p>
+      </div>
+    </section>
 
-        <!-- 01: AeroWSE -->
-        <article class="project-card reveal" data-pid="aerowse" data-category="systems ai hackathons">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+    <!-- BUILDS: two screens, three cards a screen, each with its tools on the lit ground -->
+    <section id="builds" class="section g2" aria-labelledby="builds-h">
+      <div class="wrap">
+        <div class="group">
+          <div class="section-head section-head--row">
+            <h2 id="builds-h">Six smaller builds. <span class="muted">Three of them made in 24 hours.</span></h2>
+            <a class="link" href="https://github.com/NikhByte?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories</a>
+          </div>
+          <div class="grid project-grid" id="project-grid">
+            <article class="card project-card" data-pid="aerowse">
+              <p class="card-context">Cerebras Hackathon · 24 hours</p>
               <h3 class="card-title">AeroWSE</h3>
-            </div>
-            <button class="card-like-btn" data-pid="aerowse" aria-label="Like AeroWSE" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-          <p class="card-context">3D drone-swarm demo &middot; Cerebras Hackathon &middot; 24 hrs</p>
-          <p class="card-desc">A 3D drone-swarm simulator I built in 24 hours. Gemma turns plain-language commands into mission targets, while WebGL InstancedMesh keeps the swarm rendering smoothly.</p>
-          <div class="tag-list">
-            <span class="tag">Three.js</span><span class="tag">Node.js</span><span class="tag">Cerebras API</span><span class="tag">Gemma 4 31B</span><span class="tag">WebGL</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/AeroWSE" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="AeroWSE on GitHub">&#8599; GitHub</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 02: DebateOS -->
-        <article class="project-card reveal" data-pid="debateos" data-category="ai hackathons">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+              <p class="card-desc">A Three.js swarm simulator. Gemma turns plain commands such as “intercept” into targets for a Boids swarm.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/AeroWSE" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="AeroWSE on GitHub">GitHub</a>
+              </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Three.js, Node.js and the Cerebras API. 60 fps from one draw call.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/threejs.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/cerebras-icon.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>60 fps from one draw call</strong></p>
+              </div>
+            </article>
+            <article class="card project-card" data-pid="debateos">
+              <p class="card-context">Cerebras Hackathon · 24 hours</p>
               <h3 class="card-title">DebateOS</h3>
-            </div>
-            <button class="card-like-btn" data-pid="debateos" aria-label="Like DebateOS" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-          <p class="card-context">Three-agent debate demo &middot; Cerebras Hackathon &middot; 24 hrs</p>
-          <p class="card-desc">Two Llama agents argue opposite sides of a motion while a third agent scores the debate. LangGraph handles the turns and Cerebras keeps the responses fast.</p>
-          <div class="tag-list">
-            <span class="tag">Node.js</span><span class="tag">Cerebras API</span><span class="tag">LangGraph</span><span class="tag">Multi-agent</span><span class="tag">Llama 3 70B</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/DebateOS" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="DebateOS on GitHub">&#8599; GitHub</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03: FATE -->
-        <article class="project-card reveal" data-pid="fate" data-category="systems ai hackathons">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+              <p class="card-desc">Two Llama 3 70B agents argue a motion and a third scores them. LangGraph runs the turns.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/DebateOS" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="DebateOS on GitHub">GitHub</a>
+              </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Llama, LangGraph and the Cerebras API. About 800 tokens a second.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/meta-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/langchain-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/cerebras-icon.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>About 800 tokens a second</strong></p>
+              </div>
+            </article>
+            <article class="card project-card" data-pid="fate">
+              <p class="card-context">Insomniac Hackathon · runner-up</p>
               <h3 class="card-title">FATE</h3>
-            </div>
-            <button class="card-like-btn" data-pid="fate" aria-label="Like FATE" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
+              <p class="card-desc">A Flutter app that mixes motion, location, sound and app use into one attention score, with a FastAPI backend.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/FATE" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="FATE on GitHub">GitHub</a>
+              </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Flutter, Android and FastAPI. 6 phone signals, 1 score.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/flutter-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/android-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/fastapi-icon.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>6 phone signals, 1 score</strong></p>
+              </div>
+            </article>
           </div>
-          <p class="card-context">Attention Telemetry Engine &middot; Insomniac Hackathon &mdash; Runner-Up</p>
-          <p class="card-desc">A mobile app that combines motion, location, sound, and phone-usage signals into an attention score. Built with Flutter, Android sensors, and a FastAPI backend.</p>
-          <div class="tag-list">
-            <span class="tag">Flutter</span><span class="tag">Android Sensors</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Gemini CLI</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/FATE" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="FATE on GitHub">&#8599; GitHub</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04: Local AI Environment -->
-        <article class="project-card reveal" data-pid="localai" data-category="systems ai">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+        </div>
+        <div class="grid project-grid">
+            <article class="card project-card" data-pid="localai">
+              <p class="card-context">Offline LLM setup · in progress</p>
               <h3 class="card-title">Local AI Environment</h3>
-            </div>
-            <button class="card-like-btn" data-pid="localai" aria-label="Like Local AI Environment" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-          <p class="card-context">Offline LLM setup &middot; Work in progress</p>
-          <p class="card-desc">My offline LLM setup on an RTX 3050 laptop GPU with 4 GB of VRAM. I use Ollama and Open WebUI, then compare quantization levels to see what actually fits and runs well.</p>
-          <div class="tag-list">
-            <span class="tag">Ollama</span><span class="tag">CUDA</span><span class="tag">RTX 3050</span><span class="tag">GGUF Quant</span><span class="tag">Open WebUI</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/LocalAI-Setup" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Local AI on GitHub">&#8599; GitHub</a>
-              <a href="https://github.com/NikhByte/LocalAI-Setup" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Setup guide">&#8599; Setup Guide</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 05: SPARK -->
-        <article class="project-card reveal" data-pid="spark" data-category="systems">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+              <p class="card-desc">Ollama and Open WebUI on an RTX 3050 laptop GPU, comparing quantization levels by speed and memory.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/LocalAI-Setup" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="Local AI Environment on GitHub">GitHub</a>
+              </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Ollama, Docker and Linux. Up to 7B at Q4 on 4 GB of VRAM.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ollama.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/docker-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>Up to 7B at Q4 on 4 GB of VRAM</strong></p>
+              </div>
+            </article>
+            <article class="card project-card" data-pid="spark">
+              <p class="card-context">DevLUP Labs Winter of Code · 2025</p>
               <h3 class="card-title">SPARK</h3>
-            </div>
-            <button class="card-like-btn" data-pid="spark" aria-label="Like SPARK" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-          <p class="card-context">Home server &middot; DevLUP Labs WoC &middot; 2025</p>
-          <p class="card-desc">A small Ubuntu homelab running media, files, and passwords in Docker. Campus NAT blocks incoming ports, so I reach it through a Cloudflare Tunnel.</p>
-          <div class="tag-list">
-            <span class="tag">Docker</span><span class="tag">CasaOS</span><span class="tag">Cloudflare Tunnel</span><span class="tag">Ubuntu Server</span><span class="tag">Prometheus</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/SPARK" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="SPARK on GitHub">&#8599; GitHub</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06: Credo -->
-        <article class="project-card reveal" data-pid="credo" data-category="systems hackathons">
-          <span class="card-crosshair tl" aria-hidden="true">+</span>
-          <div class="card-top-row">
-            <div class="card-header-left">
-              <span class="card-tech-id"></span>
+              <p class="card-desc">Media, files and passwords in Docker on Ubuntu, reached through a Cloudflare Tunnel from behind campus NAT.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/SPARK" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="SPARK on GitHub">GitHub</a>
+              </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Ubuntu, Docker and Cloudflare Tunnel. 0 inbound ports open.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ubuntu.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/docker-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/cloudflare-icon.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>0 inbound ports open</strong></p>
+              </div>
+            </article>
+            <article class="card project-card" data-pid="credo">
+              <p class="card-context">Bootup Hackathon · top 5</p>
               <h3 class="card-title">Credo</h3>
-            </div>
-            <button class="card-like-btn" data-pid="credo" aria-label="Like Credo" type="button">
-              <span class="card-like-icon">&#9825;</span>
-              <span class="card-like-count">0</span>
-            </button>
-          </div>
-          <p class="card-context">Task manager &middot; Bootup Hackathon &middot; Top 5 Finalist</p>
-          <p class="card-desc">A task manager our team built for the Bootup Hackathon. It uses SQLite, supports keyboard navigation, and queues writes to avoid database-lock errors.</p>
-          <div class="tag-list">
-            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">Node.js</span>
-          </div>
-          <div class="project-footer-row">
-            <div class="project-links">
-              <a href="https://github.com/NikhByte/Credo" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Credo on GitHub">&#8599; GitHub</a>
-              <button type="button" class="project-link case-study-trigger">Read case study</button>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- STACK SECTION -->
-    <section id="stack" class="alt-bg" aria-label="Tech stack">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>Tools I use</h2>
-      <div class="stack-groups reveal">
-        <div class="stack-row reveal-child" data-domain="PY">
-          <div class="stack-domain-col">
-            <span class="stack-domain">PY</span>
-            <h3 class="stack-domain-label">Languages</h3>
-          </div>
-          <ul class="stack-tags">
-            <li class="tag">Python</li><li class="tag">C</li><li class="tag">C++</li><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">SQL</li>
-          </ul>
-        </div>
-
-        <div class="stack-row reveal-child" data-domain="ML">
-          <div class="stack-domain-col">
-            <span class="stack-domain">ML</span>
-            <h3 class="stack-domain-label">ML &amp; Agents</h3>
-          </div>
-          <ul class="stack-tags">
-            <li class="tag">XGBoost</li><li class="tag">Isolation Forest</li><li class="tag">scikit-learn</li><li class="tag">MLflow</li><li class="tag">LangGraph</li><li class="tag">Ollama</li><li class="tag">CUDA</li>
-          </ul>
-        </div>
-
-        <div class="stack-row reveal-child" data-domain="SYS">
-          <div class="stack-domain-col">
-            <span class="stack-domain">SYS</span>
-            <h3 class="stack-domain-label">Systems &amp; OS</h3>
-          </div>
-          <ul class="stack-tags">
-            <li class="tag">Linux</li><li class="tag">/proc Telemetry</li><li class="tag">Docker</li><li class="tag">psutil</li><li class="tag">SQLite WAL</li><li class="tag">Ubuntu Server</li><li class="tag">Cloudflare Tunnel</li>
-          </ul>
-        </div>
-
-        <div class="stack-row reveal-child" data-domain="UI">
-          <div class="stack-domain-col">
-            <span class="stack-domain">UI</span>
-            <h3 class="stack-domain-label">Frameworks</h3>
-          </div>
-          <ul class="stack-tags">
-            <li class="tag">Flutter</li><li class="tag">Three.js / WebGL</li><li class="tag">FastAPI</li><li class="tag">Node.js</li><li class="tag">Express</li>
-          </ul>
-        </div>
-
-        <div class="stack-row reveal-child" data-domain="NOW">
-          <div class="stack-domain-col">
-            <span class="stack-domain">NOW</span>
-            <h3 class="stack-domain-label">Current Focus</h3>
-          </div>
-          <ul class="stack-tags">
-            <li class="tag">Kubernetes</li><li class="tag">Prometheus</li><li class="tag">Grafana</li><li class="tag">GitHub Actions</li><li class="tag">eBPF</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION SECTION -->
-    <section id="education" aria-label="Education">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>Education</h2>
-      <div class="edu-grid">
-        <div class="reveal">
-          <div class="edu-card">
-            <span class="card-crosshair tl" aria-hidden="true">+</span>
-            <h3 class="edu-degree">B.Tech &middot; Computer Science &amp; Engineering</h3>
-            <p class="edu-institution">Indian Institute of Technology Jodhpur</p>
-            <p class="edu-years">2025 &ndash; 2029 (expected)</p>
-            <div class="course-chips-container">
-              <span class="course-label">Completed and planned coursework:</span>
-              <div class="course-chips">
-                <span class="course-chip">Data Structures &amp; Algorithms</span>
-                <span class="course-chip">Discrete Mathematics</span>
-                <span class="course-chip">Probability &amp; Statistics</span>
-                <span class="course-chip">Signals &amp; Systems</span>
-                <span class="course-chip">Intro to Machine Learning</span>
-                <span class="course-chip">Computer Systems Lab</span>
+              <p class="card-desc">A keyboard-first task manager on SQLite, with a write queue so quick edits never lock the database.</p>
+              <div class="project-links">
+                <button type="button" class="link case-study-trigger">Read the case study</button>
+                <a href="https://github.com/NikhByte/Credo" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="Credo on GitHub">GitHub</a>
               </div>
+              <div class="panel build-panel" role="img" aria-label="Built with Node.js, HTML and JavaScript. One SQLite write at a time.">
+                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/html-5.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/javascript.svg" alt="" width="24" height="24"></span></div>
+                <p class="card-proof"><strong>One SQLite write at a time</strong></p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE: four rows -->
+    <section id="work" class="section" aria-labelledby="work-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-h">Experience. <span class="muted">One lab and 3 hackathons since 2024.</span></h2>
+        </div>
+        <ol class="work-list">
+          <li class="work-entry">
+            <div class="work-meta-col">
+              <h3 class="work-role">DevLUP Labs core builder, 2025 to now</h3>
+              <p class="work-date">Student lab at IIT Jodhpur</p>
+            </div>
+            <p class="work-desc">Built CogniOS in Summer of Code and SPARK in Winter of Code: Linux, Docker, data collection and small services that have to run together.</p>
+            <ul class="tools" aria-label="Tools">
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/python.svg" alt="" width="14" height="14"></span>Python</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="14" height="14"></span>Linux /proc</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/docker-icon.svg" alt="" width="14" height="14"></span>Docker</li>
+              <li class="tag">SQLite</li>
+            </ul>
+          </li>
+          <li class="work-entry">
+            <div class="work-meta-col">
+              <h3 class="work-role">Insomniac Hackathon 2025, runner-up</h3>
+              <p class="work-date">DevLUP Labs · 24 hours</p>
+            </div>
+            <p class="work-desc">Our team built FATE in 24 hours: phone sensors, app use and location combined into one attention score.</p>
+            <ul class="tools" aria-label="Tools">
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/flutter-icon.svg" alt="" width="14" height="14"></span>Flutter</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/fastapi-icon.svg" alt="" width="14" height="14"></span>FastAPI</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/android-icon.svg" alt="" width="14" height="14"></span>Android sensors</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/google-gemini-icon.svg" alt="" width="14" height="14"></span>Gemini CLI</li>
+            </ul>
+          </li>
+          <li class="work-entry">
+            <div class="work-meta-col">
+              <h3 class="work-role">Bootup Hackathon 2024, top 5 finalist</h3>
+              <p class="work-date">DevLUP Labs · team Elite Coders</p>
+            </div>
+            <p class="work-desc">Our team built Credo. I worked on the interface, keyboard navigation and keeping writes predictable under load.</p>
+            <ul class="tools" aria-label="Tools">
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/html-5.svg" alt="" width="14" height="14"></span>HTML and CSS</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="14" height="14"></span>Node.js</li>
+              <li class="tag">Express</li>
+              <li class="tag">SQLite</li>
+            </ul>
+          </li>
+          <li class="work-entry">
+            <div class="work-meta-col">
+              <h3 class="work-role">Cerebras Hackathon 2024, 2 builds</h3>
+              <p class="work-date">Two projects in 24 hours</p>
+            </div>
+            <p class="work-desc">Built DebateOS, where Llama agents argue a motion, and AeroWSE, a WebGL drone swarm steered in plain language.</p>
+            <ul class="tools" aria-label="Tools">
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/threejs.svg" alt="" width="14" height="14"></span>Three.js</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/cerebras-icon.svg" alt="" width="14" height="14"></span>Cerebras API</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/langchain-icon.svg" alt="" width="14" height="14"></span>LangGraph</li>
+              <li class="tag"><span class="ic-tile ic-tile--24"><img class="ic" src="assets/icons/meta-icon.svg" alt="" width="14" height="14"></span>Llama 3 70B</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TOOLS: two lit boards of real marks, split on the page line -->
+    <section id="stack" class="section" aria-labelledby="stack-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="stack-h">Tools I use. <span class="muted">Python first, Linux underneath.</span></h2>
+        </div>
+        <div class="grid tool-grid fill">
+          <div class="card tool-board tool-board--3 span-6">
+            <div class="tool-group">
+              <h3 class="stack-domain-label">6 languages</h3>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="" width="20" height="20"></span><span>Python</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c.svg" alt="" width="20" height="20"></span><span>C</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c-plusplus.svg" alt="" width="20" height="20"></span><span>C++</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/javascript.svg" alt="" width="20" height="20"></span><span>JavaScript</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/html-5.svg" alt="" width="20" height="20"></span><span>HTML and CSS</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>SQL</span></li></ul>
+            </div>
+            <div class="tool-group">
+              <h3 class="stack-domain-label">7 ML tools</h3>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>XGBoost</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>Isolation Forest</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>scikit-learn</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>MLflow</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/langchain-icon.svg" alt="" width="20" height="20"></span><span>LangGraph</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ollama.svg" alt="" width="20" height="20"></span><span>Ollama</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>CUDA</span></li></ul>
+            </div>
+            <div class="tool-group">
+              <h3 class="stack-domain-label">6 systems tools</h3>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="20" height="20"></span><span>Linux</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/ubuntu.svg" alt="" width="20" height="20"></span><span>Ubuntu Server</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/docker-icon.svg" alt="" width="20" height="20"></span><span>Docker</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/cloudflare-icon.svg" alt="" width="20" height="20"></span><span>Cloudflare Tunnel</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>SQLite WAL</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>psutil</span></li></ul>
             </div>
           </div>
-        </div>
-
-        <div class="stat-shell reveal" style="transition-delay:80ms">
-          <div class="stat-block">
-            <div class="stat-block-header">
-              <span class="stat-sys-id">Academic record</span>
-              <span class="stat-sys-status">AT A GLANCE</span>
+          <div class="card tool-board tool-board--2 span-6 start-7">
+            <div class="tool-group">
+              <h3 class="stack-domain-label">5 frameworks</h3>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/flutter-icon.svg" alt="" width="20" height="20"></span><span>Flutter</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/threejs.svg" alt="" width="20" height="20"></span><span>Three.js</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/fastapi-icon.svg" alt="" width="20" height="20"></span><span>FastAPI</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="20" height="20"></span><span>Node.js</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>Express</span></li></ul>
             </div>
-            <div class="stat-row">
-              <span class="stat-label">Cumulative GPA</span>
-              <span class="stat-value highlight-val">8.85 / 10.0</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">Class 12 Board</span>
-              <span class="stat-value highlight-val">96.2% (CBSE)</span>
-            </div>
-
-            <div class="stat-row">
-              <span class="stat-label">Academic Status</span>
-              <span class="stat-value">2nd Year &middot; 3rd Semester</span>
+            <div class="tool-group">
+              <h3 class="stack-domain-label">5 tools I’m learning</h3>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/kubernetes.svg" alt="" width="20" height="20"></span><span>Kubernetes</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/prometheus.svg" alt="" width="20" height="20"></span><span>Prometheus</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/grafana.svg" alt="" width="20" height="20"></span><span>Grafana</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/github-actions.svg" alt="" width="20" height="20"></span><span>GitHub Actions</span></li><li><span class="ic-tile ic-tile--40 ic-tile--glyph" aria-hidden="true"><span class="tool-dot"></span></span><span>eBPF</span></li></ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WRITING SECTION -->
-    <section id="writing" class="alt-bg" aria-label="Writing">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>Writing</h2>
-      <div class="writing-block reveal">
-        <p class="writing-intro">These are rough notes from projects I’m still working on. I’ll publish the full versions as I finish them.</p>
-        <div id="writing-posts">
-
-          <!-- Post 1 -->
-          <article class="writing-post" data-post-id="post-1">
-            <h3 class="writing-post-heading">
-              <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-1">
-                <span class="writing-post-left">
-                  <span class="writing-title" id="title-post-1">How I built a Linux workload classifier without touching the kernel</span>
-                  <span class="writing-meta">
-                  <span class="writing-status">DRAFT</span>
-                  <span class="writing-date">3 MIN READ</span>
-                  <span class="writing-pill">Systems & ML</span>
-                  </span>
-                </span>
-                <span class="writing-expand-icon" aria-hidden="true">&#8250;</span>
-              </button>
-            </h3>
-            <div class="writing-post-body" id="body-post-1" role="region" aria-labelledby="title-post-1" hidden>
-              <p class="writing-preview">I wanted CogniOS to recognize workloads without a kernel module. So I trained an XGBoost model on CPU, page-fault, and I/O data, then wrote a small <code class="code-inline">/proc</code> collector that works without root. The current model uses 18 features and usually returns a prediction in under 2 ms.</p>
-              <div class="writing-code-snippet">
-                <pre><code>// /proc/[pid]/stat feature extraction window
-psutil_snapshot() -> parse_proc_stat() -> 18-dim vector
-XGBoost.predict(tensor) -> {COMPUTE: 0.88, MEM: 0.08, IO: 0.04} [1.4ms]</code></pre>
-              </div>
-              <div class="writing-post-footer">
-                <button class="like-btn" data-post="post-1" aria-label="Like this post" type="button">
-                  <span class="like-icon">&#9825;</span>
-                  <span class="like-count">0</span>
-                </button>
-                <span class="writing-read-more-hint">Use the title to close this note</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Post 2 -->
-          <article class="writing-post" data-post-id="post-2">
-            <h3 class="writing-post-heading">
-              <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-2">
-                <span class="writing-post-left">
-                  <span class="writing-title" id="title-post-2">What broke when I moved CogniOS out of a notebook</span>
-                  <span class="writing-meta">
-                  <span class="writing-status">DRAFT</span>
-                  <span class="writing-date">4 MIN READ</span>
-                  <span class="writing-pill">MLOps & background processes</span>
-                  </span>
-                </span>
-                <span class="writing-expand-icon" aria-hidden="true">&#8250;</span>
-              </button>
-            </h3>
-            <div class="writing-post-body" id="body-post-2" role="region" aria-labelledby="title-post-2" hidden>
-              <p class="writing-preview">The model was the easy part. Running it as a background process meant dealing with startup time, model versions, changing telemetry, and crash recovery. This note walks through the data generator, feature scaling, MLflow runs, model files, and the WAL-backed ring buffer.</p>
-              <div class="writing-code-snippet">
-                <pre><code>// Atomic telemetry buffer commit
-RingBuffer::commit(record) {
-  wal_log.append(record);
-  if (unlikely(crash_flag)) wal_flush_dump();
-}</code></pre>
-              </div>
-              <div class="writing-post-footer">
-                <button class="like-btn" data-post="post-2" aria-label="Like this post" type="button">
-                  <span class="like-icon">&#9825;</span>
-                  <span class="like-count">0</span>
-                </button>
-                <span class="writing-read-more-hint">Use the title to close this note</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Post 3 -->
-          <article class="writing-post" data-post-id="post-3">
-            <h3 class="writing-post-heading">
-              <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-3">
-                <span class="writing-post-left">
-                  <span class="writing-title" id="title-post-3">What hackathons taught me about shipping in 24 hours</span>
-                  <span class="writing-meta">
-                  <span class="writing-status">DRAFT</span>
-                  <span class="writing-date">2 MIN READ</span>
-                  <span class="writing-pill">Hackathon notes</span>
-                  </span>
-                </span>
-                <span class="writing-expand-icon" aria-hidden="true">&#8250;</span>
-              </button>
-            </h3>
-            <div class="writing-post-body" id="body-post-3" role="region" aria-labelledby="title-post-3" hidden>
-              <p class="writing-preview">Hackathons taught me to build the demo path first. Once that works, I spend the remaining time removing ways it can fail. Fancy side features can wait.</p>
-              <div class="writing-code-snippet">
-                <pre><code>// The 24-Hour Rule
-Hour 0-2: Lock scope & REST contract
-Hour 2-16: Core algorithm & native pipelines
-Hour 16-24: Edge cases, telemetry logging, end-to-end demo</code></pre>
-              </div>
-              <div class="writing-post-footer">
-                <button class="like-btn" data-post="post-3" aria-label="Like this post" type="button">
-                  <span class="like-icon">&#9825;</span>
-                  <span class="like-count">0</span>
-                </button>
-                <span class="writing-read-more-hint">Use the title to close this note</span>
-              </div>
-            </div>
-          </article>
-
+    <!-- EDUCATION: the degree, coursework and the record -->
+    <section id="education" class="section" aria-labelledby="education-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="education-h">Education at IIT Jodhpur. <span class="muted">Second year, third semester.</span></h2>
+        </div>
+        <div class="grid edu-grid fill">
+          <div class="edu-card span-6">
+            <h3 class="edu-degree">B.Tech in Computer Science and Engineering</h3>
+            <p class="edu-institution">Indian Institute of Technology Jodhpur · 2025 to 2029</p>
+            <p class="t-label muted course-label">Coursework, done and planned</p>
+            <ul class="course-list">
+              <li>Data Structures and Algorithms</li>
+              <li>Discrete Mathematics</li>
+              <li>Probability and Statistics</li>
+              <li>Signals and Systems</li>
+              <li>Intro to Machine Learning</li>
+              <li>Computer Systems Lab</li>
+            </ul>
+          </div>
+          <dl class="edu-record span-6 start-7">
+            <div><dt>Cumulative GPA</dt><dd class="t-stat">8.85<span> / 10</span></dd></div>
+            <div><dt>Class 12, CBSE</dt><dd class="t-stat">96.2%</dd></div>
+            <div><dt>Hackathons</dt><dd class="t-stat">Runner-up<span>, top 5</span></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" aria-label="Contact and links">
-      <h2 class="section-label"><span class="label-accent">&mdash;</span>Contact</h2>
-      <div class="contact-layout reveal">
-
-        <!-- LEFT: Find me on & Opportunity Callout -->
-        <div class="contact-col">
-          <h3 class="contact-heading">Find me online</h3>
-
-          <!-- 2x2 link card grid with Double-Bezel styling -->
-          <div class="link-cards-grid">
-            <a href="https://github.com/NikhByte"
-               class="link-card"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="GitHub profile: NikhByte">
-              <span class="card-crosshair tl" aria-hidden="true">+</span>
-              <div class="link-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              </div>
-              <p class="link-card-name">GitHub</p>
-              <p class="link-card-sub">github.com/NikhByte</p>
-            </a>
-
-            <a href="https://www.linkedin.com/in/nikhil-b17571385"
-               class="link-card"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="LinkedIn profile">
-              <span class="card-crosshair tl" aria-hidden="true">+</span>
-              <div class="link-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </div>
-              <p class="link-card-name">LinkedIn</p>
-              <p class="link-card-sub">nikhil-b17571385</p>
-            </a>
-
-            <a href="mailto:nikhil010407@gmail.com"
-               class="link-card"
-               aria-label="Direct email: nikhil010407@gmail.com">
-              <span class="card-crosshair tl" aria-hidden="true">+</span>
-              <div class="link-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              </div>
-              <p class="link-card-name">Direct Email</p>
-              <p class="link-card-sub">nikhil010407@gmail.com</p>
-            </a>
-
-            <a href="https://codolio.com/profile/NikhByte"
-               class="link-card"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Codolio competitive developer profile">
-              <span class="card-crosshair tl" aria-hidden="true">+</span>
-              <div class="link-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
-              </div>
-              <p class="link-card-name">Codolio</p>
-              <p class="link-card-sub">codolio.com/profile/NikhByte</p>
-            </a>
-          </div>
-
-          <!-- Open to Opportunities Callout -->
-          <div class="opportunity-shell">
-            <div class="opportunity-box">
-              <div class="opportunity-prompt" aria-hidden="true">&gt;_</div>
-              <div class="opportunity-body">
-                <div class="opportunity-header-row">
-                  <p class="opportunity-title">Looking for an internship</p>
-                  <span class="opportunity-badge">INTERNSHIPS</span>
-                </div>
-                <p class="opportunity-desc">
-                  I’m looking for software engineering internships where I can work on systems, developer tools, or ML infrastructure. If that sounds relevant, send me a note.
-                </p>
-                <a href="#contact-form" class="opportunity-btn" id="opportunity-cta">
-                  <span>Send direct message</span>
-                  <span class="btn-arrow" aria-hidden="true">&darr;</span>
-                </a>
-              </div>
-            </div>
-          </div>
+    <!-- WRITING: one working note; the pipeline it describes as the picture -->
+    <section id="writing" class="section" aria-labelledby="writing-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="writing-h">Writing. <span class="muted">Notes from building CogniOS.</span></h2>
         </div>
-
-        <!-- RIGHT: Formspree AJAX Contact Form -->
-        <div class="contact-col">
-          <h3 class="contact-heading">Send a direct message</h3>
-
-          <div class="contact-form-shell">
-            <div class="contact-form-card">
-              <form id="contact-form">
-                <div class="form-row">
-                  <div class="form-field">
-                    <label class="form-label" for="cf-name">Name <span class="req">*</span></label>
-                    <input class="form-input" type="text" id="cf-name" name="name"
-                           placeholder="Your name" autocomplete="name" aria-describedby="cf-name-error" required />
-                    <span class="form-field-error" id="cf-name-error"></span>
-                  </div>
-                  <div class="form-field">
-                    <label class="form-label" for="cf-email">Email <span class="req">*</span></label>
-                    <input class="form-input" type="email" id="cf-email" name="email"
-                           placeholder="you@example.com" autocomplete="email" aria-describedby="cf-email-error" required />
-                    <span class="form-field-error" id="cf-email-error"></span>
-                  </div>
-                </div>
-
-                <div class="form-field">
-                  <label class="form-label" for="cf-message">Message <span class="req">*</span></label>
-                  <textarea class="form-input form-textarea" id="cf-message" name="message"
-                            placeholder="What would you like to talk about?" rows="5" aria-describedby="cf-message-error" required></textarea>
-                  <span class="form-field-error" id="cf-message-error"></span>
-                </div>
-
-                <div class="form-footer">
-                  <button class="form-submit" type="submit" id="cf-submit">
-                    <span class="form-submit-caret" aria-hidden="true">&gt;</span>
-                    <span id="cf-btn-label">Send message</span>
+        <div class="grid writing-grid fill">
+          <div class="writing-block span-6">
+            <p class="writing-intro">A working draft. It becomes a full article once the sample output is replaced with final measurements.</p>
+            <div id="writing-posts">
+              <article class="writing-post" data-post-id="post-1">
+                <h3 class="writing-post-heading">
+                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-1">
+                    <span class="writing-post-left">
+                      <span class="writing-title" id="title-post-1">How I built a Linux workload classifier without touching the kernel</span>
+                      <span class="writing-meta"><span>Draft</span><span>3 min read</span><span>Systems and ML</span></span>
+                    </span>
+                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   </button>
-                  <p class="form-caption">
-                    Replies go to <span class="form-caption-email">nikhil010407@gmail.com</span>
-                  </p>
+                </h3>
+                <div class="writing-post-body" id="body-post-1" role="region" aria-labelledby="title-post-1" hidden>
+                  <p class="writing-preview">I wanted CogniOS to recognise workloads without a kernel module. So I trained an XGBoost model on CPU, page-fault and I/O data, then wrote a small <code>/proc</code> collector that works without root. The model uses 18 features and usually answers in under 2 ms.</p>
                 </div>
-
-                <!-- Status output -->
-                <div class="form-status" id="cf-status" aria-live="polite" aria-atomic="true"></div>
-              </form>
+              </article>
+              <article class="writing-post" data-post-id="post-2">
+                <h3 class="writing-post-heading">
+                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-2">
+                    <span class="writing-post-left">
+                      <span class="writing-title" id="title-post-2">What broke when I moved CogniOS out of a notebook</span>
+                      <span class="writing-meta"><span>Draft</span><span>4 min read</span><span>MLOps</span></span>
+                    </span>
+                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </button>
+                </h3>
+                <div class="writing-post-body" id="body-post-2" role="region" aria-labelledby="title-post-2" hidden>
+                  <p class="writing-preview">The model was the easy part. Running it in the background meant startup time, model versions, changing telemetry and crash recovery.</p>
+                </div>
+              </article>
+              <article class="writing-post" data-post-id="post-3">
+                <h3 class="writing-post-heading">
+                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-3">
+                    <span class="writing-post-left">
+                      <span class="writing-title" id="title-post-3">What hackathons taught me about shipping in 24 hours</span>
+                      <span class="writing-meta"><span>Draft</span><span>2 min read</span><span>Hackathons</span></span>
+                    </span>
+                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </button>
+                </h3>
+                <div class="writing-post-body" id="body-post-3" role="region" aria-labelledby="title-post-3" hidden>
+                  <p class="writing-preview">Build the demo path first. Once that works, spend the remaining time removing ways it can fail.</p>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
+          <figure class="term-frame span-6 start-7" role="img" aria-label="The draft's feature extraction step: a psutil snapshot parsed into an 18-dimension vector, and the XGBoost output for one process">
+            <div class="d-win d-win--dark term">
+              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>draft · feature extraction</span></div>
+              <pre class="term__body"><code><span class="c">// /proc/&lt;pid&gt;/stat, one sampling window</span>
+psutil_snapshot()
+  -&gt; parse_proc_stat()
+  -&gt; 18-dim vector
 
+XGBoost.predict(x)
+  -&gt; COMPUTE  0.88
+     MEM      0.08
+     IO       0.04</code></pre>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
-    <p class="sr-only" id="like-status" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- CONTACT: the links and the form -->
+    <section id="contact" class="section" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contact-h">Contact. <span class="muted">Email, LinkedIn or the form.</span></h2>
+        </div>
+        <div class="grid contact-layout fill">
+          <div class="contact-copy span-6">
+            <p class="contact-intro">I’m looking for software engineering internships in systems, developer tools or ML infrastructure. Write here, or find me on these.</p>
+            <ul class="contact-links">
+              <li><a href="https://github.com/NikhByte" target="_blank" rel="noopener noreferrer"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/github-icon.svg" alt="" width="24" height="24"></span><span class="cl-name">GitHub</span><span class="cl-sub">NikhByte</span></a></li>
+              <li><a href="https://www.linkedin.com/in/nikhil-b17571385" target="_blank" rel="noopener noreferrer"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/linkedin-icon.svg" alt="" width="24" height="24"></span><span class="cl-name">LinkedIn</span><span class="cl-sub">nikhil-b17571385</span></a></li>
+              <li><a href="mailto:nikhil010407@gmail.com"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/google-gmail.svg" alt="" width="24" height="24"></span><span class="cl-name">Email</span><span class="cl-sub">nikhil010407@gmail.com</span></a></li>
+              <li><a href="https://codolio.com/profile/NikhByte" target="_blank" rel="noopener noreferrer"><span class="ic-tile ic-tile--40 ic-tile--glyph"><svg class="ic ic-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="cl-name">Codolio</span><span class="cl-sub">Coding profile</span></a></li>
+            </ul>
+          </div>
+
+          <div class="card contact-form-card span-6 start-7">
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="field form-field">
+                  <label class="form-label" for="cf-name">Name</label>
+                  <input class="form-input" type="text" id="cf-name" name="name" autocomplete="name" aria-describedby="cf-name-error" required />
+                  <span class="field__error form-field-error" id="cf-name-error"></span>
+                </div>
+                <div class="field form-field">
+                  <label class="form-label" for="cf-email">Email</label>
+                  <input class="form-input" type="email" id="cf-email" name="email" autocomplete="email" aria-describedby="cf-email-error" required />
+                  <span class="field__error form-field-error" id="cf-email-error"></span>
+                </div>
+              </div>
+              <div class="field form-field">
+                <label class="form-label" for="cf-message">Message</label>
+                <textarea class="form-input form-textarea" id="cf-message" name="message" rows="4" aria-describedby="cf-message-error" required></textarea>
+                <span class="field__error form-field-error" id="cf-message-error"></span>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn--secondary form-submit" type="submit" id="cf-submit"><span id="cf-btn-label">Send message</span></button>
+                <p class="form-status" id="cf-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- PROJECT DETAIL TECHNICAL DOSSIER OVERLAY -->
+  <!-- PROJECT CASE STUDY DIALOG (main.js fills it) -->
   <div id="proj-overlay" class="proj-overlay" role="dialog" aria-modal="true" aria-labelledby="proj-overlay-title" aria-hidden="true" inert>
     <div class="proj-overlay-header">
-      <div class="proj-overlay-title-group">
-        <div class="proj-overlay-meta-tag">
-          <span class="status-dot-live"></span>
-          <span>Project details</span>
+      <div class="wrap proj-overlay-bar">
+        <div class="proj-overlay-title-group">
+          <p class="t-label muted">Case study</p>
+          <h2 class="proj-overlay-name" id="proj-overlay-title">Project details</h2>
+          <p class="proj-overlay-sub" id="proj-overlay-sub">What I built and what I learned</p>
         </div>
-        <h2 class="proj-overlay-name" id="proj-overlay-title">Project details</h2>
-        <p class="proj-overlay-sub" id="proj-overlay-sub">What I built and what I learned</p>
+        <button class="proj-overlay-close" id="proj-overlay-close" type="button" aria-label="Close project details">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <button class="proj-overlay-close" id="proj-overlay-close" aria-label="Close project details">
-        <span>Close</span>
-      </button>
     </div>
-    <div class="proj-overlay-body" id="proj-overlay-body"></div>
+    <div class="wrap proj-overlay-body" id="proj-overlay-body"></div>
   </div>
 
-  <!-- FOOTER -->
-  <footer role="contentinfo">
-    <div class="footer-left">
-      <span id="footer-year-line">Nikhil &middot; IIT Jodhpur &middot; 2026</span>
-    </div>
-    <div class="footer-center">
-      <span class="footer-status-tag">Thanks for stopping by.</span>
-    </div>
-    <div class="footer-right">
-      <span>Built with HTML, CSS, and JavaScript.</span>
+  <!-- FOOTER.CLOSING: close-type over the statement slab, then the links -->
+  <footer class="footer closing footer--statement" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">Internships in systems and ML infrastructure</h2>
+          <p class="t-small muted">Tell me about the team and the work, and I’ll reply within two days.</p>
+        </div>
+        <a class="btn btn--primary btn--xl btn--wide" href="#contact-form" id="opportunity-cta">Send a message<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="#hero">Nikhil</a>
+            <p class="footer__lede">CSE student at IIT Jodhpur, building Linux, ML and developer tools.</p>
+          </div>
+          <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#projects">CogniOS</a></li><li><a href="#builds">Builds</a></li><li><a href="#work">Experience</a></li><li><a href="#stack">Tools</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#education">Education</a></li><li><a href="#writing">Writing</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/NikhByte" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/nikhil-b17571385" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
+        </div>
+        <div class="footer__legal">
+          <span id="footer-year-line">Nikhil · IIT Jodhpur · 2026</span>
+          <span>Product names and logos are trademarks of their owners.</span>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script src="main.js"></script>
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

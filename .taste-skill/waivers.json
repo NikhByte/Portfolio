@@ -1,0 +1,22 @@
+[
+  {
+    "check": "no-visual",
+    "target": "section#work",
+    "reason": "a résumé list of one lab role and three hackathons; the brief has no photographs or screens for them, and each row already carries the real marks of its tools"
+  },
+  {
+    "check": "cut-text",
+    "target": "d-thumb--i",
+    "reason": "the collage hero cuts the CogniOS window at the frame's bottom by design (layout-v4 hero collage); the cut rows are part of the window, not page copy"
+  },
+  {
+    "check": "section-gaps",
+    "target": "section#hero / section#projects",
+    "reason": "the kit's collage hero (layout-v4) ends on its window's cut edge with its own bottom space; the gap below it is the hero layout's, not a section rhythm the page sets"
+  },
+  {
+    "check": "no-visual",
+    "target": "section#builds",
+    "reason": "every build card carries a lit panel with the real marks of its tools; on a phone the panels are slimmed to strips so six cards fit two screens, and the same panels show at full size from 640px up"
+  }
+]
