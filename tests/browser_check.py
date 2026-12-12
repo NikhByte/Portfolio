@@ -32,8 +32,10 @@ with sync_playwright() as p:
         route.fulfill(status=400, content_type='application/json', body='{}')
     page.route('https://abacus.jasoncameron.dev/**', likes_api)
     page.goto(URL, wait_until='networkidle')
-    expect(page.locator('.card-like-count')).to_have_text(['0'] * 7)
-    expect(page.locator('.like-count')).to_have_text(['0'] * 3)
+    expect(page.locator('.hero-artifact')).to_be_visible()
+    expect(page.locator('.artifact-result strong')).to_have_text('COMPUTE_BOUND')
+    assert page.locator('.card-like-btn, .like-btn, .filter-btn').count() == 0
+    assert page.locator('main > section').evaluate_all('(sections) => sections.slice(0, 3).map(section => section.id)') == ['hero', 'projects', 'about']
     for width, height in [(1440,900),(1024,768),(768,1024),(390,844),(320,740)]:
         page.set_viewport_size({'width':width,'height':height})
         page.screenshot(path=str(OUTPUT / f'hero-{width}.png'))
@@ -99,26 +101,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(localai_trigger).to_be_focused()
     assert page.locator('#proj-overlay').evaluate('(el) => el.inert')
-    page.locator('[data-filter="hackathons"]').click()
-    expect(page.locator('.project-card:visible')).to_have_count(4)
-    expect(page.locator('#project-filter-status')).to_have_text('Showing 4 projects for Hackathons.')
-    page.locator('[data-filter="all"]').click()
     expect(page.locator('.project-card:visible')).to_have_count(6)
-    like = page.locator('.card-like-btn[data-pid="fate"]')
-    order = page.locator('.project-card').evaluate_all('(cards) => cards.map(c => c.dataset.pid)')
-    like.click()
-    page.wait_for_timeout(400)
-    expect(like).to_be_focused()
-    assert order == page.locator('.project-card').evaluate_all('(cards) => cards.map(c => c.dataset.pid)')
-    expect(like).to_have_attribute('aria-pressed','true')
-    expect(like.locator('.card-like-count')).to_have_text('1')
-    assert like_hits.count('project-fate') == 1
-    like.dispatch_event('click')
-    expect(like.locator('.card-like-count')).to_have_text('1')
-    assert like_hits.count('project-fate') == 1
-    page.reload(wait_until='networkidle')
-    expect(like).to_have_attribute('aria-pressed','true')
-    expect(like.locator('.card-like-count')).to_have_text('1')
     # No messages leave the machine: exercise error and success with intercepted responses.
     calls = []
     def failed(route):
@@ -158,12 +141,6 @@ with sync_playwright() as p:
     expect(page.locator('.writing-post-header').first).to_have_attribute('aria-expanded', 'true')
     page.locator('#writing').screenshot(path=str(OUTPUT / 'writing-expanded-320.png'))
     assert panel.evaluate('(el) => el.scrollHeight <= el.clientHeight + 1')
-    writing_like = page.locator('.writing-post .like-btn').first
-    expect(writing_like).to_have_attribute('aria-pressed', 'false')
-    writing_like.click()
-    expect(writing_like).to_have_attribute('aria-pressed', 'true')
-    expect(writing_like.locator('.like-count')).to_have_text('1')
-    assert like_hits.count('post-post-1') == 1
     for mw, mh in [(768, 1024), (390, 844), (320, 740)]:
         page.set_viewport_size({'width': mw, 'height': mh})
         nav_box = page.locator('#nav-toggle').bounding_box()
@@ -175,7 +152,7 @@ with sync_playwright() as p:
         expect(page.locator('#mobile-menu')).to_have_attribute('aria-hidden', 'false')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Mobile menu overflow at {mw}'
         menu_controls = page.locator('#mobile-menu a[href]:visible, #mobile-menu button:visible').all()
-        assert len(menu_controls) >= 10
+        assert len(menu_controls) >= 9
         for control in menu_controls:
             box = control.bounding_box()
             assert box and box['width'] >= 48 and box['height'] >= 48, (mw, 'mobile-menu', control.inner_text(), box)
@@ -209,5 +186,5 @@ with sync_playwright() as p:
     assert retina.locator('#particle-canvas').evaluate('(c) => getComputedStyle(c).display') == 'none'
     retina.close()
     assert not errors, errors
-    print('PASS: five viewport widths, focus trapping/restoration, filters, shared anonymous likes, email validation, mocked contact failure/success, reduced motion, no JS errors.')
+    print('PASS: five viewport widths, evidence-first section order, focus trapping/restoration, project dialogs, email validation, mocked contact failure/success, reduced motion, no JS errors.')
     browser.close()

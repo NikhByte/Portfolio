@@ -1,0 +1,464 @@
+{
+ "start": "2026-12-12T15:10:25.887Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-12T15:40:43.465Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 13,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T15:46:49.054Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 11,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T15:51:59.472Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 2,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "ML tools for Linux",
+  "primary": "Send a message",
+  "rounds": 3,
+  "start": "2026-12-12T15:10:25.887Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "f011cabca5f7eb9c:05742f48",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "f011cabca5f7eb9c",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#work \"Experience. One lab and 3 hackathons sin\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#work \"Experience. One lab and 3 hackathons sin\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hero / section#projects",
+    "msg": "114px between these sections, -66% against the median 338px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#hero / section#projects"
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.d-main > div.d-rows > div.d-row:nth-of-type(2) > span.d-thumb.d-thumb--i \"I\"",
+    "msg": "cut 4px at the bottom by the overflow of section#hero > div.wrap > div.hero-text.grid > div.hero__art.hero-artifact (and 2 more like it: \"pid 3307\", \"I/O\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.d-main > div.d-rows > div.d-row:nth-of-type(2) > span.d-thumb.d-thumb--i \"I\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#builds \"Six smaller builds. Three of them made i\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#builds \"Six smaller builds. Three of them made i\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#work section.section \"Experience. One lab and 3 hackat\"",
+    "msg": "framed, 209px of #stack section.section \"Tools I use. Python first, Linux\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#work section.section \"Experience. One lab and 3 hackat\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#stack section.section \"Tools I use. Python first, Linux\"",
+    "msg": "framed, 99px of #education section.section \"Education at IIT Jodhpur. Second\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#stack section.section \"Tools I use. Python first, Linux\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "div#main-nav > a.nav__logo \"N Nikhil\"",
+    "msg": "the nav is lopsided: its first item starts 7px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#about > div.wrap > p.mo-wh__text \"I like projects where software has to pa\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#builds \"Six smaller builds. Three of them made i\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid.edu-grid > div.edu-card.span-6 > h3.edu-degree \"B.Tech in Computer Science and Engineeri\"",
+    "msg": "\"B.Tech in Computer Science and Engineering\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stagger",
+    "where": "div.wrap > div.grid.contact-layout > div.contact-copy.span-6 > ul.contact-links \"GitHub NikhByte LinkedIn nikhil-b1757138\"",
+    "msg": "4 rows start at 2 different left offsets (+0, +0, +0, +8px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#builds / section#work",
+    "msg": "504px between these sections, +49% against the median 338px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#contact / footer.footer.closing",
+    "msg": "uneven space at the edge of a band: 298px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div#main-nav > a.nav__logo \"N Nikhil\"",
+    "msg": "\"N Nikhil\" opens a section headed \"I build ML tools that read Linux workloads\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#work \"Experience. One lab and 3 hackathons sin\"",
+    "msg": "2 sections over 90 words a screen outside the UI mocks (\"Experience. One lab and \" 150, \"Six smaller builds. Thre\" 91); 71 words a screen across the page (708 words in 10 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#builds \"Six smaller builds. Three of them made i\"",
+    "msg": "40% of the section is empty: 352px of empty rows between its content, 304px under its last (article.card.project-card:nth-of-type(1)), in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "div#main-nav > div.nav__actions > a.btn.btn--primary \"send a message\"",
+    "msg": "\"send a message\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#builds / section#work",
+    "msg": "541px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#builds \"Six smaller builds. Three of them made i\"",
+    "msg": "screen group 2 of this two-screen section fills 35.2% of a screen: 40% or more (25% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#contact \"Contact. Email, LinkedIn or the form. I’\"",
+    "msg": "the content fills 54.2% of the section's height (488 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#work \"Experience. One lab and 3 hackathons sin\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#stack \"Tools I use. Python first, Linux underne\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#hero / section#projects",
+    "msg": "93px between these sections, -37% against the median 147px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.card.tool-board:nth-of-type(1) > div.tool-group:nth-of-type(1) > ul.tool-list > li:nth-of-type(5) \"HTML and CSS\"",
+    "msg": "its last line holds only \"CSS\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.d-rows > div.d-row:nth-of-type(3) > div > b \"ollama serve\"",
+    "msg": "a muted 13px line of 1 row sits 9px under the canvas: it reads as a caption: \"ollama serve\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 125,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "neighbour",
+   "where": "#work section.section \"Experience. One lab and 3 hackat\"",
+   "msg": "framed, 209px of #stack section.section \"Tools I use. Python first, Linux\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#work section.section \"Experience. One lab and 3 hackat\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#stack section.section \"Tools I use. Python first, Linux\"",
+   "msg": "framed, 99px of #education section.section \"Education at IIT Jodhpur. Second\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#stack section.section \"Tools I use. Python first, Linux\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "section#work \"Experience. One lab and 3 hackathons sin\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#work \"Experience. One lab and 3 hackathons sin\""
+   ],
+   "reason": "a résumé list of one lab role and three hackathons; the brief has no photographs or screens for them, and each row already carries the real marks of its tools"
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#hero / section#projects",
+   "msg": "114px between these sections, -66% against the median 338px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#hero / section#projects"
+   ],
+   "reason": "the kit's collage hero (layout-v4) ends on its window's cut edge with its own bottom space; the gap below it is the hero layout's, not a section rhythm the page sets"
+  },
+  {
+   "check": "cut-text",
+   "where": "div.d-main > div.d-rows > div.d-row:nth-of-type(2) > span.d-thumb.d-thumb--i \"I\"",
+   "msg": "cut 4px at the bottom by the overflow of section#hero > div.wrap > div.hero-text.grid > div.hero__art.hero-artifact (and 2 more like it: \"pid 3307\", \"I/O\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.d-main > div.d-rows > div.d-row:nth-of-type(2) > span.d-thumb.d-thumb--i \"I\""
+   ],
+   "reason": "the collage hero cuts the CogniOS window at the frame's bottom by design (layout-v4 hero collage); the cut rows are part of the window, not page copy"
+  },
+  {
+   "check": "no-visual",
+   "where": "section#builds \"Six smaller builds. Three of them made i\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#builds \"Six smaller builds. Three of them made i\""
+   ],
+   "reason": "every build card carries a lit panel with the real marks of its tools; on a phone the panels are slimmed to strips so six cards fit two screens, and the same panels show at full size from 640px up"
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-12T15:51:59.473Z",
+ "openTold": true
+}

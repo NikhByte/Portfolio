@@ -3,20 +3,20 @@
 Personal portfolio and interactive project case-studies.
 
 ## Tech Stack
-- Vanilla HTML5
-- Pure CSS (CSS Variables, Flexbox, CSS Grid, Media Queries)
-- Vanilla JavaScript (IntersectionObserver, Canvas API, Fetch API, LocalStorage)
+- Vanilla HTML5, CSS and JavaScript, no build step
+- A small design system under `assets/` (tokens, grid, buttons, nav, motion layer and real tool icons)
 
-## Architecture
-- **Zero Dependencies**: No React, no Tailwind, no build step. 
-- **Performance**: IntersectionObserver for scroll reveals, `requestAnimationFrame` for the canvas particle field.
-- **Accessibility**: Full ARIA labels, focus-visible states, keyboard navigation for modals.
+## Design
+- Palette: graphite ground with a safety-orange accent; type: Host Grotesk with JetBrains Mono
+- One section per screen, content on shared 12-column edges, sharp corners
+- The hero shows a CogniOS window over a quiet particle field that rests after 4 seconds
+  (it wakes under the pointer and stays off under `prefers-reduced-motion`)
 
 ## Features
-- Interactive Canvas Particle Field (with `prefers-reduced-motion` fallback)
-- Shared anonymous likes backed by a public counter API, with one like per browser
-- Full-screen Project Detail Overlays
-- Custom Terminal-style Hero
+- Full-screen case-study dialogs for every project, with focus trapping and Escape to close
+- Full-screen phone menu with focus trapping
+- Writing accordion
+- Contact form that posts to Formspree, with per-field errors and a status line
 
 ## Local Development
 ```bash
@@ -26,9 +26,9 @@ Open `http://localhost:8080` in your browser.
 
 ## Browser regression checks
 
-The browser suite checks responsive overflow, dialog keyboard behavior, project filters,
-shared likes, reduced motion, and contact-form validation/error/success states. Like and contact
-requests are intercepted; the suite does not send real network mutations.
+The browser suites (`tests/browser_check.py`, `tests/design_check.py`) check responsive overflow,
+section order, dialog and menu keyboard behaviour, reduced motion, and contact-form
+validation/error/success states. Contact requests are intercepted; the suites send nothing real.
 
 ```bash
 python3 -m venv /tmp/portfolio-test-env

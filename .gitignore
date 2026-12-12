@@ -1,2 +1,5 @@
-.DS_Store
-*.log
+shots/
+.taste-skill/chrome-*/
+.taste-skill/consistency/
+.taste-skill/**/*.jpg
+.taste-skill/gate/
