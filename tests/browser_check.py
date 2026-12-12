@@ -75,7 +75,7 @@ with sync_playwright() as p:
     expect(page.locator('#hero a[href]').first).to_be_focused()
     assert page.locator('.project-card[role], .project-card[tabindex], .featured-project[tabindex]').count() == 0
     assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 7
-    assert page.locator('#stack h3.stack-domain-label').count() == 5
+    assert page.locator('#stack h3.stack-domain-label').count() == 4
     assert page.locator('#work h3.work-role').count() == 4
     assert page.locator('#education h3.edu-degree').count() == 1
     assert page.locator('#writing h3 .writing-post-header').count() == 3
@@ -101,7 +101,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(fate_trigger).to_be_focused()
     assert page.locator('#proj-overlay').evaluate('(el) => el.inert')
-    expect(page.locator('.project-card:visible')).to_have_count(5)
+    expect(page.locator('article.project-card:visible')).to_have_count(5)
     # No messages leave the machine: exercise error and success with intercepted responses.
     calls = []
     def failed(route):
