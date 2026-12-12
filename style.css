@@ -364,3 +364,37 @@ main .mo-pc__text .mo-pc__step p { max-width: 56ch; }
   .story-cells i, .story-cells u { height: 20px; }
   .story-class { grid-template-columns: 64px minmax(0, 1fr) 36px; }
 }
+
+/* BeamShare: the second main project, text left and the three paths a file can take on the right */
+.beam-project { align-items: start; align-content: start; }
+.beam-copy { display: grid; align-content: start; gap: var(--s-4); }
+.beam-copy .project-links { margin-top: var(--s-3); }
+.project-desc { margin: 0; max-width: 60ch; }
+.spec-rows { margin: var(--s-2) 0 0; display: grid; }
+.spec-rows > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.spec-rows dt { color: var(--muted); font-size: var(--t-small); }
+.spec-rows dd { margin: 0; font: 400 14px/1.5 var(--font-mono); }
+.beam-visual { margin: 0; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 40px); border-radius: var(--r-lg); background: color-mix(in oklab, var(--p-accent) 7%, var(--p-surface)); border: 1px solid var(--line); min-height: 420px; }
+.beam-term { margin: 0; font-size: 13px; line-height: 1.7; color: #eceef0; }
+.beam-term .c { color: #8d939a; }
+.beam-lanes { display: grid; gap: var(--s-4); }
+.beam-lane { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--s-3); font-size: 14px; color: #aeb3b8; }
+.beam-line { position: relative; display: block; height: 2px; background: rgb(255 255 255 / .16); overflow: hidden; border-radius: 1px; }
+.beam-line b { position: absolute; top: 0; left: 0; width: 28%; height: 2px; background: var(--p-accent); transform: translateX(-100%); }
+.beam-recv { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); padding-top: var(--s-3); border-top: 1px solid rgb(255 255 255 / .1); font-size: 14px; color: #aeb3b8; }
+.beam-bar { height: 8px; border-radius: 4px; background: rgb(255 255 255 / .12); overflow: hidden; }
+.beam-bar i { display: block; height: 100%; width: 100%; border-radius: 4px; background: var(--p-accent); transform-origin: left; }
+.beam-recv em { font-style: normal; font-size: 13px; color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .beam-line b { animation: beam-run 3s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .beam-lane:nth-child(2) .beam-line b { animation-delay: .5s; } .beam-lane:nth-child(3) .beam-line b { animation-delay: 1s; }
+  .beam-bar i { animation: beam-fill 3s cubic-bezier(.4, 0, .2, 1) infinite; }
+}
+@keyframes beam-run { 0% { transform: translateX(-100%); } 80%, 100% { transform: translateX(360%); } }
+@keyframes beam-fill { 0% { transform: scaleX(.04); } 80%, 100% { transform: scaleX(1); } }
+@media (max-width: 1023px) { .beam-copy, .beam-visual { grid-column: 1 / -1; } .beam-visual { min-height: 0; } }
+@media (max-width: 639px) {
+  .spec-rows > div { grid-template-columns: 112px minmax(0, 1fr); }
+  .beam-lane, .beam-recv { grid-template-columns: 92px minmax(0, 1fr) auto; }
+  .beam-lane { grid-template-columns: 92px minmax(0, 1fr); }
+}

@@ -26,7 +26,7 @@ with sync_playwright() as playwright:
 
     assert page.locator("main > section").evaluate_all(
         "sections => sections.map(section => section.id)"
-    )[:3] == ["hero", "projects", "about"]
+    )[:3] == ["hero", "projects", "beamshare"]
     expect(page.locator(".hero-artifact")).to_be_visible()
     expect(page.locator(".artifact-result strong")).to_have_text("COMPUTE_BOUND")
     expect(page.locator(".artifact-note")).to_contain_text("Illustrative sample")

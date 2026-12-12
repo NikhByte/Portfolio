@@ -418,6 +418,35 @@
       ],
     },
 
+    'beamshare': {
+      name: 'BeamShare',
+      sub: 'File transfer from the terminal to any browser · Personal project · In progress',
+      overview: 'BeamShare moves a file from a laptop to any browser that has nothing installed. The sender runs a Go CLI, beam, which embeds a web receiver called Gaze and prints a link and a QR code. The file travels over a direct WebRTC channel when the network allows it, over the local network when both devices share one, and through an encrypted relay when neither works. Large files are written to disk by the browser instead of being held in memory.',
+      timeline: [
+        { date: 'Jul 2026', event: 'I started the project: a Go CLI that embeds a web receiver, serves the download and shows a QR code in the terminal.', milestone: true },
+        { date: 'Jul 2026', event: 'I added resumable transfers, browser storage through OPFS for large files, a browser sender and a local-network fallback.' },
+        { date: 'Sep 2026', event: 'I added the relay server with live piping, plus Docker and Vercel deployment.', milestone: true },
+        { date: 'Oct 2026', event: 'I hardened it: filename sanitising, frame size limits, key validation, and a QR code drawn in the browser with no third-party calls.' },
+        { date: 'Nov 2026', event: 'I added a random session token on every API call, with strict CORS and private-network headers.' },
+        { date: 'Dec 2026', event: 'I restored Firefox WebRTC, rate-limited relay registrations, and narrowed the supported scope to sending a file from the CLI to a browser.', milestone: true },
+      ],
+      stack: [
+        { label: 'CORE', tags: ['Go', 'WebRTC (pion)', 'mDNS', 'AES-256-GCM'] },
+        { label: 'WEB', tags: ['JavaScript', 'Service Worker', 'OPFS'] },
+        { label: 'TEST', tags: ['go test -race', 'Playwright', 'GitHub Actions'] },
+        { label: 'DEPLOY', tags: ['Docker', 'Vercel', 'Render'] },
+      ],
+      hurdles: [
+        { title: 'Moving big files without filling memory', desc: 'The receiver streams a download into the browser’s Origin Private File System or through a Service Worker instead of buffering it. Measured on loopback, the CLI used 20.9 MB idle and 20.6 MB after 50 concurrent 1 MB downloads.' },
+        { title: 'Getting through locked-down networks', desc: 'Campus and office Wi-Fi often block direct connections, so there are three paths: WebRTC, the local network and the relay. Right now almost every network is reported as NAT, so the CLI picks the relay even when a direct path would work.' },
+        { title: 'Keeping the key away from servers', desc: 'The share key travels in the URL fragment, which browsers do not send to a server. Every API call also needs a random 256-bit session token. The local HTTP path is still plain text on the LAN.' },
+        { title: 'Proving it on real networks', desc: 'Every test so far runs on loopback: Go race tests, 86 web unit tests and 12 Playwright tests in Chromium. A transfer between two real devices on two real networks is the release gate, and it is still to do.' },
+      ],
+      links: [
+        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/BeamShare' },
+      ],
+    },
+
     'fate': {
       name: 'FATE',
       sub: 'Full Attention Telemetry Engine · Insomniac Hackathon · Runner-Up · 24 hrs',
