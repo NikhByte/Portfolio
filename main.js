@@ -128,24 +128,36 @@
 
 
   // ── 4. HERO PARTICLE FIELD ──────────────────────────────────────
-  // The page's one effect: a field of points behind the hero. It sizes itself to the viewport, drifts
-  // for 4 seconds after load, then rests; moving the pointer over the hero wakes it for another 4 seconds.
-  // It never runs while the hero is off screen, the tab is hidden or motion is reduced.
+  // The page's one effect: a field of points in three depths behind the hero, over a fine dot grid.
+  // It drifts for 4 seconds after load, then rests; moving the pointer over the hero wakes it for another
+  // 4 seconds. Near the pointer the grid lights up, nearby points lean toward it and link to it, and the
+  // depths shift slightly against each other. It never runs while the hero is off screen, the tab is
+  // hidden or motion is reduced.
   (function() {
     var canvas = document.getElementById('particle-canvas');
     if (!canvas) return;
     var hero = document.getElementById('hero');
     var ctx = canvas.getContext('2d');
     var W, H, nodes, animationFrame, resizeFrame;
-    var mouse = { x: -9999, y: -9999 };
+    var mouse = { x: -9999, y: -9999, on: false };
+    var tilt = { x: 0, y: 0, tx: 0, ty: 0 };   // eased pointer offset for the depth shift
     var heroVisible = true;
     var RUN_MS = 4000;
     var awakeUntil = performance.now() + RUN_MS;
-    var CONNECT_DIST = 150;
-    var REPEL_DIST = 90;
-    var REPEL_FORCE = 0.35;
-    var MAX_SPEED = 0.32;
-    var COLOR = '255,74,31';
+    var CONNECT_DIST = 140;
+    var REACH = 190;        // how far the pointer reaches points
+    var LIGHT = 170;        // radius of the lit grid around the pointer
+    var MAX_SPEED = 0.34;
+    var DEPTH_SHIFT = 18;   // px the nearest depth moves at the hero's edge
+
+    function accentRGB() {
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--p-accent').trim();
+      var m = /^#?([0-9a-f]{6})$/i.exec(v);
+      if (!m) return '218,250,156';
+      var n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+    }
+    var COLOR = accentRGB();
 
     function resize() {
       var oldW = W, oldH = H;
@@ -164,72 +176,116 @@
     }
 
     function createNode() {
+      var z = 0.35 + Math.random() * 0.65;            // depth: 1 is nearest
       var angle = Math.random() * Math.PI * 2;
-      var speed = (Math.random() * 0.5 + 0.5) * MAX_SPEED * 0.7;
-      return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
+      var speed = (Math.random() * 0.5 + 0.5) * MAX_SPEED * 0.7 * z;
+      return { x: Math.random() * W, y: Math.random() * H, z: z, r: 0.8 + z * 1.9,
+               vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, glow: 0 };
     }
 
     function initNodes() {
-      var count = window.innerWidth < 768 ? 40 : 96;
+      var count = window.innerWidth < 768 ? 56 : 128;
       nodes = [];
       for (var i = 0; i < count; i++) nodes.push(createNode());
     }
 
+    function px(n) { return n.x + tilt.x * n.z; }
+    function py(n) { return n.y + tilt.y * n.z; }
+
     function drawGrid() {
       var step = W < 768 ? 22 : 26;
-      ctx.fillStyle = 'rgba(' + COLOR + ',0.16)';
       for (var gy = step / 2; gy < H; gy += step) {
-        for (var gx = step / 2; gx < W; gx += step) ctx.fillRect(gx - 1, gy - 1, 2, 2);
+        for (var gx = step / 2; gx < W; gx += step) {
+          var a = 0.11, s = 2;
+          if (mouse.on) {
+            var dx = gx - mouse.x, dy = gy - mouse.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < LIGHT * LIGHT) {
+              var t = 1 - Math.sqrt(d2) / LIGHT;
+              t = t * t * (3 - 2 * t);
+              a += t * 0.6;
+              s += t * 1.2;
+            }
+          }
+          ctx.fillStyle = 'rgba(' + COLOR + ',' + a.toFixed(3) + ')';
+          ctx.fillRect(gx - s / 2, gy - s / 2, s, s);
+        }
       }
     }
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
       drawGrid();
+      ctx.lineWidth = 0.7;
       for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i], ax = px(a), ay = py(a);
         for (var j = i + 1; j < nodes.length; j++) {
-          var a = nodes[i], b = nodes[j];
-          var dx = a.x - b.x, dy = a.y - b.y;
+          var b = nodes[j];
+          if (Math.abs(a.z - b.z) > 0.35) continue;   // only points of a similar depth link up
+          var dx = ax - px(b), dy = ay - py(b);
+          if (Math.abs(dx) > CONNECT_DIST || Math.abs(dy) > CONNECT_DIST) continue;
           var d = Math.sqrt(dx * dx + dy * dy);
           if (d < CONNECT_DIST) {
+            var al = (1 - d / CONNECT_DIST) * 0.34 * Math.min(a.z, b.z) + 0.25 * Math.max(a.glow, b.glow) * (1 - d / CONNECT_DIST);
+            ctx.strokeStyle = 'rgba(' + COLOR + ',' + al.toFixed(3) + ')';
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = 'rgba(' + COLOR + ',' + ((1 - d / CONNECT_DIST) * 0.28) + ')';
-            ctx.lineWidth = 0.6;
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(px(b), py(b));
             ctx.stroke();
           }
         }
       }
+      if (mouse.on) {
+        for (var m = 0; m < nodes.length; m++) {
+          var n = nodes[m];
+          if (n.glow < 0.05) continue;
+          ctx.strokeStyle = 'rgba(' + COLOR + ',' + (n.glow * 0.55).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.moveTo(px(n), py(n));
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
       for (var k = 0; k < nodes.length; k++) {
+        var p = nodes[k];
         ctx.beginPath();
-        ctx.arc(nodes[k].x, nodes[k].y, 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + COLOR + ',0.6)';
+        ctx.arc(px(p), py(p), p.r * (1 + p.glow * 0.6), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + COLOR + ',' + Math.min(1, 0.3 + p.z * 0.55 + p.glow * 0.4).toFixed(3) + ')';
         ctx.fill();
       }
     }
 
     function step() {
+      tilt.x += (tilt.tx - tilt.x) * 0.06;
+      tilt.y += (tilt.ty - tilt.y) * 0.06;
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        var dx = n.x - mouse.x, dy = n.y - mouse.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < REPEL_DIST && dist > 0) {
-          var force = ((REPEL_DIST - dist) / REPEL_DIST) * REPEL_FORCE;
-          n.vx += (dx / dist) * force;
-          n.vy += (dy / dist) * force;
+        var target = 0;
+        if (mouse.on) {
+          var dx = mouse.x - px(n), dy = mouse.y - py(n);
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < REACH && dist > 0) {
+            var t = 1 - dist / REACH;
+            target = t;
+            // lean in and circle the pointer; push back gently when very close so points never clump
+            var pull = dist > 46 ? 0.012 * t * n.z : -0.05 * n.z;
+            n.vx += (dx / dist) * pull - (dy / dist) * 0.008 * t;
+            n.vy += (dy / dist) * pull + (dx / dist) * 0.008 * t;
+          }
         }
+        n.glow += (target - n.glow) * 0.12;
         n.vx *= 0.985;
         n.vy *= 0.985;
+        var max = MAX_SPEED * (0.6 + n.z * 0.8);
         var spd = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-        if (spd > MAX_SPEED) { n.vx = (n.vx / spd) * MAX_SPEED; n.vy = (n.vy / spd) * MAX_SPEED; }
-        if (spd < MAX_SPEED * 0.2) { n.vx *= 1.05; n.vy *= 1.05; }
+        if (spd > max) { n.vx = (n.vx / spd) * max; n.vy = (n.vy / spd) * max; }
+        if (spd < max * 0.15) { n.vx *= 1.05; n.vy *= 1.05; }
         n.x += n.vx;
         n.y += n.vy;
-        if (n.x < 0) n.x += W;
-        if (n.x > W) n.x -= W;
-        if (n.y < 0) n.y += H;
-        if (n.y > H) n.y -= H;
+        if (n.x < -20) n.x += W + 40;
+        if (n.x > W + 20) n.x -= W + 40;
+        if (n.y < -20) n.y += H + 40;
+        if (n.y > H + 20) n.y -= H + 40;
       }
     }
 
@@ -249,14 +305,22 @@
     }
 
     if (hero) hero.addEventListener('pointermove', function(e) {
+      if (e.pointerType === 'touch') return;
       var rect = canvas.getBoundingClientRect();
       mouse.x = (e.clientX - rect.left) * (W / (rect.width || W));
       mouse.y = (e.clientY - rect.top) * (H / (rect.height || H));
+      mouse.on = true;
+      tilt.tx = -((mouse.x / W) - 0.5) * 2 * DEPTH_SHIFT;
+      tilt.ty = -((mouse.y / H) - 0.5) * 2 * DEPTH_SHIFT;
       var wasRunning = animationFrame != null;
       awakeUntil = performance.now() + RUN_MS;
       if (!wasRunning) updateAnimation();
     }, { passive: true });
-    if (hero) hero.addEventListener('pointerleave', function() { mouse.x = -9999; mouse.y = -9999; });
+    if (hero) hero.addEventListener('pointerleave', function() {
+      mouse.on = false; mouse.x = -9999; mouse.y = -9999; tilt.tx = 0; tilt.ty = 0;
+      awakeUntil = performance.now() + 1200;   // let the glow and shift settle, then rest
+      updateAnimation();
+    });
 
     if (hero && 'IntersectionObserver' in window) {
       new IntersectionObserver(function(entries) {

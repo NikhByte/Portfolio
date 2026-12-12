@@ -55,7 +55,7 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 
 /* ------------------------------------------------------------ hero */
 .hero { position: relative; overflow: clip; }
-#hero > canvas.hero-field { position: absolute; inset: var(--nav) auto auto 0; width: 100%; height: calc(100% - var(--nav)); z-index: 0; pointer-events: none; opacity: .9; }
+#hero > canvas.hero-field { position: absolute; inset: var(--nav) auto auto 0; width: 100%; height: calc(100% - var(--nav)); z-index: 0; pointer-events: none; }
 .hero > .wrap { position: relative; z-index: 1; }
 .hero__proof { margin: var(--s-5) 0 0; font-size: var(--t-small); color: var(--muted); }
 .hero .btn-row { margin-top: var(--s-6); }
@@ -329,3 +329,5 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 
 /* below the desktop a .fill block keeps its own height, so the section grows with it instead of overlapping the next */
 @media (max-width: 1023px) { main > section.section > .wrap > .fill { flex: none; } }
+/* About carries the ruled ground, so at every width it fills its own screen instead of letting Builds show */
+#about.bg-ruled { min-height: 100svh; }
