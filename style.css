@@ -118,7 +118,7 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 .repo-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; }
 .repo-card .repo-card__link { margin-top: var(--s-3); align-self: flex-start; }
 .repo-card .build-panel { margin-top: auto; }
-@media (min-width: 1024px) { #project-grid .repo-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); align-items: center; } #project-grid .repo-card > :not(.panel) { grid-column: 1; } #project-grid .repo-card > .panel { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; } }
+@media (min-width: 1024px) { #project-grid .repo-card, #project-grid .project-card[data-pid="diffkitsune"] { grid-column: span 6; } }
 /* desktop: the build panels are slim strips so all six cards sit on one screen */
 @media (min-width: 1024px) {
   #builds .project-card { --c-pad: 24px; }
