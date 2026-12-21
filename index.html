@@ -8,7 +8,7 @@
   <meta name="keywords" content="Nikhil, IIT Jodhpur, CSE, developer tools, systems, CogniOS, BeamShare, Findling, DiffKitsune, hackathon, portfolio" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nikhil: developer tools and systems projects" />
-  <meta property="og:description" content="Developer tools that each answer one question well: CogniOS, BeamShare, Findling, DiffKitsune and more, by a CSE student at IIT Jodhpur." />
+  <meta property="og:description" content="Developer tools that each answer one question well: CogniOS, BeamShare, Findling, DiffKitsune and five smaller builds, by a CSE student at IIT Jodhpur." />
   <meta property="og:image" content="share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -273,6 +273,69 @@
       </div>
     </section>
 
+    <!-- FINDLING: its own screen, text left, the real search window on the right -->
+    <section id="findling" class="section" aria-labelledby="findling-h">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <h2 id="findling-h">Findling searches your documents and screenshots without sending them anywhere</h2>
+        </div>
+        <div class="grid beam-project fill" data-pid="findling">
+          <div class="beam-copy span-6">
+            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>Personal project · Linux desktop app</p>
+            <h3 class="project-heading">One search box for everything you have read or captured</h3>
+            <p class="project-desc">Add folders and Findling reads your documents, PDFs and the text inside screenshots on your own computer. Type a few letters and the match is highlighted, and boxed on the image.</p>
+            <dl class="spec-rows">
+              <div><dt>Reads</dt><dd>Markdown, PDF, Word, Excel, PowerPoint, EPUB and images</dd></div>
+              <div><dt>Search</dt><dd>Partial words, plus filters such as type:pdf and date:week</dd></div>
+              <div><dt>Index</dt><dd>SQLite FTS5 with a trigram tokenizer</dd></div>
+              <div><dt>Privacy</dt><dd>No network code; text recognition runs locally</dd></div>
+            </dl>
+            <div class="project-links">
+              <a href="https://github.com/NikhByte/Findling" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="Findling on GitHub">GitHub</a>
+            </div>
+          </div>
+          <figure class="beam-visual find-visual span-6 start-7">
+            <img src="assets/findling-search.png" width="1100" height="700" loading="lazy" alt="Findling searching for the word timeout: the match is found inside a screenshot and a text note, and boxed on the image">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFKITSUNE: its own screen, the real diff output left, text right -->
+    <section id="diffkitsune" class="section" aria-labelledby="diffkitsune-h">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <h2 id="diffkitsune-h">DiffKitsune names the first step where your data changed</h2>
+        </div>
+        <div class="grid beam-project fill" data-pid="diffkitsune">
+          <div class="beam-copy dk-copy span-6 start-7">
+            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>Personal project · Python tool</p>
+            <h3 class="project-heading">A snapshot debugger for data that passes through many files</h3>
+            <p class="project-desc">Capture a payload at each named step of your program. DiffKitsune stores the snapshots in order and tells you the first step, field and source file where the data changed.</p>
+            <dl class="spec-rows">
+              <div><dt>Capture</dt><dd>One <code>capture(step, payload)</code> call; it never raises into your program</dd></div>
+              <div><dt>Output</dt><dd>Terminal diff, a static HTML page, and two read-only MCP tools for AI agents</dd></div>
+              <div><dt>Redaction</dt><dd>Tokens, passwords and key shapes stored as [REDACTED]</dd></div>
+              <div><dt>Needs</dt><dd>Python 3.12 or newer, on Linux</dd></div>
+            </dl>
+            <div class="project-links">
+              <a href="https://github.com/NikhByte/DiffKitsune" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="DiffKitsune on GitHub">GitHub</a>
+            </div>
+          </div>
+          <figure class="beam-visual dk-fig span-6" role="img" aria-label="diffkitsune diff output for a checkout session: the first mutation is at step 1 to 2, billing_failed, in billing.py, where the user role changed from admin to null">
+            <div class="d-win d-win--dark story-win" aria-hidden="true">
+              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>diffkitsune diff</span></div>
+              <div class="story-body">
+                <p class="beam-term mono"><span class="c">$</span> diffkitsune diff sess_9aafd54a<br><span class="c">3 events · 1 step changed · 3 changes · no gaps</span></p>
+                <p class="beam-term mono"><span class="dk-hot">▶ First mutation</span> seq 1 → 2 billing_failed<br><span class="c">examples/checkout/billing.py</span></p>
+                <p class="beam-term mono"><span class="dk-chg">~</span> /user/role <span class="c">"admin" → null</span><br><span class="dk-del">−</span> /user/plan <span class="c">"pro"</span><br><span class="dk-add">+</span> /user/discount <span class="c">0</span></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT: the dealt statement moment (word-highlight) -->
     <section id="about" class="section statement" data-moment="word-highlight" aria-labelledby="about-h">
       <div class="wrap">
@@ -289,11 +352,11 @@
       </div>
     </section>
 
-    <!-- BUILDS: two screens, up to four cards a screen, each with its tools on the lit ground -->
-    <section id="builds" class="section" style="--h: 2" aria-labelledby="builds-h">
+    <!-- BUILDS: two screens, three cards a screen, each with its tools on the lit ground -->
+    <section id="builds" class="section" aria-labelledby="builds-h">
       <div class="wrap">
         <div class="section-head">
-            <h2 id="builds-h">Seven smaller builds, three made in 24 hours</h2>
+            <h2 id="builds-h">Five smaller builds, three made in 24 hours</h2>
         </div>
           <div class="grid project-grid" id="project-grid">
             <article class="card project-card" data-pid="aerowse">
@@ -361,34 +424,10 @@
                 <p class="card-proof"><strong>One SQLite write at a time</strong></p>
               </div>
             </article>
-            <article class="card project-card" data-pid="findling">
-              <p class="card-context">Personal project · Linux desktop app</p>
-              <h3 class="card-title">Findling</h3>
-              <p class="card-desc">One search box for your documents, PDFs and screenshots. It reads the text inside images and runs entirely on your computer.</p>
-              <div class="project-links">
-                <a href="https://github.com/NikhByte/Findling" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="Findling on GitHub">GitHub</a>
-              </div>
-              <div class="panel build-panel" role="img" aria-label="Built with Rust and SQLite for Linux. Nothing leaves your computer.">
-                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/sqlite.svg" alt="" width="24" height="24"></span></div>
-                <p class="card-proof"><strong>Nothing leaves your computer</strong></p>
-              </div>
-            </article>
-            <article class="card project-card" data-pid="diffkitsune">
-              <p class="card-context">Personal project · Python tool</p>
-              <h3 class="card-title">DiffKitsune</h3>
-              <p class="card-desc">A local snapshot debugger. It names the first step, field and source file where your data changed, and an AI coding agent can read the same evidence through MCP.</p>
-              <div class="project-links">
-                <a href="https://github.com/NikhByte/DiffKitsune" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="DiffKitsune on GitHub">GitHub</a>
-              </div>
-              <div class="panel build-panel" role="img" aria-label="Built with Python on Linux. Finds the first step where data changed.">
-                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/linux-tux.svg" alt="" width="24" height="24"></span></div>
-                <p class="card-proof"><strong>Finds the first step that changed</strong></p>
-              </div>
-            </article>
             <a class="card project-card repo-card" href="https://github.com/NikhByte?tab=repositories" target="_blank" rel="noopener noreferrer">
               <p class="card-context">GitHub · NikhByte</p>
               <h3 class="card-title">Every repository</h3>
-              <p class="card-desc">The code for these seven builds, CogniOS, BeamShare and more.</p>
+              <p class="card-desc">The code for these five builds and the larger projects above.</p>
               <span class="link repo-card__link">Browse all repositories</span>
               <div class="panel build-panel" aria-hidden="true">
                 <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/github-icon.svg" alt="" width="24" height="24"></span></div>

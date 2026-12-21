@@ -118,7 +118,6 @@ p code, .hero__lead code { padding: 1px 6px; border-radius: var(--r-sm); backgro
 .repo-card { color: inherit; text-decoration: none; display: flex; flex-direction: column; }
 .repo-card .repo-card__link { margin-top: var(--s-3); align-self: flex-start; }
 .repo-card .build-panel { margin-top: auto; }
-@media (min-width: 1024px) { #project-grid .repo-card, #project-grid .project-card[data-pid="diffkitsune"] { grid-column: span 6; } }
 /* desktop: the build panels are slim strips so all six cards sit on one screen */
 @media (min-width: 1024px) {
   #builds .project-card { --c-pad: 24px; }
@@ -500,3 +499,9 @@ footer.closing .closing__cta.close--type { --action: var(--p-action); --action-i
 footer.closing .closing__cta.close--type > .btn { background: var(--p-action); color: var(--p-action-ink); }
 @media (max-width: 1023px) { #builds { --h: 2; } }
 @media (max-width: 639px) { .tool-board-open { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }
+
+/* Findling and DiffKitsune screens */
+.find-visual { padding: clamp(12px, 2vw, 24px); }
+.find-visual img { display: block; width: 100%; height: auto; border-radius: var(--r-md, 10px); }
+.dk-hot { color: #ffb48f; } .dk-chg { color: #e8c675; } .dk-del { color: #ff8f8f; } .dk-add { color: #8fdca8; }
+@media (min-width: 1024px) { .dk-fig, .dk-copy { grid-row: 1; } .dk-fig { grid-column: 1 / span 6; } }
