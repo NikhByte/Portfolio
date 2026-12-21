@@ -105,7 +105,7 @@
   </div>
 
   <main id="top" tabindex="-1">
-    <!-- HERO: collage. The CogniOS process view on the lit ground, the inspect result in the small card -->
+    <!-- HERO: collage. Six projects as six questions on the lit ground, a DiffKitsune result in the small card -->
     <section id="hero" class="hero hero--collage" data-enter aria-labelledby="hero-h">
       <canvas id="particle-canvas" class="layer hero-field" aria-hidden="true"></canvas>
       <div class="wrap"><div class="hero-text grid hero__grid">
@@ -119,33 +119,33 @@
           </div>
           <p class="hero__proof"><strong>Open to internships</strong> in systems, developer tools and ML infrastructure.</p>
         </div>
-        <div class="hero__art hero-artifact span-6 start-7" role="img" aria-label="CogniOS process view with sample data: six processes labelled by workload type, and the inspect result for process 4812, compute-bound at 0.88 confidence in 1.4 ms">
+        <div class="hero__art hero-artifact span-6 start-7" role="img" aria-label="Six of my projects, each answering one question, with sample data: CogniOS labels a process as compute-bound, DiffKitsune names the step where data changed, Findling finds a word inside a scanned invoice, BeamShare sends a file directly, SPARK reaches a home server through a tunnel, and DebateOS scores a debate. A DiffKitsune result is shown in the small card.">
           <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>CogniOS · process monitor</span><span class="artifact-note">Illustrative sample</span></div>
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Six tools · six questions</span><span class="artifact-note">Illustrative sample</span></div>
             <div class="d-win__body">
               <div class="d-side">
-                <span class="is-on"><i></i>Processes</span><span><i></i>Anomalies</span><span><i></i>Crash log</span><span><i></i>Models</span><span><i></i>Simulator</span>
-                <span class="d-side__label">Model</span><span><i></i>XGBoost, 18 features</span>
+                <span class="is-on"><i></i>All projects</span><span><i></i>CogniOS</span><span><i></i>DiffKitsune</span><span><i></i>Findling</span><span><i></i>BeamShare</span>
+                <span class="d-side__label">Built with</span><span><i></i>Python, Rust, Go</span>
               </div>
               <div class="d-main">
-                <div class="d-main__head"><h4>Processes</h4><span class="d-btn">Inspect</span></div>
-                <div class="d-tabs"><span class="is-on">All 6</span><span>Compute 2</span><span>I/O 2</span><span>Memory 1</span></div>
+                <div class="d-main__head"><h4>Questions</h4><span class="d-btn">Ask</span></div>
+                <div class="d-tabs"><span class="is-on">All 6</span><span>Systems 3</span><span>Dev 1</span><span>Search 1</span><span>AI 1</span></div>
                 <div class="d-rows">
-                  <div class="d-row"><span class="d-thumb d-thumb--c">C</span><div><b>python3 train.py</b><small>pid 4812</small></div><span class="num">87.4%</span><span class="d-chip d-chip--hot">Compute</span></div>
-                  <div class="d-row"><span class="d-thumb d-thumb--i">I</span><div><b>rsync backup</b><small>pid 3307</small></div><span class="num">6.2%</span><span class="d-chip d-chip--io">I/O</span></div>
-                  <div class="d-row"><span class="d-thumb d-thumb--m">M</span><div><b>ollama serve</b><small>pid 2291</small></div><span class="num">31.0%</span><span class="d-chip d-chip--mem">Memory</span></div>
-                  <div class="d-row"><span class="d-thumb d-thumb--c">C</span><div><b>ffmpeg encode</b><small>pid 5120</small></div><span class="num">74.9%</span><span class="d-chip d-chip--hot">Compute</span></div>
-                  <div class="d-row"><span class="d-thumb d-thumb--i">I</span><div><b>postgres writer</b><small>pid 1184</small></div><span class="num">4.8%</span><span class="d-chip d-chip--io">I/O</span></div>
-                  <div class="d-row"><span class="d-thumb">–</span><div><b>node server.js</b><small>pid 990</small></div><span class="num">0.3%</span><span class="d-chip d-chip--idle">Idle</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--c">C</span><div><b>What is this process?</b><small>CogniOS</small></div><span class="num">1.4 ms</span><span class="d-chip d-chip--hot">Compute</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--m">D</span><div><b>What changed first?</b><small>DiffKitsune</small></div><span class="num">step 3</span><span class="d-chip d-chip--mem">Found</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--i">F</span><div><b>Which file says that?</b><small>Findling</small></div><span class="num">4 hits</span><span class="d-chip d-chip--io">Local</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--i">B</span><div><b>How do I send it?</b><small>BeamShare</small></div><span class="num">direct</span><span class="d-chip d-chip--io">Sent</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--c">S</span><div><b>How do I reach home?</b><small>SPARK</small></div><span class="num">0 ports</span><span class="d-chip d-chip--idle">Tunnel</span></div>
+                  <div class="d-row"><span class="d-thumb d-thumb--m">D</span><div><b>Who wins the motion?</b><small>DebateOS</small></div><span class="num">3 agents</span><span class="d-chip d-chip--mem">Scored</span></div>
                 </div>
               </div>
             </div>
           </div>
           <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-            <div class="d-card__row"><h5 class="mono">cognios inspect --pid 4812</h5><span class="d-chip d-chip--hot" data-step data-step-at="4">1.4 ms</span></div>
-            <div class="d-note__line" data-step><span>CPU</span><b>87.4%</b></div>
-            <div class="d-note__line" data-step><span>I/O wait</span><b>3.1%</b></div>
-            <div class="d-note__line artifact-result" data-step><span>Class</span><strong>COMPUTE_BOUND</strong><em>0.88</em></div>
+            <div class="d-card__row"><h5 class="mono">diffkitsune diff checkout</h5><span class="d-chip d-chip--hot" data-step data-step-at="4">first change</span></div>
+            <div class="d-note__line" data-step><span>Step</span><b>auth_checked</b></div>
+            <div class="d-note__line" data-step><span>Field</span><b>order.total</b></div>
+            <div class="d-note__line artifact-result" data-step><span>File</span><strong>checkout/auth.py</strong><em>line 42</em></div>
           </div>
         </div>
       </div></div>
