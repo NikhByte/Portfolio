@@ -567,31 +567,6 @@
       ],
     },
 
-    'credo': {
-      name: 'Credo',
-      sub: 'Task manager · Bootup Hackathon · Top 5 Finalist',
-      overview: 'Credo is a task manager our team built at the Bootup Hackathon, where we reached the top five. It has a Node.js backend, SQLite storage, category filters, and keyboard navigation. We used generated interface fragments early on, then rewrote the layout and styles into one consistent system.',
-      timeline: [
-        { date: 'Day 1, morning', event: 'We formed Team Elite Coders and agreed to focus on fast task entry, categories, and reliable storage.', milestone: true },
-        { date: 'Day 1, afternoon', event: 'We started the Node.js backend and designed the SQLite tables.' },
-        { date: 'Day 1, evening', event: 'We pulled the early generated UI fragments into one layout and one set of CSS tokens.' },
-        { date: 'Day 2, morning', event: 'We added keyboard navigation, category filters, and a queue for SQLite writes.', milestone: true },
-        { date: 'Day 2, afternoon', event: 'We fixed the demo, presented it, and finished in the top five.', milestone: true },
-      ],
-      stack: [
-        { label: 'FRONT', tags: ['HTML5', 'CSS3', 'JavaScript'] },
-        { label: 'BACK', tags: ['Node.js', 'Express', 'SQLite'] },
-        { label: 'PROCESS', tags: ['Generated prototype', 'CSS cleanup'] },
-      ],
-      hurdles: [
-        { title: 'The early UI did not fit together', desc: 'Generated components came with different spacing and styling. We kept the useful pieces and moved everything onto the same CSS variables.' },
-        { title: 'SQLite locked under quick repeated writes', desc: 'Several asynchronous requests could write at once. We added a small queue and ran the better-sqlite3 transactions one at a time.' },
-        { title: 'We had more ideas than time', desc: 'On the second morning we dropped the calendar work and spent the remaining hours making the main task flow dependable.' },
-      ],
-      links: [
-        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/Credo' },
-      ],
-    },
   };
 
   var overlay = document.getElementById('proj-overlay');

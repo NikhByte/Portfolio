@@ -8,7 +8,7 @@
   <meta name="keywords" content="Nikhil, IIT Jodhpur, CSE, developer tools, systems, CogniOS, BeamShare, Findling, DiffKitsune, hackathon, portfolio" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nikhil: developer tools and systems projects" />
-  <meta property="og:description" content="Developer tools that each answer one question well: CogniOS, BeamShare, Findling, DiffKitsune and five smaller builds, by a CSE student at IIT Jodhpur." />
+  <meta property="og:description" content="Developer tools that each answer one question well: CogniOS, BeamShare, Findling, DiffKitsune AeroWSE and more, by a CSE student at IIT Jodhpur." />
   <meta property="og:image" content="share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -336,6 +336,47 @@
       </div>
     </section>
 
+    <!-- AEROWSE: its own screen, text left, the command panel on the right -->
+    <section id="aerowse" class="section" aria-labelledby="aerowse-h">
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <h2 id="aerowse-h">AeroWSE turns a plain command into a swarm of 50 drones</h2>
+        </div>
+        <div class="grid beam-project fill" data-pid="aerowse">
+          <div class="beam-copy span-6">
+            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>Cerebras Hackathon · built in 24 hours</p>
+            <h3 class="project-heading">Type &ldquo;intercept&rdquo; and a Boids swarm picks a target</h3>
+            <p class="project-desc">A Three.js drone-swarm demo. More than 50 drones follow a Boids simulation, while Gemma 4 31B, served by Cerebras, turns plain-language commands into target positions.</p>
+            <dl class="spec-rows">
+              <div><dt>Commands</dt><dd>Patrol, Intercept, Scatter and Regroup</dd></div>
+              <div><dt>Swarm</dt><dd>Separation, alignment and cohesion rules over 50+ drones</dd></div>
+              <div><dt>Rendering</dt><dd>One InstancedMesh draw call, 60 fps (about 12 before)</dd></div>
+              <div><dt>Stack</dt><dd>Three.js, Node.js, Express, Cerebras API</dd></div>
+            </dl>
+            <div class="project-links">
+              <button type="button" class="btn btn--secondary case-study-trigger">Read the case study</button>
+              <a href="https://github.com/NikhByte/AeroWSE" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="AeroWSE on GitHub">GitHub</a>
+            </div>
+          </div>
+          <figure class="beam-visual span-6 start-7" role="img" aria-label="A command typed into AeroWSE: intercept. The model returns a target, the swarm of 50 drones turns toward it, drawn in one call at 60 frames a second. The four commands are Patrol, Intercept, Scatter and Regroup.">
+            <div class="d-win d-win--dark story-win" aria-hidden="true">
+              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>AeroWSE · command</span><span class="story-note">Illustrative sample</span></div>
+              <div class="story-body">
+                <p class="beam-term mono"><span class="c">&gt;</span> intercept<br><span class="c">Gemma 4 31B on Cerebras: target set, fallback ready</span></p>
+                <div class="beam-lanes">
+                  <div class="beam-lane"><span>Command</span><i class="beam-line"><b></b></i></div>
+                  <div class="beam-lane"><span>Target</span><i class="beam-line"><b></b></i></div>
+                  <div class="beam-lane"><span>Swarm</span><i class="beam-line"><b></b></i></div>
+                </div>
+                <div class="beam-recv"><span>Drones</span><div class="beam-bar"><i></i></div><em class="mono">60 fps</em></div>
+                <p class="beam-term mono aw-chips"><span class="dk-hot">Patrol</span> <span class="dk-hot">Intercept</span> <span class="c">Scatter</span> <span class="c">Regroup</span></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ABOUT: the dealt statement moment (word-highlight) -->
     <section id="about" class="section statement" data-moment="word-highlight" aria-labelledby="about-h">
       <div class="wrap">
@@ -356,22 +397,9 @@
     <section id="builds" class="section" aria-labelledby="builds-h">
       <div class="wrap">
         <div class="section-head">
-            <h2 id="builds-h">Five smaller builds, three made in 24 hours</h2>
+            <h2 id="builds-h">Three more builds, from hackathons and a student lab</h2>
         </div>
           <div class="grid project-grid" id="project-grid">
-            <article class="card project-card" data-pid="aerowse">
-              <p class="card-context">Cerebras Hackathon · 24 hours</p>
-              <h3 class="card-title">AeroWSE</h3>
-              <p class="card-desc">A Three.js swarm simulator. Gemma turns plain commands such as “intercept” into targets for a Boids swarm.</p>
-              <div class="project-links">
-                <button type="button" class="link case-study-trigger">Read the case study</button>
-                <a href="https://github.com/NikhByte/AeroWSE" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="AeroWSE on GitHub">GitHub</a>
-              </div>
-              <div class="panel build-panel" role="img" aria-label="Built with Three.js, Node.js and the Cerebras API. 60 fps from one draw call.">
-                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/threejs.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/cerebras-icon.svg" alt="" width="24" height="24"></span></div>
-                <p class="card-proof"><strong>60 fps from one draw call</strong></p>
-              </div>
-            </article>
             <article class="card project-card" data-pid="debateos">
               <p class="card-context">Cerebras Hackathon · 24 hours</p>
               <h3 class="card-title">DebateOS</h3>
@@ -411,29 +439,6 @@
                 <p class="card-proof"><strong>0 inbound ports open</strong></p>
               </div>
             </article>
-            <article class="card project-card" data-pid="credo">
-              <p class="card-context">Bootup Hackathon · top 5</p>
-              <h3 class="card-title">Credo</h3>
-              <p class="card-desc">A keyboard-first task manager on SQLite, with a write queue so quick edits never lock the database.</p>
-              <div class="project-links">
-                <button type="button" class="link case-study-trigger">Read the case study</button>
-                <a href="https://github.com/NikhByte/Credo" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="Credo on GitHub">GitHub</a>
-              </div>
-              <div class="panel build-panel" role="img" aria-label="Built with Node.js, HTML and JavaScript. One SQLite write at a time.">
-                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/nodejs-icon.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/html-5.svg" alt="" width="24" height="24"></span><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/javascript.svg" alt="" width="24" height="24"></span></div>
-                <p class="card-proof"><strong>One SQLite write at a time</strong></p>
-              </div>
-            </article>
-            <a class="card project-card repo-card" href="https://github.com/NikhByte?tab=repositories" target="_blank" rel="noopener noreferrer">
-              <p class="card-context">GitHub · NikhByte</p>
-              <h3 class="card-title">Every repository</h3>
-              <p class="card-desc">The code for these five builds and the larger projects above.</p>
-              <span class="link repo-card__link">Browse all repositories</span>
-              <div class="panel build-panel" aria-hidden="true">
-                <div class="build-tiles"><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/github-icon.svg" alt="" width="24" height="24"></span></div>
-                <p class="card-proof"><strong>github.com/NikhByte</strong></p>
-              </div>
-            </a>
           </div>
       </div>
     </section>
