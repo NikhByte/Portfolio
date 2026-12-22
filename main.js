@@ -427,32 +427,6 @@
       ],
     },
 
-    'fate': {
-      name: 'FATE',
-      sub: 'Full Attention Telemetry Engine · Insomniac Hackathon · Runner-Up · 24 hrs',
-      overview: 'FATE is a mobile app our team built in 24 hours at the Insomniac Hackathon. It combines motion, location, ambient sound, communication frequency, app usage, and screen time into a Contextual Attention Score. The app uses Flutter and Android sensors, with a FastAPI backend. We finished as runners-up.',
-      timeline: [
-        { date: 'Day 1, 8:00 PM', event: 'We formed the team and cut the idea down to phone-only attention tracking with no wearable.', milestone: true },
-        { date: 'Day 1, 10:00 PM', event: 'We started the Flutter app and FastAPI backend, then agreed on the request and response shapes.' },
-        { date: 'Day 1, 11:30 PM', event: 'We wrote the first weighted version of the attention score.' },
-        { date: 'Day 2, 3:00 AM', event: 'I connected the Android sensor layer through Flutter platform channels and started collecting GPS, motion, and usage data.' },
-        { date: 'Day 2, 9:00 AM', event: 'The backend was working, and we added short coaching suggestions with Gemini CLI.', milestone: true },
-        { date: 'Day 2, 6:00 PM', event: 'We fixed the demo path, recorded the submission, and sent it in before the deadline.', milestone: true },
-        { date: 'Day 2, 8:00 PM', event: 'The hackathon ended. FATE placed second.', milestone: false },
-      ],
-      stack: [
-        { label: 'MOBILE', tags: ['Flutter', 'Dart', 'Android'] },
-        { label: 'NATIVE', tags: ['Java', 'Platform Channels', 'Android Sensors API'] },
-        { label: 'BACK', tags: ['Python', 'FastAPI', 'uvicorn'] },
-        { label: 'AI', tags: ['Gemini CLI'] },
-      ],
-      hurdles: [
-        { title: 'Sensors arrive at different speeds', desc: 'Accelerometer data arrived far more often than GPS and app-usage updates. We moved collection into a background isolate and grouped readings into time windows.' },
-        { title: 'No time to train a model', desc: 'With only 24 hours, we used a weighted rule-based score instead of pretending we had enough data for a useful model.' },
-        { title: 'Android background permissions', desc: 'Android 12 makes background access easy to get wrong. We added a short guide that takes people to the right system settings.' },
-      ],
-    },
-
     'spark': {
       name: 'SPARK',
       sub: 'Self-hosted Personal Access Remote Kit · DevLUP Labs WoC · 2025',

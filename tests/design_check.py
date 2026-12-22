@@ -1,4 +1,4 @@
-"""Visual and interaction checks for the portfolio layout: CogniOS first, then three equal project cards."""
+"""Visual and interaction checks for the portfolio layout: CogniOS first, then two equal project cards."""
 import os
 from pathlib import Path
 
@@ -32,15 +32,15 @@ with sync_playwright() as playwright:
     expect(page.locator(".artifact-note")).to_contain_text("Illustrative sample")
     assert page.locator(".card-like-btn, .like-btn, .filter-btn").count() == 0
     assert not like_requests
-    expect(page.locator(".project-card")).to_have_count(3)
-    expect(page.locator(".project-card .card-proof")).to_have_count(3)
+    expect(page.locator(".project-card")).to_have_count(2)
+    expect(page.locator(".project-card .card-proof")).to_have_count(2)
 
     featured_box = page.locator(".featured-project").bounding_box()
     card_widths = page.locator(".project-card").evaluate_all(
         "cards => cards.map(card => card.getBoundingClientRect().width)"
     )
     assert featured_box and featured_box["width"] > max(card_widths)
-    # one row of three equal cards
+    # one row of two equal cards
     assert max(card_widths) - min(card_widths) < 1
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=str(OUTPUT / "desktop.png"), full_page=True)

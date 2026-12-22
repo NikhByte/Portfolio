@@ -74,9 +74,9 @@ with sync_playwright() as p:
     assert not page.locator('#mobile-menu').evaluate('(el) => el.contains(document.activeElement)')
     expect(page.locator('#hero a[href]').first).to_be_focused()
     assert page.locator('.project-card[role], .project-card[tabindex], .featured-project[tabindex]').count() == 0
-    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 6
+    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 5
     assert page.locator('#stack h3.stack-domain-label').count() == 4
-    assert page.locator('#work h3.work-role').count() == 3
+    assert page.locator('#work h3.work-role').count() == 2
     assert page.locator('#education h3.edu-degree').count() == 1
     trigger = page.locator('.case-study-trigger').first
     expect(page.locator('#proj-overlay')).to_have_attribute('inert', '')
@@ -92,14 +92,14 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(trigger).to_be_focused()
     assert page.locator('#proj-overlay').evaluate('(el) => el.inert')
-    fate_trigger = page.locator('[data-pid="fate"] .case-study-trigger')
-    fate_trigger.click()
+    debate_trigger = page.locator('[data-pid="debateos"] .case-study-trigger')
+    debate_trigger.click()
     expect(page.locator('#proj-overlay')).to_have_attribute('aria-hidden', 'false')
-    expect(page.locator('#proj-overlay-title')).to_have_text('FATE')
+    expect(page.locator('#proj-overlay-title')).to_have_text('DebateOS')
     page.keyboard.press('Escape')
-    expect(fate_trigger).to_be_focused()
+    expect(debate_trigger).to_be_focused()
     assert page.locator('#proj-overlay').evaluate('(el) => el.inert')
-    expect(page.locator('article.project-card:visible')).to_have_count(3)
+    expect(page.locator('article.project-card:visible')).to_have_count(2)
     # No messages leave the machine: exercise error and success with intercepted responses.
     calls = []
     def failed(route):
