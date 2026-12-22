@@ -834,6 +834,20 @@
     });
   })();
 
+  /* Real recordings loop only while on screen, and wait for a press under reduced motion. */
+  document.querySelectorAll('[data-loop-clip]').forEach(function (clip) {
+    if (motionPreference.matches || !('IntersectionObserver' in window)) return;
+    var held = false;   // the visitor pressed pause: do not restart it
+    var auto = false;
+    clip.addEventListener('pause', function () { if (!auto) held = true; auto = false; });
+    clip.addEventListener('play', function () { held = false; });
+    new IntersectionObserver(function (entries) {
+      if (entries[entries.length - 1].isIntersecting) {
+        if (!held) { var started = clip.play(); if (started) started.catch(function () {}); }
+      } else if (!clip.paused) { auto = true; clip.pause(); }
+    }, { threshold: 0.4 }).observe(clip);
+  });
+
   /* Shared project motion: one layer for every project story and card.
      1. rail: a hairline beside the pinned story fills as you scroll through #projects
      2. reveal: each project block eases in once, the first time it is on screen

@@ -159,18 +159,10 @@
             <li class="mo-pc__step">
               <h3>Sample the machine</h3>
               <p>Every second, CogniOS reads <code>/proc</code> and stores CPU, memory, disk and the busiest processes in SQLite. No root and no kernel patch.</p>
-              <figure class="mo-pc__visual story-visual" role="img" aria-label="Four sample processes read from /proc, with the busiest one highlighted">
-                <div class="d-win d-win--dark story-win" aria-hidden="true">
-                  <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>cognios · collect</span><span class="story-note">Illustrative sample</span></div>
-                  <div class="story-body">
-                    <div class="story-tags"><span>/proc</span><span>SQLite</span><span>no root</span></div>
-                    <div class="story-rows">
-                      <div class="story-row is-hit"><b>python3 train.py</b><small>pid 4812</small><span class="num">87.4%</span></div>
-                      <div class="story-row"><b>rsync backup</b><small>pid 3307</small><span class="num">6.2%</span></div>
-                      <div class="story-row"><b>ollama serve</b><small>pid 2291</small><span class="num">31.0%</span></div>
-                      <div class="story-row"><b>ffmpeg encode</b><small>pid 5120</small><span class="num">74.9%</span></div>
-                    </div>
-                  </div>
+              <figure class="mo-pc__visual story-visual">
+                <div class="d-win d-win--dark story-win">
+                  <div class="d-win__bar"><span class="d-win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>cognios · live telemetry</span><span class="story-note">Real screenshot</span></div>
+                  <img class="shot" src="assets/cognios-telemetry.png" width="552" height="332" loading="lazy" alt="CogniOS dashboard during a compile: a 40-second chart with CPU at 81.7 percent and memory at 59.9 percent">
                 </div>
               </figure>
             </li>
@@ -253,7 +245,7 @@
               <a href="https://github.com/NikhByte/BeamShare" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="BeamShare on GitHub">GitHub</a>
             </div>
           </div>
-          <figure class="beam-visual span-6 start-7" role="img" aria-label="beam send sending report.zip to a browser over three paths in parallel: direct WebRTC, the local network and an encrypted relay">
+          <figure class="beam-visual span-6 start-7" role="img" aria-label="beam send sending report.zip to a browser with three paths: direct WebRTC, the local network, and an encrypted relay as the fallback">
             <div class="d-win d-win--dark story-win" aria-hidden="true">
               <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>beam send report.zip</span><span class="story-note">Illustrative sample</span></div>
               <div class="story-body">
@@ -357,19 +349,10 @@
               <a href="https://github.com/NikhByte/AeroWSE" class="link project-link" target="_blank" rel="noopener noreferrer" aria-label="AeroWSE on GitHub">GitHub</a>
             </div>
           </div>
-          <figure class="beam-visual span-6 start-7" role="img" aria-label="One AeroWSE decision: a drone sends what it can see, the model answers flank, and the drone changes course. Possible decisions include chase, flank, evade and regroup.">
-            <div class="d-win d-win--dark story-win" aria-hidden="true">
-              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>AeroWSE · decision</span><span class="story-note">Illustrative sample</span></div>
-              <div class="story-body">
-                <p class="beam-term mono"><span class="c">&gt;</span> drone 7: flank<br><span class="c">Gemma 4 31B on Cerebras, fallback ready</span></p>
-                <div class="beam-lanes">
-                  <div class="beam-lane"><span>Sees</span><i class="beam-line"><b></b></i></div>
-                  <div class="beam-lane"><span>Decides</span><i class="beam-line"><b></b></i></div>
-                  <div class="beam-lane"><span>Moves</span><i class="beam-line"><b></b></i></div>
-                </div>
-                <div class="beam-recv"><span>Drones</span><div class="beam-bar"><i></i></div><em class="mono">12</em></div>
-                <p class="beam-term mono aw-chips"><span class="c">Chase</span> <span class="dk-hot">Flank</span> <span class="c">Evade</span> <span class="c">Regroup</span></p>
-              </div>
+          <figure class="beam-visual span-6 start-7">
+            <div class="d-win d-win--dark story-win">
+              <div class="d-win__bar"><span class="d-win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>AeroWSE · swarm view</span><span class="story-note">Real recording</span></div>
+              <video class="shot" data-loop-clip src="assets/aerowse-swarm.mp4" poster="assets/aerowse-swarm.jpg" width="960" height="600" muted loop playsinline controls preload="none" aria-label="Twelve drones, coloured by role, chasing a red target drone across a dark 3D terrain"></video>
             </div>
           </figure>
         </div>

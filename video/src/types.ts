@@ -10,6 +10,7 @@ export type Visual =
   | {kind: 'morph'; from: string; to: string; label?: string; tone?: Tone}
   | {kind: 'wave'; label: string; sub?: string}
   | {kind: 'tiles'; title: string; tiles: {label: string; tag?: string}[]}
+  | {kind: 'shot'; title: string; src: string; video?: boolean; ratio: number}
   | {kind: 'title'; name: string; line: string};
 export type Scene = {head: string; sub: string; visual: Visual};
 export type Theme = {accent: string; hot: string; bg: string; panel: string; fg: string; muted: string; ok: string; bad: string};

@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react';
-import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import type {Theme, Tone, Visual, Line} from './types';
 
 export const ThemeCtx = createContext<Theme>({accent: '#8ee6b8', hot: '#ffb48f', bg: '#0b0f0e', panel: '#121a17', fg: '#f2f5f3', muted: '#8d9a94', ok: '#8fdca8', bad: '#ff8f8f'});
@@ -193,6 +193,20 @@ const Tiles: React.FC<{v: Extract<Visual, {kind: 'tiles'}>; scale: number}> = ({
   );
 };
 
+// A real screenshot or recording from the project, in the same window frame as the drawn panels
+const Shot: React.FC<{v: Extract<Visual, {kind: 'shot'}>; scale: number}> = ({v, scale}) => {
+  const media: React.CSSProperties = {display: 'block', width: '100%', aspectRatio: String(v.ratio), objectFit: 'cover'};
+  return (
+    <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center'}}>
+      <div style={{width: '100%'}}>
+        <Panel title={v.title} scale={scale} pad={0}>
+          {v.video ? <OffthreadVideo muted src={staticFile(v.src)} style={media} /> : <Img src={staticFile(v.src)} style={media} />}
+        </Panel>
+      </div>
+    </div>
+  );
+};
+
 const TitleCard: React.FC<{v: Extract<Visual, {kind: 'title'}>; scale: number}> = ({v, scale}) => {
   const t = useT();
   const p = useIn(0, 14);
@@ -215,6 +229,7 @@ export const VisualView: React.FC<{v: Visual; portrait: boolean}> = ({v, portrai
     case 'morph': return <Morph v={v} scale={scale} />;
     case 'wave': return <Wave v={v} scale={scale} />;
     case 'tiles': return <Tiles v={v} scale={scale} />;
+    case 'shot': return <Shot v={v} scale={scale} />;
     case 'title': return <TitleCard v={v} scale={scale} />;
   }
 };
