@@ -33,7 +33,7 @@ with sync_playwright() as p:
     page.route('https://abacus.jasoncameron.dev/**', likes_api)
     page.goto(URL, wait_until='networkidle')
     expect(page.locator('.hero-artifact')).to_be_visible()
-    expect(page.locator('.artifact-result strong')).to_have_text('COMPUTE_BOUND')
+    expect(page.locator('.artifact-result strong')).to_have_text('checkout/auth.py')
     assert page.locator('.card-like-btn, .like-btn, .filter-btn').count() == 0
     assert page.locator('main > section').evaluate_all('(sections) => sections.slice(0, 3).map(section => section.id)') == ['hero', 'projects', 'beamshare']
     for width, height in [(1440,900),(1024,768),(768,1024),(390,844),(320,740)]:
@@ -74,9 +74,9 @@ with sync_playwright() as p:
     assert not page.locator('#mobile-menu').evaluate('(el) => el.contains(document.activeElement)')
     expect(page.locator('#hero a[href]').first).to_be_focused()
     assert page.locator('.project-card[role], .project-card[tabindex], .featured-project[tabindex]').count() == 0
-    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 7
+    assert page.locator('.case-study-trigger[aria-haspopup="dialog"][aria-controls="proj-overlay"]').count() == 6
     assert page.locator('#stack h3.stack-domain-label').count() == 4
-    assert page.locator('#work h3.work-role').count() == 4
+    assert page.locator('#work h3.work-role').count() == 3
     assert page.locator('#education h3.edu-degree').count() == 1
     trigger = page.locator('.case-study-trigger').first
     expect(page.locator('#proj-overlay')).to_have_attribute('inert', '')
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(fate_trigger).to_be_focused()
     assert page.locator('#proj-overlay').evaluate('(el) => el.inert')
-    expect(page.locator('article.project-card:visible')).to_have_count(5)
+    expect(page.locator('article.project-card:visible')).to_have_count(3)
     # No messages leave the machine: exercise error and success with intercepted responses.
     calls = []
     def failed(route):
@@ -142,7 +142,7 @@ with sync_playwright() as p:
         expect(page.locator('#mobile-menu')).to_have_attribute('aria-hidden', 'false')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Mobile menu overflow at {mw}'
         menu_controls = page.locator('#mobile-menu a[href]:visible, #mobile-menu button:visible').all()
-        assert len(menu_controls) >= 9
+        assert len(menu_controls) >= 8
         for control in menu_controls:
             box = control.bounding_box()
             assert box and box['width'] >= 48 and box['height'] >= 48, (mw, 'mobile-menu', control.inner_text(), box)

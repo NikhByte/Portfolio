@@ -17,7 +17,6 @@ Personal portfolio and interactive project case-studies.
 - One section per screen, content on shared 12-column edges, sharp corners, flat backgrounds below the hero
 - The hero shows a CogniOS window over a quiet particle field that rests after 4 seconds
   (it wakes under the pointer and stays off under `prefers-reduced-motion`)
-- The hero's main button downloads `resume.pdf` from the site root; drop the PDF beside `index.html`
 
 ## Features
 - Full-screen case-study dialogs for every project, with focus trapping and Escape to close

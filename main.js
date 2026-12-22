@@ -362,35 +362,34 @@
   var PROJECTS = {
     'cognios': {
       name: 'CogniOS',
-      sub: 'Linux workload detector · DevLUP Labs SoC · In progress',
-      overview: 'CogniOS reads Linux process data from /proc and psutil, then uses an XGBoost model to classify a workload as compute-bound, memory-bound, I/O-bound, or idle. It runs in userspace, so it does not need kernel patches or root access. I also added an Isolation Forest for unusual behavior, a rolling crash log, and a simulator for trying scheduler ideas against recorded traces.',
+      sub: 'Linux performance monitor · DevLUP Labs team project · In progress',
+      overview: 'CogniOS watches a Linux machine, spots when something is slowing it down, explains why, and eases pressure from background apps while you work. It is a team project. I built FocusOS, the part that detects pressure and slows background apps. Everything runs in userspace, with no kernel patches and no root.',
       timeline: [
-        { date: 'Apr 2025', event: 'I joined DevLUP Labs SoC and sketched the first version: workload detection in userspace, with no kernel changes.', milestone: true },
-        { date: 'May 2025', event: 'I wrote the /proc and psutil collectors for CPU, memory, I/O, and context-switch data.' },
-        { date: 'Jun 2025', event: 'I built a synthetic-data generator and produced about 50,000 labeled samples across four workload classes.' },
-        { date: 'Jul 2025', event: 'I trained the XGBoost model, tracked runs in MLflow, and brought inference below 2 ms in my tests.', milestone: true },
-        { date: 'Aug 2025', event: 'I added an Isolation Forest and started saving anomaly events in the rolling recorder.' },
-        { date: 'Ongoing', event: 'I am building a simulator to compare CFS, EDF, and PPO policies on recorded workloads.', milestone: true },
+        { date: 'May 2026', event: 'I built an early Python prototype with telemetry, an anomaly detector and a neural-network workload classifier.', milestone: true },
+        { date: 'Jul 2026', event: 'The team repository started. FocusOS labelled workloads with a trained model and changed process priorities.' },
+        { date: 'Dec 2026', event: 'I removed the XGBoost classifier and the Isolation Forest, and rebuilt FocusOS on the pressure figures Linux already reports.', milestone: true },
+        { date: 'Dec 2026', event: 'I added disk and memory pressure, a watch-only mode, and an optional GNOME extension that protects the app you are using.' },
+        { date: 'Ongoing', event: 'Still to measure: a long soak run, and how much faster a build finishes under load.', milestone: true },
       ],
       stats: [
-        { n: 18, label: 'signals per process' },
-        { n: 50000, label: 'generated training samples', approx: true },
-        { n: 1.4, dec: 1, label: 'ms per prediction (my tests)' },
+        { n: 30, label: 'minutes of history kept for replay' },
+        { n: 20, label: 'CPU weight for a slowed app (normal is 100)' },
+        { n: 3, label: 'apps slowed at once, at most' },
       ],
       stack: [
-        { label: 'CORE', tags: ['Python', 'C', 'psutil', 'SQLite WAL'] },
-        { label: 'ML', tags: ['XGBoost', 'Isolation Forest', 'scikit-learn', 'MLflow'] },
-        { label: 'OS', tags: ['Linux', '/proc Telemetry', 'cgroups', 'Docker'] },
-        { label: 'LLM', tags: ['Gemma LLM', 'Ollama'] },
+        { label: 'CORE', tags: ['Python', 'Rust (PyO3)', 'SQLite WAL'] },
+        { label: 'OS', tags: ['/proc', 'Pressure Stall Information', 'cgroup v2', 'systemd'] },
+        { label: 'UI', tags: ['Streamlit'] },
+        { label: 'LLM', tags: ['Groq or Gemini (optional)'] },
       ],
       hurdles: [
-        { title: 'Working without root', before: 'Counters that need root', after: '18 signals from /proc and psutil', desc: 'Many useful hardware counters need root access. I limited the model to 18 signals available through /proc and psutil, then smoothed the differences between samples to cut down noise.' },
-        { title: 'Keeping inference cheap', before: 'Heavy features, slow prediction', after: 'About 1.4 ms per prediction', desc: 'The detector should not become part of the problem. Trimming features, reusing NumPy arrays, and loading the native XGBoost model brought prediction time to about 1.4 ms in my tests.' },
-        { title: 'Making synthetic data less tidy', before: 'Traces too uniform', after: 'Bursts and uneven timing', desc: 'My first generated traces were too uniform, so the model learned patterns that did not look much like real workloads. I added bursts and uneven timing to make the samples less predictable.' },
-        { title: 'Keeping crash data readable', desc: 'The recorder writes through a two-file WAL setup, so the last saved state can still be read if the process dies midway through a write.' },
+        { title: 'Telling stress from ordinary load', before: 'A trained model labels each workload', after: 'The kernel reports how long work waits', desc: 'A busy CPU is not always a problem. FocusOS acts only when pressure stays above a limit for 10 seconds, and calls it calm only after 30 seconds below a lower one, so it does not flip back and forth.' },
+        { title: 'Not slowing the wrong app', desc: 'A protected list, which includes common build tools, is never touched. The optional GNOME extension also protects the focused window, and watch-only mode logs what would happen without changing anything.' },
+        { title: 'Undoing every change', desc: 'Weights go back to normal when the pressure drops, when the daemon stops, or when it restarts after a crash.' },
+        { title: 'Working without root', desc: 'FocusOS changes weights through the systemd user session, so it needs no root. The trade-off is that programs started from one terminal share a group and cannot be told apart.' },
       ],
       links: [
-        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/CogniOS' },
+        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/CogniOS-revamped' },
       ],
     },
 
@@ -452,9 +451,6 @@
         { title: 'No time to train a model', desc: 'With only 24 hours, we used a weighted rule-based score instead of pretending we had enough data for a useful model.' },
         { title: 'Android background permissions', desc: 'Android 12 makes background access easy to get wrong. We added a short guide that takes people to the right system settings.' },
       ],
-      links: [
-        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/FATE' },
-      ],
     },
 
     'spark': {
@@ -486,54 +482,43 @@
 
     'debateos': {
       name: 'DebateOS',
-      sub: 'Three-agent debate demo · Cerebras Hackathon · 24 hrs',
-      overview: 'DebateOS puts two Llama 3 70B agents on opposite sides of a motion and gives a third agent the judge role. LangGraph keeps track of turns and context, while Cerebras serves the model at roughly 800 tokens per second. The judge checks the arguments against a simple rubric and picks a winner.',
-      timeline: [
-        { date: 'Hour 0–3', event: 'I split the graph into three roles: one agent for each side and one judge.', milestone: true },
-        { date: 'Hour 3–8', event: 'I connected Llama 3 70B through Cerebras and checked how quickly streamed responses arrived.' },
-        { date: 'Hour 8–14', event: 'I built the turn loop in LangGraph and passed the previous arguments into each new response.' },
-        { date: 'Hour 14–20', event: 'The agents kept agreeing with each other, so I tightened their prompts and wrote a two-step judging rubric.', milestone: true },
-        { date: 'Hour 20–24', event: 'I built the web interface, tested long debates, and submitted the demo.', milestone: true },
-      ],
+      sub: 'Four-agent debate demo, published as CruxAI · Cerebras Hackathon · 24 hrs',
+      overview: 'You type a claim and AI agents argue about it. One argues for it, one argues against it and a third looks up facts. After two rounds a judge reads the whole transcript and gives a verdict. Each turn streams into the page as it is written, with the model running on Cerebras. The public version is called CruxAI.',
       stack: [
-        { label: 'AGENT', tags: ['LangGraph', 'LangChain'] },
-        { label: 'LLM', tags: ['Llama 3 70B', 'Cerebras API'] },
-        { label: 'BACK', tags: ['Node.js', 'Express'] },
-        { label: 'UI', tags: ['HTML5', 'CSS3', 'Vanilla JS'] },
+        { label: 'BACK', tags: ['Python', 'FastAPI', 'Server-sent events'] },
+        { label: 'LLM', tags: ['Cerebras API'] },
+        { label: 'UI', tags: ['Next.js', 'React', 'TypeScript'] },
       ],
       hurdles: [
-        { title: 'The debaters kept agreeing', desc: 'The base model often softened its position after a rebuttal. I made each role more explicit and penalized unsupported concessions in the prompt.' },
-        { title: 'The judge kept calling it a draw', desc: 'A single scoring prompt produced almost identical scores. I split judging into two passes: find weaknesses first, then apply the weighted rubric.' },
-        { title: 'Long debates filled the context window', desc: 'I kept the opening claims and latest rebuttals, then summarized the middle rounds once the transcript grew too large.' },
+        { title: 'Making agents answer each other', desc: 'Each agent is shown the earlier turns and told what the last speaker just said, so it responds to that instead of repeating its own case.' },
+        { title: 'Knowing what the fact-checker is worth', desc: 'It runs one web search and adds the top three snippets to its prompt. That is fine for a quick check, but it can be wrong, and the verdict is a model giving an opinion.' },
       ],
       links: [
-        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/DebateOS' },
+        { label: '↗ Live demo', href: 'https://crux-ai-sandy.vercel.app' },
+        { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/CruxAI' },
       ],
     },
 
     'aerowse': {
       name: 'AeroWSE',
-      sub: '3D drone-swarm demo · Cerebras Hackathon · 24 hrs',
-      overview: 'AeroWSE is a Three.js drone-swarm demo I built during the Cerebras Hackathon. More than 50 drones follow a Boids simulation, while Gemma 4 31B turns plain-language commands into target positions. The demo supports four commands: Patrol, Intercept, Scatter, and Regroup.',
-      timeline: [
-        { date: 'Hour 0–4', event: 'I set up the Three.js scene, made a low-poly drone, and added the camera controls.', milestone: true },
-        { date: 'Hour 4–10', event: 'I wrote the separation, alignment, and cohesion rules, then tuned the weights until the swarm stopped looking random.' },
-        { date: 'Hour 10–16', event: 'I connected Gemma 4 31B through Cerebras and converted its command output into target vectors.', milestone: true },
-        { date: 'Hour 16–21', event: 'Rendering each drone separately dropped the frame rate, so I moved the swarm to one InstancedMesh draw call.' },
-        { date: 'Hour 21–24', event: 'I added Patrol, Intercept, Scatter, and Regroup, recorded the demo, and submitted it.', milestone: true },
+      sub: '3D drone-swarm simulation · Cerebras Hackathon · 24 hrs',
+      overview: 'AeroWSE is a browser simulation of 12 drones chasing an evasive one. The drones fly on built-in flocking rules until you switch the AI on. Then each drone gets its decisions from Gemma 4 31B on Cerebras, and a commander reads a screenshot of the scene and sets the tactic. It is a toy simulation, not a flight controller.',
+      stats: [
+        { n: 12, label: 'drones in the swarm' },
+        { n: 3, label: 'seconds between drone decisions', approx: true },
+        { n: 10, label: 'seconds between commander orders' },
       ],
       stack: [
-        { label: '3D', tags: ['Three.js', 'WebGL', 'GLSL'] },
+        { label: '3D', tags: ['Three.js', 'WebGL'] },
         { label: 'AI', tags: ['Gemma 4 31B', 'Cerebras API'] },
         { label: 'BACK', tags: ['Node.js', 'Express'] },
-        { label: 'ALGO', tags: ['Boids Simulation', 'Vector Math'] },
       ],
       hurdles: [
-        { title: 'Fifty separate meshes were too slow', desc: 'The first version fell to about 12 fps. InstancedMesh let me update all drone matrices while drawing the swarm in one call, which brought it back to 60 fps.' },
-        { title: 'The model returns words, not vectors', desc: 'The physics loop needs coordinates and force weights. I constrained the response to JSON and kept a fallback target for malformed output.' },
-        { title: 'Commands take time to parse', desc: 'The swarm enters a simple waiting state as soon as a command arrives, then switches to the new target when the model response is ready.' },
+        { title: 'The model returns text, not movement', desc: 'Each drone sends what it can see and must get back JSON: a decision, a speed and a formation slot. The server cleans and parses the reply before the simulation uses it.' },
+        { title: 'Model calls fail', desc: 'With no key, a bad key or a rate limit, the server answers with a safe default, so the simulation keeps running.' },
       ],
       links: [
+        { label: '↗ Live demo', href: 'https://aero-wse.vercel.app' },
         { label: '↗ GitHub Repo', href: 'https://github.com/NikhByte/AeroWSE' },
       ],
     },
@@ -669,13 +654,13 @@
     if (overlayBody) {
       var sections = [
         ['short', 'The short version', '<p class="proj-overview">' + p.overview + '</p>' + renderStats(p.stats)],
-        ['build', 'Build notes', renderTimeline(p.timeline)],
+        p.timeline && ['build', 'Build notes', renderTimeline(p.timeline)],
         ['stack', 'Tools and structure', renderStack(p.stack)],
         ['problems', 'Problems I worked through', renderHurdles(p.hurdles)],
-        ['links', 'Links', '<div class="proj-link-row">' + p.links.map(function(l) {
+        p.links && ['links', 'Links', '<div class="proj-link-row">' + p.links.map(function(l) {
           return '<a href="' + l.href + '" class="proj-ext-link" target="_blank" rel="noopener noreferrer">' + l.label + '</a>';
         }).join('') + '</div>']
-      ];
+      ].filter(Boolean);
       overlayBody.innerHTML =
         '<nav class="proj-cs-nav" aria-label="Case study sections"><div class="proj-cs-prog"><b></b></div>' +
           sections.map(function(x, i) { return '<button type="button" class="proj-cs-link' + (i === 0 ? ' on' : '') + '" data-to="cs-' + x[0] + '">' + x[1] + '</button>'; }).join('') +
