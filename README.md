@@ -6,6 +6,8 @@ Personal portfolio and interactive project case-studies.
 
 ![A short tour of the portfolio: six projects as six questions, then each project in turn](docs/media/demo.gif)
 
+[Watch the full video (MP4)](docs/media/demo.mp4) · [Vertical version for phones](docs/media/demo-vertical.mp4)
+
 ## Tech Stack
 - Vanilla HTML5, CSS and JavaScript, no build step
 - A small design system under `assets/` (tokens, grid, buttons, nav, motion layer and real tool icons)
