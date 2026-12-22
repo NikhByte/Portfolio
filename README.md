@@ -2,6 +2,8 @@
 
 Personal portfolio and interactive project case-studies.
 
+![The portfolio's first screen: "I build tools that answer one question well", with six projects shown as six questions](docs/media/home.png)
+
 ## Tech Stack
 - Vanilla HTML5, CSS and JavaScript, no build step
 - A small design system under `assets/` (tokens, grid, buttons, nav, motion layer and real tool icons)
