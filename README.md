@@ -18,7 +18,6 @@ Personal portfolio and interactive project case-studies.
 ## Features
 - Full-screen case-study dialogs for every project, with focus trapping and Escape to close
 - Full-screen phone menu with focus trapping
-- Writing accordion
 - Contact form that posts to Formspree, with per-field errors and a status line
 
 ## Local Development

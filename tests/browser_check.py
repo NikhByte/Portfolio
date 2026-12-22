@@ -78,8 +78,6 @@ with sync_playwright() as p:
     assert page.locator('#stack h3.stack-domain-label').count() == 4
     assert page.locator('#work h3.work-role').count() == 4
     assert page.locator('#education h3.edu-degree').count() == 1
-    assert page.locator('#writing h3 .writing-post-header').count() == 3
-    assert page.locator('.writing-post-body[role="region"][aria-labelledby]').count() == 3
     trigger = page.locator('.case-study-trigger').first
     expect(page.locator('#proj-overlay')).to_have_attribute('inert', '')
     trigger.click()
@@ -133,14 +131,6 @@ with sync_playwright() as p:
         box = control.bounding_box()
         if box:
             assert box['width'] >= 44 and box['height'] >= 44, (control.get_attribute('class'), control.inner_text(), box)
-    panel = page.locator('.writing-post-body').first
-    expect(panel).to_be_hidden()
-    assert panel.evaluate('(el) => getComputedStyle(el).visibility') == 'hidden'
-    page.locator('.writing-post-header').first.click()
-    expect(panel).to_be_visible()
-    expect(page.locator('.writing-post-header').first).to_have_attribute('aria-expanded', 'true')
-    page.locator('#writing').screenshot(path=str(OUTPUT / 'writing-expanded-320.png'))
-    assert panel.evaluate('(el) => el.scrollHeight <= el.clientHeight + 1')
     for mw, mh in [(768, 1024), (390, 844), (320, 740)]:
         page.set_viewport_size({'width': mw, 'height': mh})
         nav_box = page.locator('#nav-toggle').bounding_box()

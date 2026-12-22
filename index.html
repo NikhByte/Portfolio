@@ -9,11 +9,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nikhil: developer tools and systems projects" />
   <meta property="og:description" content="Developer tools that each answer one question well: CogniOS, BeamShare, Findling, DiffKitsune AeroWSE and more, by a CSE student at IIT Jodhpur." />
-  <meta property="og:image" content="share.jpg" />
+  <meta property="og:url" content="https://nikhbyte.vercel.app/" />
+  <meta property="og:image" content="https://nikhbyte.vercel.app/share.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0f0f0f" />
-  <!-- <link rel="canonical" href="https://the final domain/"> once the site has one -->
+  <link rel="canonical" href="https://nikhbyte.vercel.app/" />
   <meta name="site-kind" content="software" />
   <meta name="page-type" content="software" />
 
@@ -65,7 +66,6 @@
         <div class="nav__item"><a class="nav__link" href="#projects" id="nav-projects">Projects</a></div>
         <div class="nav__item"><a class="nav__link" href="#work" id="nav-work">Experience</a></div>
         <div class="nav__item"><a class="nav__link" href="#about" id="nav-about">About</a></div>
-        <div class="nav__item"><a class="nav__link" href="#writing" id="nav-writing">Writing</a></div>
         <div class="nav__item"><a class="nav__link" href="#contact" id="nav-contact">Contact</a></div>
       </nav>
       <div class="nav__actions">
@@ -90,8 +90,7 @@
         <li><a href="#projects" class="mobile-nav-link"><span class="link-idx">01</span><span class="link-label">Projects</span></a></li>
         <li><a href="#work" class="mobile-nav-link"><span class="link-idx">02</span><span class="link-label">Experience</span></a></li>
         <li><a href="#about" class="mobile-nav-link"><span class="link-idx">03</span><span class="link-label">About</span></a></li>
-        <li><a href="#writing" class="mobile-nav-link"><span class="link-idx">04</span><span class="link-label">Writing</span></a></li>
-        <li><a href="#contact" class="mobile-nav-link"><span class="link-idx">05</span><span class="link-label">Contact</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="link-idx">04</span><span class="link-label">Contact</span></a></li>
       </ul>
       <div class="mobile-menu-footer">
         <div class="mobile-socials">
@@ -241,7 +240,7 @@
         </div>
         <div class="grid beam-project fill" data-pid="beamshare">
           <div class="beam-copy span-6">
-            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>Personal project · not released yet</p>
+            <p class="t-label featured-flagship-tag"><span class="live-dot" aria-hidden="true"></span>Personal project · v0.1.0 released</p>
             <h3 class="project-heading">Sends a file to a browser with nothing installed</h3>
             <p class="project-desc">Run <code>beam send</code> on a laptop and it prints a link and a QR code. Open it on a phone and the file arrives over WebRTC, over the local network, or through an encrypted relay.</p>
             <dl class="spec-rows">
@@ -503,7 +502,7 @@
           <div class="tool-board-open span-12">
             <div class="tool-group">
               <h3 class="stack-domain-label">Languages</h3>
-              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="" width="24" height="24"></span><span>Python</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c.svg" alt="" width="24" height="24"></span><span>C</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c-plusplus.svg" alt="" width="24" height="24"></span><span>C++</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/javascript.svg" alt="" width="24" height="24"></span><span>JavaScript</span></li></ul>
+              <ul class="tool-list"><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/python.svg" alt="" width="24" height="24"></span><span>Python</span></li><li><span class="ic-tile ic-tile--40"><img class="ic ic-wide" src="assets/icons/go.svg" alt="" width="24" height="24"></span><span>Go</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/rust.svg" alt="" width="24" height="24"></span><span>Rust</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c.svg" alt="" width="24" height="24"></span><span>C</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/c-plusplus.svg" alt="" width="24" height="24"></span><span>C++</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/javascript.svg" alt="" width="24" height="24"></span><span>JavaScript</span></li><li><span class="ic-tile ic-tile--40"><img class="ic" src="assets/icons/typescript-icon.svg" alt="" width="24" height="24"></span><span>TypeScript</span></li></ul>
             </div>
             <div class="tool-group">
               <h3 class="stack-domain-label">Machine learning</h3>
@@ -551,77 +550,6 @@
     </section>
 
     <!-- WRITING: one working note; the pipeline it describes as the picture -->
-    <section id="writing" class="section" aria-labelledby="writing-h">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="writing-h">Writing. <span class="muted">Notes from the build log.</span></h2>
-        </div>
-        <div class="grid writing-grid fill">
-          <div class="writing-block span-6">
-            <p class="writing-intro">Three working drafts. Each becomes a full article once the sample output is replaced with final measurements.</p>
-            <div id="writing-posts">
-              <article class="writing-post" data-post-id="post-1">
-                <h3 class="writing-post-heading">
-                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-1">
-                    <span class="writing-post-left">
-                      <span class="writing-title" id="title-post-1">How I built a Linux workload classifier without touching the kernel</span>
-                      <span class="writing-meta"><span>Draft</span><span>3 min read</span><span>Systems and ML</span></span>
-                    </span>
-                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </button>
-                </h3>
-                <div class="writing-post-body" id="body-post-1" role="region" aria-labelledby="title-post-1" hidden>
-                  <p class="writing-preview">I wanted CogniOS to recognise workloads without a kernel module. So I trained an XGBoost model on CPU, page-fault and I/O data, then wrote a small <code>/proc</code> collector that works without root. The model uses 18 features and usually answers in under 2 ms.</p>
-                </div>
-              </article>
-              <article class="writing-post" data-post-id="post-2">
-                <h3 class="writing-post-heading">
-                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-2">
-                    <span class="writing-post-left">
-                      <span class="writing-title" id="title-post-2">What broke when I moved CogniOS out of a notebook</span>
-                      <span class="writing-meta"><span>Draft</span><span>4 min read</span><span>MLOps</span></span>
-                    </span>
-                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </button>
-                </h3>
-                <div class="writing-post-body" id="body-post-2" role="region" aria-labelledby="title-post-2" hidden>
-                  <p class="writing-preview">The model was the easy part. Running it in the background meant startup time, model versions, changing telemetry and crash recovery.</p>
-                </div>
-              </article>
-              <article class="writing-post" data-post-id="post-3">
-                <h3 class="writing-post-heading">
-                  <button class="writing-post-header" type="button" aria-expanded="false" aria-controls="body-post-3">
-                    <span class="writing-post-left">
-                      <span class="writing-title" id="title-post-3">What hackathons taught me about shipping in 24 hours</span>
-                      <span class="writing-meta"><span>Draft</span><span>2 min read</span><span>Hackathons</span></span>
-                    </span>
-                    <span class="writing-expand-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  </button>
-                </h3>
-                <div class="writing-post-body" id="body-post-3" role="region" aria-labelledby="title-post-3" hidden>
-                  <p class="writing-preview">Build the demo path first. Once that works, spend the remaining time removing ways it can fail.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <figure class="term-frame span-6 start-7" role="img" aria-label="The draft's feature extraction step: a psutil snapshot parsed into an 18-dimension vector, and the XGBoost output for one process">
-            <div class="d-win d-win--dark term">
-              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>draft · feature extraction</span></div>
-              <pre class="term__body"><code><span class="c">// /proc/&lt;pid&gt;/stat, one sampling window</span>
-psutil_snapshot()
-  -&gt; parse_proc_stat()
-  -&gt; 18-dim vector
-
-XGBoost.predict(x)
-  -&gt; COMPUTE  0.88
-     MEM      0.08
-     IO       0.04</code></pre>
-            </div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT: the links and the form -->
     <section id="contact" class="section" aria-labelledby="contact-h">
       <div class="wrap">
@@ -703,7 +631,7 @@ XGBoost.predict(x)
             <p class="footer__lede">CSE student at IIT Jodhpur, building Linux, ML and developer tools.</p>
           </div>
           <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#builds">Builds</a></li><li><a href="#work">Experience</a></li><li><a href="#stack">Tools</a></li></ul></div>
-          <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#education">Education</a></li><li><a href="#writing">Writing</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About me</a></li><li><a href="#education">Education</a></li></ul></div>
           <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/NikhByte" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/nikhil-b17571385" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></div>
         </div>
         <div class="footer__legal">

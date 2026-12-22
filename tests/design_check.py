@@ -34,7 +34,6 @@ with sync_playwright() as playwright:
     assert not like_requests
     expect(page.locator(".project-card")).to_have_count(6)
     expect(page.locator(".project-card .card-proof")).to_have_count(6)
-    expect(page.locator("#writing .writing-post:visible")).to_have_count(3)
 
     featured_box = page.locator(".featured-project").bounding_box()
     card_widths = page.locator(".project-card").evaluate_all(

@@ -358,35 +358,6 @@
   })();
 
 
-  // ── 6. WRITING POSTS ACCORDION ──────────────────────────────────
-  (function() {
-    // Expand / collapse writing posts
-    document.querySelectorAll('.writing-post-header').forEach(function(header) {
-      function toggle() {
-        var post = header.closest('.writing-post');
-        if (!post) return;
-        var isOpen = post.classList.contains('open');
-
-        document.querySelectorAll('.writing-post.open').forEach(function(p) {
-          if (p !== post) {
-            p.classList.remove('open');
-            var h = p.querySelector('.writing-post-header');
-            if (h) h.setAttribute('aria-expanded', 'false');
-            var b = p.querySelector('.writing-post-body');
-            if (b) b.hidden = true;
-          }
-        });
-
-        post.classList.toggle('open', !isOpen);
-        header.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
-        var body = post.querySelector('.writing-post-body');
-        if (body) body.hidden = isOpen;
-      }
-
-      header.addEventListener('click', toggle);
-    });
-  })();
-
   // ── 7. PROJECT CASE STUDY DIALOG ────────────────────
   var PROJECTS = {
     'cognios': {
